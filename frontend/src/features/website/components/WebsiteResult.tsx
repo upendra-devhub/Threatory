@@ -58,63 +58,63 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
 
   return (
     <div
-      className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-4"
+      className="rounded-none border border-border bg-card p-6 space-y-4"
       data-testid="website-scan-result"
     >
       {/* Header bar: Title, Badges, Summary counts */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between pb-4 border-b border-slate-100">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between pb-4 border-b border-border">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900">Audit result</h2>
+          <h2 className="font-sg text-lg sm:text-xl font-bold text-foreground">Audit result</h2>
 
           {/* Risk Level Badge */}
-          <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold bg-[#fef9c3] text-[#a16207] border border-[#fef08a]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#a16207]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 text-xs font-semibold bg-sev-low/10 text-sev-low border border-sev-low/40">
+            <span className="h-1.5 w-1.5 rounded-none bg-sev-low" aria-hidden="true" />
             {report.assessment.label}
           </span>
 
           {/* Scan Status Badge */}
-          <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold bg-[#fef9c3] text-[#a16207] border border-[#fef08a]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#a16207]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 text-xs font-semibold bg-sev-med/10 text-sev-med border border-sev-med/40">
+            <span className="h-1.5 w-1.5 rounded-none bg-sev-med" aria-hidden="true" />
             {statusLabel}
           </span>
 
           {/* Target Host & Timestamp */}
-          <span className="text-xs text-slate-500 font-mono">
+          <span className="text-xs text-muted-foreground font-mono">
             {targetHost} · {formattedTime}
           </span>
         </div>
 
         {/* Outcome Count Chips */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium bg-[#dcfce7] text-[#15803d] border border-green-200">
+          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-xs font-medium bg-ok/10 text-ok border border-ok/40">
             <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
             <span className="font-semibold">Pass</span>
-            <span className="text-green-800">{passCount}</span>
+            <span>{passCount}</span>
           </span>
 
-          <span className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium bg-[#fef3c7] text-[#b45309] border border-amber-200">
+          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-xs font-medium bg-sev-med/10 text-sev-med border border-sev-med/40">
             <TriangleAlert className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
             <span className="font-semibold">Warning</span>
-            <span className="text-amber-800">{warnCount}</span>
+            <span>{warnCount}</span>
           </span>
 
-          <span className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium bg-[#fee2e2] text-[#b91c1c] border border-red-200">
+          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-xs font-medium bg-err/10 text-err border border-err/40">
             <X className="h-3 w-3 stroke-[3]" aria-hidden="true" />
             <span className="font-semibold">Failed</span>
-            <span className="text-red-800">{failCount}</span>
+            <span>{failCount}</span>
           </span>
 
-          <span className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium bg-[#f1f5f9] text-[#475569] border border-slate-200">
+          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-xs font-medium bg-muted text-muted-foreground border border-border">
             <Ban className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
             <span className="font-semibold">Not assessed</span>
-            <span className="text-slate-700">{notAssessedCount}</span>
+            <span>{notAssessedCount}</span>
           </span>
         </div>
       </div>
 
       {/* Findings Table */}
       {report.findings.length > 0 ? (
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-border">
           {report.findings.map((finding) => {
             const isPass = finding.outcome === "pass";
             const isWarn = finding.outcome === "warn";
@@ -132,7 +132,7 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
                     <span
                       data-testid="outcome-badge"
                       data-outcome="pass"
-                      className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold bg-[#dcfce7] text-[#15803d]"
+                      className="inline-flex items-center gap-1 rounded-none border border-ok/40 px-2.5 py-1 text-xs font-semibold bg-ok/10 text-ok"
                     >
                       <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                       <span>Pass</span>
@@ -142,7 +142,7 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
                     <span
                       data-testid="outcome-badge"
                       data-outcome="warn"
-                      className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold bg-[#fef3c7] text-[#b45309]"
+                      className="inline-flex items-center gap-1 rounded-none border border-sev-med/40 px-2.5 py-1 text-xs font-semibold bg-sev-med/10 text-sev-med"
                     >
                       <TriangleAlert className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                       <span>Warning</span>
@@ -152,7 +152,7 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
                     <span
                       data-testid="outcome-badge"
                       data-outcome="fail"
-                      className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold bg-[#fee2e2] text-[#b91c1c]"
+                      className="inline-flex items-center gap-1 rounded-none border border-err/40 px-2.5 py-1 text-xs font-semibold bg-err/10 text-err"
                     >
                       <X className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                       <span>Failed</span>
@@ -162,7 +162,7 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
                     <span
                       data-testid="outcome-badge"
                       data-outcome="not_assessed"
-                      className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold bg-[#f1f5f9] text-[#475569] border border-slate-200"
+                      className="inline-flex items-center gap-1 rounded-none px-2.5 py-1 text-xs font-semibold bg-muted text-muted-foreground border border-border"
                     >
                       <Ban className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                       <span>Not assessed</span>
@@ -172,16 +172,16 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
 
                 {/* Title & Code */}
                 <div>
-                  <div className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                  <div className="text-xs sm:text-sm font-bold text-foreground leading-snug">
                     {finding.title || finding.code}
                   </div>
-                  <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wide">
+                  <div className="text-[11px] font-mono text-muted-foreground uppercase tracking-wide">
                     {finding.code}
                   </div>
                 </div>
 
                 {/* Description / Evidence */}
-                <div className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <div className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   {finding.evidence || finding.explanation}
                 </div>
               </div>
@@ -189,7 +189,7 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
           })}
         </div>
       ) : (
-        <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-6 text-center text-xs sm:text-sm text-slate-600">
+        <div className="rounded-none border border-border bg-muted/40 p-6 text-center text-xs sm:text-sm text-muted-foreground">
           The absence of findings does not confirm that all checks passed
         </div>
       )}

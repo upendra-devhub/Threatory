@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, Globe, Link2, User } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Globe, Link2, User } from "lucide-react";
+import { ArrowIcon } from "@/components/brand/ArrowIcon";
 
 export function StartScanCard() {
   const tools = [
@@ -11,73 +11,72 @@ export function StartScanCard() {
       description: "Is this link suspicious?",
       href: "/url-analyzer",
       icon: Link2,
-      iconColor: "#2563eb",
-      bgColor: "#eff6ff",
     },
     {
       title: "Privacy Analyzer",
       description: "What am I exposing?",
       href: "/privacy-analyzer",
       icon: User,
-      iconColor: "#059669",
-      bgColor: "#ecfdf5",
     },
     {
       title: "Website Auditor",
       description: "Is my site configured safely?",
       href: "/website-auditor",
       icon: Globe,
-      iconColor: "#d97706",
-      bgColor: "#fffbeb",
     },
   ];
 
   return (
-    <Card className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm h-full flex flex-col justify-between">
-      <CardContent className="p-0 flex flex-col justify-between h-full">
-        <div>
-          <h2 className="text-base font-semibold text-slate-900">
-            Start a scan
-          </h2>
-          <p className="mt-0.5 text-xs text-slate-400">
-            Pick the tool that fits your question
-          </p>
-        </div>
+    <section
+      data-intro="panel"
+      aria-labelledby="start-scan-heading"
+      className="hairline-t flex h-full flex-col justify-between pt-6 sm:pt-7 xl:pt-8"
+    >
+      <div>
+        <h2
+          id="start-scan-heading"
+          className="font-sg text-[20px] leading-[26px] sm:text-[22px] sm:leading-[28px] xl:text-[24px] xl:leading-[30px] font-[700] tracking-[-0.02em] text-ink"
+        >
+          Start a scan
+        </h2>
+        <p className="mt-1 font-jb text-[12.5px] leading-[18px] sm:text-[13px] sm:leading-[20px] font-normal text-lab">
+          Pick the tool that fits your question
+        </p>
 
-        <div className="mt-4 space-y-2.5">
+        <div className="mt-5 divide-y divide-line-soft border-b border-line-soft hairline-t">
           {tools.map((tool) => {
             const Icon = tool.icon;
             return (
               <Link
                 key={tool.title}
                 href={tool.href}
-                className="group flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/50 p-2.5 transition-all hover:border-slate-200 hover:bg-slate-50"
+                className="group relative flex min-h-[44px] items-center justify-between gap-3 py-4 pl-3 transition-colors"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-                    style={{ backgroundColor: tool.bgColor, color: tool.iconColor }}
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0 truncate">
-                    <div className="text-xs font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
+                <span
+                  className="pointer-events-none absolute inset-y-2 left-0 w-[2px] bg-brand opacity-0 transition-opacity [@media(hover:hover)]:group-hover:opacity-100"
+                  aria-hidden="true"
+                />
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <Icon
+                    className="h-[22px] w-[22px] shrink-0 text-ink"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <div className="font-sg text-[17px] leading-[22px] font-[700] text-ink">
                       {tool.title}
                     </div>
-                    <div className="text-[11px] text-slate-400 truncate">
+                    <div className="mt-0.5 truncate font-jb text-[12.5px] leading-[18px] font-normal text-lab">
                       {tool.description}
                     </div>
                   </div>
                 </div>
-                <ChevronRight
-                  className="h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-slate-600"
-                  aria-hidden="true"
-                />
+                <ArrowIcon className="text-ink" />
               </Link>
             );
           })}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   );
 }

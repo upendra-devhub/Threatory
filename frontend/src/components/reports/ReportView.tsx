@@ -265,20 +265,20 @@ export function ReportView({ report, className }: ReportViewProps) {
   // Severity styling
   const severityStyles: Record<string, { pill: string; dot: string }> = {
     none_detected: {
-      pill: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
-      dot: "bg-emerald-500",
+      pill: "bg-ok/10 text-ok border-ok/40",
+      dot: "bg-ok",
     },
     low: {
-      pill: "bg-amber-50 text-amber-700 border-amber-200/60",
-      dot: "bg-amber-500",
+      pill: "bg-sev-low/10 text-sev-low border-sev-low/40",
+      dot: "bg-sev-low",
     },
     medium: {
-      pill: "bg-amber-50 text-amber-700 border-amber-200/60",
-      dot: "bg-amber-500",
+      pill: "bg-sev-med/10 text-sev-med border-sev-med/40",
+      dot: "bg-sev-med",
     },
     high: {
-      pill: "bg-rose-50 text-rose-700 border-rose-200/60",
-      dot: "bg-rose-500",
+      pill: "bg-err/10 text-err border-err/40",
+      dot: "bg-err",
     },
   };
   const currentSeverityStyle =
@@ -287,18 +287,18 @@ export function ReportView({ report, className }: ReportViewProps) {
   // Status styling
   const statusStyles: Record<string, { pill: string; dot: string; label: string }> = {
     completed: {
-      pill: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
-      dot: "bg-emerald-500",
+      pill: "bg-ok/10 text-ok border-ok/40",
+      dot: "bg-ok",
       label: "Completed",
     },
     partial: {
-      pill: "bg-amber-50 text-amber-700 border-amber-200/60",
-      dot: "bg-amber-500",
+      pill: "bg-sev-med/10 text-sev-med border-sev-med/40",
+      dot: "bg-sev-med",
       label: "Partial",
     },
     failed: {
-      pill: "bg-rose-50 text-rose-700 border-rose-200/60",
-      dot: "bg-rose-500",
+      pill: "bg-err/10 text-err border-err/40",
+      dot: "bg-err",
       label: "Failed",
     },
   };
@@ -314,7 +314,7 @@ export function ReportView({ report, className }: ReportViewProps) {
         <button
           type="button"
           onClick={() => routerPush("/history")}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors"
+          className="inline-flex items-center gap-1 font-jb text-xs font-semibold text-ink underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-brand"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           <span>Scan History</span>
@@ -324,7 +324,7 @@ export function ReportView({ report, className }: ReportViewProps) {
       {/* Main Title & Action Bar */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-3">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          <h2 className="font-sg text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             {MODULE_TITLES[report.module]} report
           </h2>
           {/* Accessible hidden h1 for screen reader and test assertions */}
@@ -333,11 +333,11 @@ export function ReportView({ report, className }: ReportViewProps) {
           {/* Severity badge pill */}
           <span
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium border",
+              "inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 font-jb text-xs font-medium border",
               currentSeverityStyle.pill
             )}
           >
-            <span className={cn("h-1.5 w-1.5 rounded-full", currentSeverityStyle.dot)} />
+            <span className={cn("h-1.5 w-1.5 rounded-none", currentSeverityStyle.dot)} />
             <span>{report.assessment.label}</span>
           </span>
 
@@ -345,11 +345,11 @@ export function ReportView({ report, className }: ReportViewProps) {
           <span
             data-report-status={report.status}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium border",
+              "inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 font-jb text-xs font-medium border",
               currentStatusStyle.pill
             )}
           >
-            <span className={cn("h-1.5 w-1.5 rounded-full", currentStatusStyle.dot)} />
+            <span className={cn("h-1.5 w-1.5 rounded-none", currentStatusStyle.dot)} />
             <span className="sr-only">Status: {currentStatusStyle.label}</span>
             <span aria-hidden="true">{currentStatusStyle.label}</span>
           </span>
@@ -362,13 +362,13 @@ export function ReportView({ report, className }: ReportViewProps) {
             variant="outline"
             size="sm"
             onClick={handleCopyId}
-            className="h-9 gap-1.5 rounded-xl border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs"
+            className="h-9 gap-1.5 rounded-none border-border bg-transparent px-3.5 text-xs font-medium text-foreground hover:bg-muted"
             aria-label="Copy report ID"
           >
             {copiedId ? (
-              <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-ok" aria-hidden="true" />
             ) : (
-              <Copy className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+              <Copy className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
             )}
             <span>{copiedId ? "Copied ID!" : "Copy report ID"}</span>
           </Button>
@@ -378,13 +378,13 @@ export function ReportView({ report, className }: ReportViewProps) {
             variant="outline"
             size="sm"
             onClick={handleCopyMarkdown}
-            className="h-9 gap-1.5 rounded-xl border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs"
+            className="h-9 gap-1.5 rounded-none border-border bg-transparent px-3.5 text-xs font-medium text-foreground hover:bg-muted"
             aria-label="Copy report as Markdown"
           >
             {copiedMd ? (
-              <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-ok" aria-hidden="true" />
             ) : (
-              <Copy className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+              <Copy className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
             )}
             <span>{copiedMd ? "Copied Markdown!" : "Copy Markdown"}</span>
           </Button>
@@ -394,13 +394,13 @@ export function ReportView({ report, className }: ReportViewProps) {
             variant="outline"
             size="sm"
             onClick={handleCopyJson}
-            className="h-9 gap-1.5 rounded-xl border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs"
+            className="h-9 gap-1.5 rounded-none border-border bg-transparent px-3.5 text-xs font-medium text-foreground hover:bg-muted"
             aria-label="Copy report as JSON"
           >
             {copiedJson ? (
-              <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-ok" aria-hidden="true" />
             ) : (
-              <Copy className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+              <Copy className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
             )}
             <span>{copiedJson ? "Copied JSON!" : "Copy JSON"}</span>
           </Button>
@@ -410,7 +410,7 @@ export function ReportView({ report, className }: ReportViewProps) {
             variant="outline"
             size="sm"
             onClick={handlePrint}
-            className="h-9 gap-1.5 rounded-xl border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs"
+            className="h-9 gap-1.5 rounded-none border-border bg-transparent px-3.5 text-xs font-medium text-foreground hover:bg-muted"
             aria-label="Print report"
           >
             <span>Print</span>
@@ -421,24 +421,24 @@ export function ReportView({ report, className }: ReportViewProps) {
             variant="outline"
             size="sm"
             onClick={() => setIsDialogOpen(true)}
-            className="h-9 gap-1.5 rounded-xl border-rose-200 bg-white px-3.5 text-xs font-medium text-rose-600 hover:bg-rose-50 hover:border-rose-300 shadow-2xs"
+            className="h-9 gap-1.5 rounded-none border-err/50 bg-transparent px-3.5 text-xs font-medium text-err hover:bg-err/10 hover:border-err"
             aria-label="Delete report"
           >
-            <Trash2 className="h-3.5 w-3.5 text-rose-600" aria-hidden="true" />
+            <Trash2 className="h-3.5 w-3.5 text-err" aria-hidden="true" />
             <span>Delete report</span>
           </Button>
         </div>
       </div>
 
       {deleteError ? (
-        <div data-no-print className="no-print text-xs text-rose-600">
+        <div data-no-print className="no-print text-xs text-err">
           {deleteError}
         </div>
       ) : null}
 
       {/* Target Summary Box */}
       <div>
-        <div className="inline-block rounded-xl border border-slate-200/90 bg-white px-3.5 py-1.5 font-mono text-xs text-slate-700 shadow-2xs">
+        <div className="inline-block rounded-none border border-border bg-muted/50 px-3.5 py-1.5 font-mono text-xs text-foreground">
           {report.targetSummary}
         </div>
       </div>
@@ -448,7 +448,7 @@ export function ReportView({ report, className }: ReportViewProps) {
       {report.status === "failed" ? (
         <Alert variant="destructive">
           <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-err" aria-hidden="true" />
             <div>
               <AlertTitle>Analysis did not complete</AlertTitle>
               <AlertDescription>
@@ -466,35 +466,35 @@ export function ReportView({ report, className }: ReportViewProps) {
         <div className="space-y-6 lg:col-span-8">
           {/* Rule-Based Score Card (when score exists) */}
           {hasScore ? (
-            <Card className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+            <Card className="rounded-none border border-border bg-card p-6">
               <CardContent className="p-0">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                   Rule-based score
                 </div>
 
                 <div className="mt-3 flex flex-col gap-6 sm:flex-row sm:items-center">
                   {/* Big Number */}
                   <div className="shrink-0 flex items-baseline">
-                    <span className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900">
+                    <span className="text-4xl sm:text-5xl font-black tracking-tight text-foreground">
                       {report.assessment.score}
                     </span>
-                    <span className="ml-1.5 text-xs font-semibold text-slate-400">/ 100</span>
+                    <span className="ml-1.5 text-xs font-semibold text-muted-foreground">/ 100</span>
                   </div>
 
                   {/* Multi-segment Gauge */}
                   <div className="flex-1 w-full space-y-2">
-                    <div className="relative h-2 w-full rounded-full flex overflow-hidden bg-slate-100">
-                      <div className="h-full w-1/4" style={{ backgroundColor: "#10b981" }} />
-                      <div className="h-full w-1/4" style={{ backgroundColor: "#eab308" }} />
-                      <div className="h-full w-1/4" style={{ backgroundColor: "#f97316" }} />
-                      <div className="h-full w-1/4" style={{ backgroundColor: "#ef4444" }} />
+                    <div className="relative h-2 w-full rounded-none flex overflow-hidden bg-muted">
+                      <div className="h-full w-1/4" style={{ backgroundColor: "var(--ok)" }} />
+                      <div className="h-full w-1/4" style={{ backgroundColor: "var(--sev-low)" }} />
+                      <div className="h-full w-1/4" style={{ backgroundColor: "var(--sev-med)" }} />
+                      <div className="h-full w-1/4" style={{ backgroundColor: "var(--sev-high)" }} />
                       {/* Marker indicator line */}
                       <div
-                        className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-1 h-4 rounded-full bg-slate-900 shadow-xs"
+                        className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-1 h-4 rounded-none bg-foreground"
                         style={{ left: `${scoreVal}%` }}
                       />
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 font-medium">
+                    <div className="flex items-center justify-between text-[11px] text-muted-foreground font-medium">
                       <span>0 · None detected</span>
                       <span>Low</span>
                       <span>Medium</span>
@@ -503,7 +503,7 @@ export function ReportView({ report, className }: ReportViewProps) {
                   </div>
                 </div>
 
-                <p className="mt-4 text-xs leading-relaxed text-slate-500">
+                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
                   The score shows how many phishing-style patterns matched. It is not a probability,
                   and it cannot show that a URL is risk-free.
                 </p>
@@ -515,31 +515,31 @@ export function ReportView({ report, className }: ReportViewProps) {
           ) : null}
 
           {/* Findings Card */}
-          <Card className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+          <Card className="rounded-none border border-border bg-card p-6">
             <CardContent className="p-0 space-y-5">
               {/* Card Header with count & outcome badges */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
-                <h2 className="text-lg font-bold text-slate-900">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-4">
+                <h2 className="text-lg font-bold text-foreground">
                   Findings · {report.findings.length} checks
                 </h2>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-lg border border-rose-200/70 bg-rose-50/80 px-2 py-0.5 text-xs font-medium text-rose-600">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-err/40 bg-err/10 px-2 py-0.5 text-xs font-medium text-err">
                     <X className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                     <span>Failed {failCount}</span>
                   </span>
 
-                  <span className="inline-flex items-center gap-1 rounded-lg border border-amber-200/70 bg-amber-50/80 px-2 py-0.5 text-xs font-medium text-amber-700">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-sev-med/40 bg-sev-med/10 px-2 py-0.5 text-xs font-medium text-sev-med">
                     <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                     <span>Warning {warnCount}</span>
                   </span>
 
-                  <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-200/70 bg-emerald-50/80 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-ok/40 bg-ok/10 px-2 py-0.5 text-xs font-medium text-ok">
                     <Check className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                     <span>Pass {passCount}</span>
                   </span>
 
-                  <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-border bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                     <CircleDashed className="h-3 w-3" aria-hidden="true" />
                     <span>Not assessed {notAssessedCount}</span>
                   </span>
@@ -548,9 +548,9 @@ export function ReportView({ report, className }: ReportViewProps) {
 
               {/* Finding items list */}
               {report.findings.length === 0 ? (
-                <p className="text-sm text-slate-500 py-4">No findings available</p>
+                <p className="text-sm text-muted-foreground py-4">No findings available</p>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-border">
                   {sortedFindings.map((finding, idx) => {
                     const isExtraPass = isExtraPassCheck[idx];
 
@@ -570,7 +570,7 @@ export function ReportView({ report, className }: ReportViewProps) {
                             {finding.outcome === "fail" && (
                               <span
                                 data-outcome="fail"
-                                className="inline-flex items-center gap-1 rounded-lg border border-rose-200/80 bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-600 shadow-2xs"
+                                className="inline-flex items-center gap-1 rounded-none border border-err/40 bg-err/10 px-2 py-0.5 text-xs font-semibold text-err"
                               >
                                 <X className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                                 <span>
@@ -581,7 +581,7 @@ export function ReportView({ report, className }: ReportViewProps) {
                             {finding.outcome === "warn" && (
                               <span
                                 data-outcome="warn"
-                                className="inline-flex items-center gap-1 rounded-lg border border-amber-200/80 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 shadow-2xs"
+                                className="inline-flex items-center gap-1 rounded-none border border-sev-med/40 bg-sev-med/10 px-2 py-0.5 text-xs font-semibold text-sev-med"
                               >
                                 <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                                 <span>
@@ -592,7 +592,7 @@ export function ReportView({ report, className }: ReportViewProps) {
                             {finding.outcome === "pass" && (
                               <span
                                 data-outcome="pass"
-                                className="inline-flex items-center gap-1 rounded-lg border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 shadow-2xs"
+                                className="inline-flex items-center gap-1 rounded-none border border-ok/40 bg-ok/10 px-2 py-0.5 text-xs font-semibold text-ok"
                               >
                                 <Check className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                                 <span>
@@ -603,7 +603,7 @@ export function ReportView({ report, className }: ReportViewProps) {
                             {finding.outcome === "not_assessed" && (
                               <span
                                 data-outcome="not_assessed"
-                                className="inline-flex items-center gap-1 rounded-lg border border-dashed border-slate-300 bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 shadow-2xs"
+                                className="inline-flex items-center gap-1 rounded-none border border-dashed border-border bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground"
                               >
                                 <CircleDashed className="h-3 w-3" aria-hidden="true" />
                                 <span>
@@ -617,26 +617,26 @@ export function ReportView({ report, className }: ReportViewProps) {
                           <div className="min-w-0 flex-1 space-y-1">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
-                                <span className="text-sm font-semibold text-slate-900">
+                                <span className="text-sm font-semibold text-foreground">
                                   {finding.title}
                                 </span>
-                                <span className="font-mono text-[11px] text-slate-400">
+                                <span className="font-mono text-[11px] text-muted-foreground">
                                   {finding.code}
                                 </span>
                               </div>
-                              <span className="text-xs text-slate-400 font-normal">
+                              <span className="text-xs text-muted-foreground font-normal">
                                 Severity: {finding.severity}
                               </span>
                             </div>
 
-                            <p className="text-xs text-slate-500 leading-relaxed">
+                            <p className="text-xs text-muted-foreground leading-relaxed">
                               {finding.explanation}
                             </p>
 
                             {finding.evidence ? (
                               finding.evidence.includes(":") ? (
                                 <div className="pt-1">
-                                  <span className="inline-block rounded-md border border-slate-200/80 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-600">
+                                  <span className="inline-block rounded-none border border-border bg-muted px-2 py-0.5 font-mono text-[11px] text-foreground">
                                     {finding.evidence}
                                   </span>
                                 </div>
@@ -658,11 +658,11 @@ export function ReportView({ report, className }: ReportViewProps) {
 
               {/* Show more passed checks toggle */}
               {hiddenPassCount > 0 ? (
-                <div className="pt-3 border-t border-slate-100">
+                <div className="pt-3 border-t border-border">
                   <button
                     type="button"
                     onClick={() => setShowAllPassed((prev) => !prev)}
-                    className="text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors"
+                    className="font-jb text-xs font-semibold text-foreground underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-brand"
                   >
                     {showAllPassed
                       ? "Hide passed checks"
@@ -678,17 +678,17 @@ export function ReportView({ report, className }: ReportViewProps) {
 
           {/* Technical Details (if present) */}
           {renderableDetails.length > 0 ? (
-            <Card className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+            <Card className="rounded-none border border-border bg-card p-5">
               <CardContent className="p-0 space-y-3">
-                <h2 className="text-base font-semibold text-slate-900">Technical details</h2>
+                <h2 className="text-base font-semibold text-foreground">Technical details</h2>
                 <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {renderableDetails.map((detail) => (
                     <div
                       key={detail.key}
-                      className="rounded-xl border border-slate-100 bg-slate-50/70 p-3"
+                      className="rounded-none border border-border bg-muted/60 p-3"
                     >
-                      <dt className="text-xs font-medium text-slate-400">{detail.label}</dt>
-                      <dd className="mt-1 break-words font-mono text-xs text-slate-800 font-medium">
+                      <dt className="text-xs font-medium text-muted-foreground">{detail.label}</dt>
+                      <dd className="mt-1 break-words font-mono text-xs text-foreground font-medium">
                         {detail.value}
                       </dd>
                     </div>
@@ -702,30 +702,30 @@ export function ReportView({ report, className }: ReportViewProps) {
         {/* Right Column (4 cols) */}
         <div className="space-y-6 lg:col-span-4">
           {/* Card 1: Report Details */}
-          <Card className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+          <Card className="rounded-none border border-border bg-card p-5">
             <CardContent className="p-0 space-y-3.5">
-              <h2 className="text-base font-semibold text-slate-900">Report details</h2>
+              <h2 className="text-base font-semibold text-foreground">Report details</h2>
 
-              <dl className="divide-y divide-slate-100 text-xs">
+              <dl className="divide-y divide-border text-xs">
                 <div className="flex items-center justify-between py-2 first:pt-0">
-                  <dt className="text-slate-500 font-medium">Module</dt>
-                  <dd className="font-semibold text-slate-900">{MODULE_LABELS[report.module]}</dd>
+                  <dt className="text-muted-foreground font-medium">Module</dt>
+                  <dd className="font-semibold text-foreground">{MODULE_LABELS[report.module]}</dd>
                 </div>
                 <div className="flex items-center justify-between py-2">
-                  <dt className="text-slate-500 font-medium">Scanned</dt>
-                  <dd className="font-semibold text-slate-900">
+                  <dt className="text-muted-foreground font-medium">Scanned</dt>
+                  <dd className="font-semibold text-foreground">
                     {formatScannedDate(report.createdAt)}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between py-2">
-                  <dt className="text-slate-500 font-medium">Expires</dt>
-                  <dd className="font-semibold text-slate-900">
+                  <dt className="text-muted-foreground font-medium">Expires</dt>
+                  <dd className="font-semibold text-foreground">
                     {formatExpiresDate(report.createdAt, report.module)}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between py-2">
-                  <dt className="text-slate-500 font-medium">Report ID</dt>
-                  <dd className="font-mono text-slate-700 font-medium">
+                  <dt className="text-muted-foreground font-medium">Report ID</dt>
+                  <dd className="font-mono text-foreground font-medium">
                     {report.scanId}
                   </dd>
                 </div>
@@ -738,23 +738,23 @@ export function ReportView({ report, className }: ReportViewProps) {
           </Card>
 
           {/* Card 2: How this was analysed */}
-          <Card className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+          <Card className="rounded-none border border-border bg-card p-5">
             <CardContent className="p-0 space-y-2">
-              <h2 className="text-base font-semibold text-slate-900">How this was analysed</h2>
-              <p className="text-xs leading-relaxed text-slate-500">
+              <h2 className="text-base font-semibold text-foreground">How this was analysed</h2>
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 {MODULE_ANALYSIS_METHODS[report.module]}
               </p>
             </CardContent>
           </Card>
 
           {/* Card 3: Next steps */}
-          <Card className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+          <Card className="rounded-none border border-border bg-card p-5">
             <CardContent className="p-0 space-y-2.5">
-              <h2 className="text-base font-semibold text-slate-900">Next steps</h2>
-              <ul className="space-y-1.5 text-xs leading-relaxed text-slate-600">
+              <h2 className="text-base font-semibold text-foreground">Next steps</h2>
+              <ul className="space-y-1.5 text-xs leading-relaxed text-muted-foreground">
                 {MODULE_NEXT_STEPS[report.module].map((step, i) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <span className="text-slate-400 select-none">•</span>
+                    <span className="text-muted-foreground select-none">•</span>
                     <span>{step}</span>
                   </li>
                 ))}

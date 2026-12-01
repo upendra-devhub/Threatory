@@ -8,7 +8,7 @@ export default function NotFound() {
     <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
       <Card className="max-w-md w-full text-center border-border">
         <CardHeader className="flex flex-col items-center pb-2">
-          <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-3 text-muted-foreground">
+          <div className="w-12 h-12 rounded-none border border-border bg-muted flex items-center justify-center mb-3 text-muted-foreground">
             <FileQuestion className="w-6 h-6" aria-hidden="true" />
           </div>
           <CardTitle as="h1" className="text-xl font-bold">

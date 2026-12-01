@@ -19,10 +19,10 @@ export function ConsentCheckbox({
   return (
     <div
       className={cn(
-        "space-y-2 rounded-xl border p-4 transition-colors",
+        "space-y-2 rounded-none border p-4 transition-colors",
         error
-          ? "border-destructive/60 bg-destructive/5"
-          : "border-blue-100 bg-[#f0f7ff]"
+          ? "border-err/60 bg-err/10"
+          : "border-border bg-muted/50"
       )}
       data-testid="privacy-consent-container"
     >
@@ -35,17 +35,17 @@ export function ConsentCheckbox({
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           aria-label="I consent to this analysis. I confirm that I have the right to submit this information and consent to its analysis by Threatory."
-          className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600"
+          className="mt-1 h-4 w-4 shrink-0 rounded-none border-line bg-black text-brand focus:ring-ring cursor-pointer accent-brand"
           {...register("consent")}
         />
         <label
           htmlFor="privacy-consent"
-          className="text-xs sm:text-sm leading-relaxed text-slate-800 select-none cursor-pointer"
+          className="text-xs sm:text-sm leading-relaxed text-foreground select-none cursor-pointer"
         >
-          <span className="font-bold text-slate-900 block">
+          <span className="font-bold text-foreground block">
             I consent to this analysis.
           </span>
-          <span className="text-xs text-slate-600 block mt-0.5">
+          <span className="text-xs text-muted-foreground block mt-0.5">
             This information is mine, or I am authorised to submit it. It is analysed exactly as entered. No profile page is visited.
           </span>
           <span className="sr-only">

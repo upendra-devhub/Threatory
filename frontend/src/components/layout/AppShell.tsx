@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ShieldCheck, X } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { ArrowIcon } from "@/components/brand/ArrowIcon";
+import { ThreatoryMark } from "@/components/brand/ThreatoryMark";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useAuth } from "@/features/auth";
+import { cn } from "@/lib/utils";
 import { ApiStatusIndicator } from "./ApiStatusIndicator";
 import { isNavItemActive, NAV_GROUPS } from "./navigation";
 
@@ -15,40 +17,95 @@ export interface AppShellProps {
   statusIndicator?: ReactNode;
 }
 
-function BrandMark({ href = "/dashboard" }: { href?: string }) {
+function SidebarBrand({ href = "/dashboard" }: { href?: string }) {
   return (
-    <Link
-      href={href}
-      className="inline-flex items-center gap-3 rounded-lg px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-    >
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
-        <ShieldCheck className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
-      </span>
+    <Link href={href} className="inline-flex items-center gap-3 px-1 py-1">
+      <ThreatoryMark data-intro="brand" className="h-9 w-9 text-ink" />
       <span className="flex flex-col leading-none">
-        <span className="text-base font-bold tracking-tight text-slate-900">Threatory</span>
-        <span className="text-[11px] font-normal text-slate-400 mt-1">Digital threat analysis</span>
+        <span className="font-sg text-[20px] leading-[24px] font-bold tracking-[-0.02em] text-ink">
+          Threatory
+        </span>
+        <span className="mt-0.5 font-jb text-[12px] leading-[16px] font-normal text-lab">
+          Digital threat analysis
+        </span>
       </span>
     </Link>
   );
 }
 
-interface NavListProps {
+interface SidebarNavListProps {
   pathname: string;
-  onNavigate?: () => void;
 }
 
-function NavList({ pathname, onNavigate }: NavListProps) {
+function SidebarNavList({ pathname }: SidebarNavListProps) {
   return (
-    <div className="space-y-6">
+    <div>
       {NAV_GROUPS.map((group) => (
-        <div key={group.category} className="space-y-1">
-          <div className="px-3 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+        <div key={group.category} className="mt-7 first:mt-6">
+          <div className="px-3 font-jb text-[11.5px] font-normal uppercase tracking-[0.22em] text-lab">
             {group.category}
           </div>
-          <ul className="space-y-1 mt-1.5">
+          <ul className="mt-2 space-y-0.5">
             {group.items.map((item) => {
               const Icon = item.icon;
               const active = isNavItemActive(pathname, item.href);
+
+              return (
+                <li key={item.href} data-intro="nav">
+                  <Link
+                    href={item.href}
+                    aria-label={item.ariaLabel || item.label}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "relative flex h-[44px] items-center gap-3 rounded-none px-3 font-sg text-[17px] tracking-[-0.4px] transition-colors",
+                      active
+                        ? "bg-white/[0.06] font-[480] text-ink"
+                        : "font-normal text-sub [@media(hover:hover)]:hover:bg-white/[0.04] [@media(hover:hover)]:hover:text-ink"
+                    )}
+                  >
+                    {active ? (
+                      <span
+                        className="absolute inset-y-0 left-0 w-[2px] bg-brand"
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    <Icon
+                      className="h-[18px] w-[18px] shrink-0"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+interface MobileNavListProps {
+  pathname: string;
+  onNavigate: () => void;
+}
+
+function MobileNavList({ pathname, onNavigate }: MobileNavListProps) {
+  let rowIndex = 0;
+
+  return (
+    <div className="space-y-6">
+      {NAV_GROUPS.map((group) => (
+        <div key={group.category} className="space-y-2">
+          <div className="font-jb text-[11.5px] font-normal uppercase tracking-[0.22em] text-lab">
+            {group.category}
+          </div>
+          <ul className="space-y-1">
+            {group.items.map((item) => {
+              const active = isNavItemActive(pathname, item.href);
+              const delay = `${0.08 + rowIndex * 0.06}s`;
+              rowIndex += 1;
 
               return (
                 <li key={item.href}>
@@ -57,27 +114,15 @@ function NavList({ pathname, onNavigate }: NavListProps) {
                     onClick={onNavigate}
                     aria-label={item.ariaLabel || item.label}
                     aria-current={active ? "page" : undefined}
+                    style={{ animationDelay: delay }}
                     className={cn(
-                      "relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                      "thr-menu-row flex min-h-[44px] items-center rounded-none py-1 font-sg text-[30px] leading-[34px] font-[700] tracking-[-1px] transition-colors",
                       active
-                        ? "bg-[#edf3ff] font-semibold text-blue-700"
-                        : "text-slate-600 hover:bg-slate-100/70 hover:text-slate-900"
+                        ? "border-l-2 border-brand pl-3 text-ink"
+                        : "text-sub [@media(hover:hover)]:hover:text-ink"
                     )}
                   >
-                    {active ? (
-                      <span
-                        className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-1 rounded-r-full bg-blue-600"
-                        aria-hidden="true"
-                      />
-                    ) : null}
-                    <Icon
-                      className={cn(
-                        "h-4 w-4 shrink-0",
-                        active ? "text-blue-700" : "text-slate-500"
-                      )}
-                      aria-hidden="true"
-                    />
-                    <span>{item.label}</span>
+                    {item.label}
                   </Link>
                 </li>
               );
@@ -95,31 +140,13 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
   const pathname = usePathname() ?? "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
+  const sheetCloseButtonRef = useRef<HTMLButtonElement | null>(null);
 
-  // Authentication state
   const { user, signOut } = useAuth();
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
-
-  useEffect(() => {
-    if (!mobileMenuOpen) {
-      return;
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setMobileMenuOpen(false);
-        toggleButtonRef.current?.focus();
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [mobileMenuOpen]);
 
   function closeMobileMenu() {
     setMobileMenuOpen(false);
@@ -135,119 +162,239 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
   const brandHref = user ? "/dashboard" : "/";
 
   return (
-    <div className="min-h-screen bg-[#f4f7fb] text-slate-900">
+    <div className="min-h-screen bg-black text-ink">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border focus:border-border focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-none focus:border focus:border-ink focus:bg-black focus:px-3 focus:py-2 focus:font-jb focus:text-sm focus:text-ink"
       >
         Skip to main content
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-slate-200/80 lg:bg-white">
-        <div className="flex h-20 items-center px-6">
-          <BrandMark href={brandHref} />
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-[264px] xl:w-[280px] lg:flex-col lg:border-r lg:border-line-soft lg:bg-black lg:px-5 lg:py-7 print:hidden">
+        <div className="shrink-0">
+          <SidebarBrand href={brandHref} />
         </div>
-        <nav aria-label="Primary navigation" className="flex-1 overflow-y-auto px-4 py-2">
-          <NavList pathname={pathname} />
+
+        <nav aria-label="Primary navigation" className="mt-1 flex-1 overflow-y-auto pb-6">
+          <SidebarNavList pathname={pathname} />
         </nav>
-        <div className="p-4">
+
+        <div className="hairline-t shrink-0 pt-5">
           {user ? (
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-3 shadow-xs">
+            <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-700 font-bold text-sm">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-line bg-black font-jb text-sm font-[480] text-ink">
                   {user.email.charAt(0).toUpperCase()}
                 </div>
-                <div className="overflow-hidden">
-                  <div className="text-[11px] text-slate-400">Signed in</div>
-                  <div className="text-sm font-semibold text-slate-900 truncate" title={user.email}>
+                <div className="min-w-0 flex-1">
+                  <div className="font-jb text-[12px] leading-4 font-normal text-lab">
+                    Signed in
+                  </div>
+                  <div
+                    className="truncate font-jb text-[13.5px] leading-5 font-normal text-ink"
+                    title={user.email}
+                  >
                     {user.email}
                   </div>
                 </div>
               </div>
               <Button
+                type="button"
                 variant="outline"
-                size="sm"
                 onClick={() => void signOut()}
-                className="w-full text-xs font-medium text-slate-700 hover:text-slate-900 rounded-xl"
+                className="h-10 min-w-0 w-full rounded-none border-line bg-transparent px-4 font-sg text-[16px] font-[480] text-ink [@media(hover:hover)]:hover:border-ink [@media(hover:hover)]:hover:bg-transparent"
               >
                 Sign out
               </Button>
             </div>
           ) : (
-            <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-2 text-center">
-              <div className="text-xs font-medium text-slate-700">Get started with Threatory</div>
-              <Button variant="default" size="sm" asChild className="w-full bg-blue-600 hover:bg-blue-700 text-xs rounded-xl">
-                <Link href="/signup">Create account</Link>
+            <div className="space-y-2">
+              <div className="font-jb text-xs text-lab">Get started with Threatory</div>
+              <Button variant="default" size="sm" asChild className="h-10 min-w-0 w-full text-sm">
+                <Link href="/signup">
+                  <span>Create account</span>
+                  <ArrowIcon />
+                </Link>
               </Button>
-              <Button variant="outline" size="sm" asChild className="w-full text-xs rounded-xl">
+              <Button variant="outline" size="sm" asChild className="h-10 min-w-0 w-full text-sm">
                 <Link href="/signin">Sign in</Link>
               </Button>
             </div>
           )}
-          {resolvedStatusIndicator && <div className="mt-2 text-center">{resolvedStatusIndicator}</div>}
+
+          {resolvedStatusIndicator ? (
+            <div className="mt-4">{resolvedStatusIndicator}</div>
+          ) : null}
         </div>
       </aside>
 
-      {/* Mobile top header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white px-4 py-3 lg:hidden">
-        <div className="flex items-center justify-between gap-3">
-          <BrandMark href={brandHref} />
-          <Button
-            ref={toggleButtonRef}
-            type="button"
-            variant="outline"
-            size="icon"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-          >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </Button>
-        </div>
+      {/* Mobile and tablet top header */}
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line-soft bg-black px-5 sm:px-8 lg:hidden print:hidden">
+        <Link href={brandHref} aria-label="Threatory" className="inline-flex items-center">
+          <ThreatoryMark className="h-[30px] w-[30px] text-ink" />
+        </Link>
 
-        {mobileMenuOpen ? (
-          <div id="mobile-navigation" className="border-t border-slate-200/80 bg-white px-2 py-4 space-y-4">
-            <nav aria-label="Mobile navigation">
-              <NavList pathname={pathname} onNavigate={closeMobileMenu} />
+        <button
+          ref={toggleButtonRef}
+          type="button"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          className="flex h-11 w-11 items-center justify-center rounded-none text-ink"
+        >
+          <span className="relative flex h-[16px] w-6 flex-col justify-between" aria-hidden="true">
+            <span
+              className={cn(
+                "block h-[2px] w-full bg-ink transition-transform duration-200",
+                mobileMenuOpen && "translate-y-[7px] rotate-45"
+              )}
+            />
+            <span
+              className={cn(
+                "block h-[2px] w-full bg-ink transition-opacity duration-200",
+                mobileMenuOpen && "opacity-0"
+              )}
+            />
+            <span
+              className={cn(
+                "block h-[2px] bg-ink transition-all duration-200",
+                mobileMenuOpen ? "w-full -translate-y-[7px] -rotate-45" : "w-[47%]"
+              )}
+            />
+          </span>
+        </button>
+      </header>
+
+      {/* Fullscreen mobile menu Sheet (Radix Dialog) */}
+      <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+        <SheetContent
+          id="mobile-navigation"
+          side="full"
+          hideCloseButton
+          aria-describedby={undefined}
+          onOpenAutoFocus={(e) => {
+            e.preventDefault();
+            sheetCloseButtonRef.current?.focus();
+          }}
+          onCloseAutoFocus={(e) => {
+            e.preventDefault();
+            toggleButtonRef.current?.focus();
+          }}
+          className="flex flex-col justify-between overflow-y-auto bg-black px-5 pb-8 sm:px-8"
+        >
+          <div>
+            <div className="flex h-16 items-center justify-between">
+              <Link
+                href={brandHref}
+                onClick={closeMobileMenu}
+                aria-label="Threatory"
+                className="inline-flex items-center"
+              >
+                <ThreatoryMark className="h-[30px] w-[30px] text-ink" />
+              </Link>
+
+              <SheetClose asChild>
+                <button
+                  ref={sheetCloseButtonRef}
+                  type="button"
+                  aria-label="Close navigation menu"
+                  className="flex h-11 w-11 items-center justify-center rounded-none text-ink"
+                >
+                  <span className="relative flex h-[16px] w-6 items-center justify-center" aria-hidden="true">
+                    <span className="absolute block h-[2px] w-full rotate-45 bg-ink" />
+                    <span className="absolute block h-[2px] w-full -rotate-45 bg-ink" />
+                  </span>
+                </button>
+              </SheetClose>
+            </div>
+
+            <div className="thr-menu-rule h-[2px] w-full bg-brand" aria-hidden="true" />
+
+            <SheetTitle className="mt-6 font-jb text-[11.5px] font-normal uppercase tracking-[0.22em] text-lab">
+              MENU
+            </SheetTitle>
+
+            <nav aria-label="Mobile navigation" className="mt-5">
+              <MobileNavList pathname={pathname} onNavigate={closeMobileMenu} />
             </nav>
+          </div>
+
+          <div className="hairline-t mt-8 pt-5">
             {user ? (
-              <div className="border-t border-slate-200 pt-3 px-2">
-                <div className="text-xs text-slate-500 mb-2 truncate">Signed in as {user.email}</div>
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-line bg-black font-jb text-sm font-[480] text-ink">
+                    {user.email.charAt(0).toUpperCase()}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-jb text-[12px] leading-4 font-normal text-lab">
+                      Signed in
+                    </div>
+                    <div
+                      className="truncate font-jb text-[13.5px] leading-5 font-normal text-ink"
+                      title={user.email}
+                    >
+                      {user.email}
+                    </div>
+                  </div>
+                </div>
                 <Button
+                  type="button"
                   variant="outline"
-                  size="sm"
                   onClick={() => {
                     closeMobileMenu();
                     void signOut();
                   }}
-                  className="w-full text-xs rounded-xl"
+                  className="h-11 min-w-0 w-full rounded-none border-line bg-transparent px-4 font-sg text-[16px] font-[480] text-ink [@media(hover:hover)]:hover:border-ink [@media(hover:hover)]:hover:bg-transparent"
                 >
                   Sign out
                 </Button>
               </div>
             ) : (
-              <div className="border-t border-slate-200 pt-3 px-2 space-y-2">
-                <Button variant="default" size="sm" asChild className="w-full bg-blue-600 hover:bg-blue-700 text-xs rounded-xl">
-                  <Link href="/signup">Create account</Link>
+              <div className="space-y-2">
+                <Button
+                  variant="default"
+                  size="sm"
+                  asChild
+                  className="h-11 min-w-0 w-full text-sm"
+                >
+                  <Link href="/signup" onClick={closeMobileMenu}>
+                    <span>Create account</span>
+                    <ArrowIcon />
+                  </Link>
                 </Button>
-                <Button variant="outline" size="sm" asChild className="w-full text-xs rounded-xl">
-                  <Link href="/signin">Sign in</Link>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  asChild
+                  className="h-11 min-w-0 w-full text-sm"
+                >
+                  <Link href="/signin" onClick={closeMobileMenu}>
+                    Sign in
+                  </Link>
                 </Button>
               </div>
             )}
+
+            {resolvedStatusIndicator ? (
+              <div className="mt-4">{resolvedStatusIndicator}</div>
+            ) : null}
           </div>
-        ) : null}
-      </header>
+        </SheetContent>
+      </Sheet>
 
       {/* Main content area */}
-      <div className="lg:pl-64">
-        <main id="main-content" className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-10">
+      <div className="relative min-h-screen bg-black lg:pl-[264px] xl:pl-[280px] print:pl-0">
+        <div
+          className="thr-ambient pointer-events-none fixed inset-0 z-0 print:hidden"
+          aria-hidden="true"
+        />
+        <main
+          id="main-content"
+          className="relative z-10 mx-auto w-full max-w-[1240px] px-5 pt-6 pb-12 sm:px-8 sm:pt-8 lg:px-12 lg:pt-11 xl:px-14 xl:pt-12"
+        >
           {children}
         </main>
       </div>

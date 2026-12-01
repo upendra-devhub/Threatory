@@ -50,10 +50,10 @@ export function PrivacyAnalyzerView({
     <div className="space-y-6">
       {/* Page Header */}
       <div className="space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="font-sg text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
           Privacy Analyzer
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 max-w-3xl leading-relaxed">
+        <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
           See what your own public details could reveal when taken together. You supply the information, and Threatory only analyses what you submit.
         </p>
       </div>
@@ -62,7 +62,7 @@ export function PrivacyAnalyzerView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Form Card + Analysis Progress / Error / Result */}
         <div className="lg:col-span-8 space-y-6">
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+          <div className="rounded-none border border-border bg-card p-6">
             <PrivacyScanForm
               onSubmit={handleScan}
               isLoading={privacyScan.isPending}

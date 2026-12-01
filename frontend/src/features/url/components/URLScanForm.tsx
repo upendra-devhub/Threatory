@@ -69,7 +69,7 @@ export function URLScanForm({
   return (
     <form onSubmit={handleFormSubmit} className="space-y-4" noValidate>
       <div className="space-y-1.5">
-        <label htmlFor="url-input" className="block text-xs font-semibold text-slate-700">
+        <label htmlFor="url-input" className="block text-xs font-semibold text-foreground">
           URL to analyze
         </label>
 
@@ -84,21 +84,21 @@ export function URLScanForm({
             disabled={isLoading}
             aria-invalid={!!errorMessage}
             aria-describedby={errorMessage ? "url-error url-helper" : "url-helper"}
-            className="font-mono text-xs sm:text-sm text-slate-800 bg-white border border-slate-200 rounded-xl px-4 py-3 pr-24 w-full focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:border-blue-600"
+            className="font-mono text-xs sm:text-sm text-foreground bg-black border border-border rounded-none px-4 py-3 pr-24 w-full"
             {...register("url")}
           />
-          <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-mono text-xs text-slate-400">
+          <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-mono text-xs text-muted-foreground">
             {charCount} / 2048
           </span>
         </div>
 
         {errorMessage && (
-          <p id="url-error" role="alert" className="text-xs font-medium text-red-600 mt-1">
+          <p id="url-error" role="alert" className="text-xs font-medium text-err mt-1">
             {errorMessage}
           </p>
         )}
 
-        <p id="url-helper" className="text-xs text-slate-400 mt-1">
+        <p id="url-helper" className="text-xs text-muted-foreground mt-1">
           Enter a complete URL beginning with <code className="font-mono">http://</code> or{" "}
           <code className="font-mono">https://</code>. The destination website will not be visited.
         </p>
@@ -110,8 +110,7 @@ export function URLScanForm({
         <Button
           type="submit"
           disabled={isLoading}
-          style={{ backgroundColor: "#1d4ed8", color: "#ffffff" }}
-          className="hover:bg-blue-700 font-medium px-6 py-2.5 rounded-xl text-sm shadow-sm transition-all min-w-[130px] self-end sm:self-auto shrink-0"
+          className="bg-brand hover:bg-brand-hover text-ink font-medium px-6 py-2.5 rounded-none text-sm transition-all min-w-[130px] self-end sm:self-auto shrink-0"
           aria-label="Analyze URL"
         >
           {isLoading ? (

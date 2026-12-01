@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Report } from "@threatory/contracts";
 import { LimitationsPanel } from "@/components/reports/LimitationsPanel";
 import { URLDetailsCard } from "./URLDetailsCard";
+import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
 
 export interface URLScanResultProps {
@@ -46,34 +47,34 @@ interface RiskConfig {
 
 const DEFAULT_RISK: RiskConfig = {
   label: "Medium",
-  dot: "#f97316",
-  bg: "#fff7ed",
-  color: "#c2410c",
-  border: "#ffedd5",
+  dot: "var(--sev-med)",
+  bg: "rgba(249, 115, 22, 0.1)",
+  color: "var(--sev-med)",
+  border: "rgba(249, 115, 22, 0.4)",
 };
 
 const RISK_BADGE: Record<string, RiskConfig> = {
   none_detected: {
     label: "None detected",
-    dot: "#10b981",
-    bg: "#ecfdf5",
-    color: "#047857",
-    border: "#d1fae5",
+    dot: "var(--ok)",
+    bg: "rgba(34, 197, 94, 0.1)",
+    color: "var(--ok)",
+    border: "rgba(34, 197, 94, 0.4)",
   },
   low: {
     label: "Low",
-    dot: "#f59e0b",
-    bg: "#fffbeb",
-    color: "#b45309",
-    border: "#fef3c7",
+    dot: "var(--sev-low)",
+    bg: "rgba(234, 179, 8, 0.1)",
+    color: "var(--sev-low)",
+    border: "rgba(234, 179, 8, 0.4)",
   },
   medium: DEFAULT_RISK,
   high: {
     label: "High",
-    dot: "#ef4444",
-    bg: "#fef2f2",
-    color: "#b91c1c",
-    border: "#fee2e2",
+    dot: "var(--sev-high)",
+    bg: "rgba(255, 90, 91, 0.1)",
+    color: "var(--err)",
+    border: "rgba(255, 90, 91, 0.4)",
   },
 };
 
@@ -135,7 +136,7 @@ export function URLScanResult({ report }: URLScanResultProps) {
 
   return (
     <div
-      className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm space-y-6"
+      className="rounded-none border border-border bg-card p-6 space-y-6"
       data-testid="url-scan-result"
     >
       {/* Top Section: Result header & Score Gauge */}
@@ -143,9 +144,9 @@ export function URLScanResult({ report }: URLScanResultProps) {
         {/* Left: Result, Badge, Timestamp & Summary */}
         <div className="max-w-xl">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="text-lg font-bold text-slate-900">Result</h2>
+            <h2 className="font-sg text-lg font-bold text-foreground">Result</h2>
             <span
-              className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 rounded-none border px-2.5 py-0.5 text-xs font-semibold"
               style={{
                 backgroundColor: riskCfg.bg,
                 color: riskCfg.color,
@@ -153,18 +154,18 @@ export function URLScanResult({ report }: URLScanResultProps) {
               }}
             >
               <span
-                className="h-1.5 w-1.5 rounded-full"
+                className="h-1.5 w-1.5 rounded-none"
                 style={{ backgroundColor: riskCfg.dot }}
                 aria-hidden="true"
               />
               <span>{report.assessment.label || riskCfg.label}</span>
             </span>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-muted-foreground">
               Completed · {dateDisplay}
             </span>
           </div>
 
-          <p className="mt-2 text-xs leading-relaxed text-slate-600">
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             {summaryText}
           </p>
         </div>
@@ -172,10 +173,10 @@ export function URLScanResult({ report }: URLScanResultProps) {
         {/* Right: Score and Segmented Gauge */}
         <div className="shrink-0 sm:text-right">
           <div className="flex items-baseline sm:justify-end gap-1">
-            <span className="text-4xl font-bold tracking-tight text-slate-900 leading-none">
+            <span className="text-4xl font-bold tracking-tight text-foreground leading-none">
               {score}
             </span>
-            <span className="text-xs font-medium text-slate-400">
+            <span className="text-xs font-medium text-muted-foreground">
               / 100 rule-based score
             </span>
             {/* Playwright anchor */}
@@ -184,19 +185,18 @@ export function URLScanResult({ report }: URLScanResultProps) {
 
           {/* Segmented Gradient Risk Gauge */}
           <div className="mt-3 w-56 sm:w-64">
-            <div className="relative h-2 w-full rounded-full overflow-hidden flex bg-slate-100">
-              <div className="h-full w-1/4" style={{ backgroundColor: "#10b981" }} />
-              <div className="h-full w-1/4" style={{ backgroundColor: "#eab308" }} />
-              <div className="h-full w-1/4" style={{ backgroundColor: "#f97316" }} />
-              <div className="h-full w-1/4" style={{ backgroundColor: "#ef4444" }} />
+            <div className="relative h-2 w-full rounded-none overflow-hidden flex bg-muted">
+              <div className="h-full w-1/4 bg-ok" />
+              <div className="h-full w-1/4 bg-sev-low" />
+              <div className="h-full w-1/4 bg-sev-med" />
+              <div className="h-full w-1/4 bg-sev-high" />
             </div>
 
             {/* Needle / Marker at score position */}
             <div className="relative w-full h-0">
               <div
-                className="absolute -top-3 w-1.5 h-4 rounded-sm"
+                className="absolute -top-3 w-1.5 h-4 rounded-none bg-foreground"
                 style={{
-                  backgroundColor: "#1e293b",
                   left: `${Math.min(Math.max(score, 2), 98)}%`,
                   transform: "translateX(-50%)",
                 }}
@@ -204,7 +204,7 @@ export function URLScanResult({ report }: URLScanResultProps) {
             </div>
 
             {/* Scale Labels */}
-            <div className="flex justify-between text-[10px] text-slate-400 mt-1.5">
+            <div className="flex justify-between text-[10px] text-muted-foreground mt-1.5">
               <span>0 - None detected</span>
               <span>Low</span>
               <span>Medium</span>
@@ -215,7 +215,7 @@ export function URLScanResult({ report }: URLScanResultProps) {
       </div>
 
       {/* Findings List */}
-      <div className="border-t border-slate-100 pt-5 space-y-4">
+      <div className="border-t border-border pt-5 space-y-4">
         {highlightedFindings.map((finding) => {
           const isFail = finding.outcome === "fail";
           const friendlyTitle = FRIENDLY_TITLES[finding.code];
@@ -228,29 +228,28 @@ export function URLScanResult({ report }: URLScanResultProps) {
             <div key={finding.code} className="space-y-1.5">
               <div className="flex items-center gap-2">
                 <span
-                  className="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold shrink-0"
-                  style={{
-                    backgroundColor: isFail ? "#fef2f2" : "#fffbeb",
-                    color: isFail ? "#b91c1c" : "#b45309",
-                    borderColor: isFail ? "#fee2e2" : "#fef3c7",
-                    borderWidth: 1,
-                  }}
+                  className={cn(
+                    "inline-flex items-center rounded-none border px-2 py-0.5 text-xs font-semibold shrink-0",
+                    isFail
+                      ? "border-err/40 bg-err/10 text-err"
+                      : "border-sev-med/40 bg-sev-med/10 text-sev-med"
+                  )}
                 >
                   {isFail ? "✕ Failed" : "⚠ Warning"}
                 </span>
-                <span className="text-xs font-bold text-slate-900">
+                <span className="text-xs font-bold text-foreground">
                   {displayTitle}
                 </span>
                 {/* Accessible fallback for custom fixture titles */}
                 {finding.title !== displayTitle && (
                   <span className="sr-only">{finding.title}</span>
                 )}
-                <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wide">
+                <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-wide">
                   {finding.code}
                 </span>
               </div>
 
-              <p className="text-xs text-slate-500 pl-0 sm:pl-0.5">
+              <p className="text-xs text-muted-foreground pl-0 sm:pl-0.5">
                 {displayExplanation}
               </p>
               {finding.explanation !== displayExplanation && (
@@ -258,7 +257,7 @@ export function URLScanResult({ report }: URLScanResultProps) {
               )}
 
               <div className="pt-0.5">
-                <span className="inline-block rounded-md border border-slate-200/80 bg-slate-50/70 px-2.5 py-1 font-mono text-xs text-slate-600">
+                <span className="inline-block rounded-none border border-border bg-muted/60 px-2.5 py-1 font-mono text-xs text-foreground">
                   {displayEvidence}
                 </span>
                 {finding.evidence !== displayEvidence && (
@@ -275,8 +274,8 @@ export function URLScanResult({ report }: URLScanResultProps) {
       </div>
 
       {/* Footer Row */}
-      <div className="border-t border-slate-100 pt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs">
-        <span className="text-slate-400">
+      <div className="border-t border-border pt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs">
+        <span className="text-muted-foreground">
           + {passingCount + notAssessedCount} more checks: {passingCount} passed,{" "}
           {notAssessedCount} not assessed
         </span>
@@ -284,7 +283,7 @@ export function URLScanResult({ report }: URLScanResultProps) {
         <Link
           href={reportUrl}
           aria-label={`Open saved report (${report.scanId})`}
-          className="font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1"
+          className="font-semibold text-foreground underline underline-offset-4 hover:text-brand inline-flex items-center gap-1"
         >
           <span>View full report</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

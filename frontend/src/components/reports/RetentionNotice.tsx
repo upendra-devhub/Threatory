@@ -12,11 +12,11 @@ export function RetentionNotice({ className }: RetentionNoticeProps) {
       role="region"
       aria-label="Data retention notice"
       className={cn(
-        "flex items-center gap-2.5 rounded-2xl border border-blue-100 bg-[#eff6ff] p-3.5 text-xs text-slate-700",
+        "flex items-center gap-2.5 rounded-none border-t border-line-soft pt-3.5 text-xs text-sub",
         className
       )}
     >
-      <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+      <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-none border border-line text-lab">
         <Info className="h-3.5 w-3.5" aria-hidden="true" />
       </div>
       <p className="leading-relaxed">

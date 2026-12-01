@@ -13,22 +13,22 @@ const SEVERITY_CONFIG: Record<Severity, SeverityConfig> = {
   info: {
     label: "Info",
     icon: Info,
-    className: "border border-slate-300 bg-slate-50 font-normal text-slate-700",
+    className: "border border-line bg-white/[0.04] font-normal text-sub",
   },
   low: {
     label: "Low",
     icon: CircleDot,
-    className: "border border-sky-300 bg-sky-50 font-medium text-sky-900",
+    className: "border border-sev-low/50 bg-sev-low/10 font-medium text-sev-low",
   },
   medium: {
     label: "Medium",
     icon: AlertCircle,
-    className: "border border-amber-500 bg-amber-50 font-semibold text-amber-950",
+    className: "border border-sev-med/50 bg-sev-med/10 font-semibold text-sev-med",
   },
   high: {
     label: "High",
     icon: ShieldAlert,
-    className: "border-2 border-red-700 bg-red-50 font-bold text-red-950",
+    className: "border-2 border-err/60 bg-err/10 font-bold text-err",
   },
 };
 
@@ -45,7 +45,7 @@ export function SeverityBadge({ severity, className }: SeverityBadgeProps) {
     <span
       data-severity={severity}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md px-2.5 py-0.5 text-xs",
+        "inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 font-jb text-xs",
         config.className,
         className
       )}

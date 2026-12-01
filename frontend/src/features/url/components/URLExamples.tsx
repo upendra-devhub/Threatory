@@ -46,7 +46,7 @@ export interface URLExamplesProps {
 export function URLExamples({ onSelect, disabled = false }: URLExamplesProps) {
   return (
     <div className="space-y-1.5">
-      <div className="text-[11px] font-bold tracking-wider text-slate-400">
+      <div className="text-[11px] font-bold tracking-wider text-muted-foreground">
         <span className="uppercase">SAMPLE INPUTS</span>
         <span className="font-normal normal-case"> · click to fill, not opened</span>
       </div>
@@ -58,12 +58,12 @@ export function URLExamples({ onSelect, disabled = false }: URLExamplesProps) {
             type="button"
             disabled={disabled}
             onClick={() => onSelect(example.url)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs transition-colors hover:bg-slate-50 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-none border border-border bg-black px-2.5 py-1 text-xs transition-colors hover:bg-muted hover:border-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
             aria-label={`${example.label}: ${example.url}`}
             title={example.description}
           >
-            <span className="font-bold text-slate-800">{example.id}</span>
-            <span className="font-mono text-slate-600 text-[11px]">{example.url}</span>
+            <span className="font-bold text-foreground">{example.id}</span>
+            <span className="font-mono text-muted-foreground text-[11px]">{example.url}</span>
           </button>
         ))}
       </div>

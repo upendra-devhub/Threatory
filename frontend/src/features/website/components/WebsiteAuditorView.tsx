@@ -117,10 +117,10 @@ export function WebsiteAuditorView({
     <div className="space-y-6" data-testid="website-auditor-view">
       {/* Page Header */}
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="font-sg text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
           Website Auditor
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 max-w-3xl leading-relaxed">
+        <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
           Check whether a site you control is configured safely: encryption, redirects, headers and email-authentication records.
         </p>
       </div>
@@ -128,7 +128,7 @@ export function WebsiteAuditorView({
       {/* 2-Column Responsive Layout: Form on Left (8 cols), Info on Right (4 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Form Card */}
-        <div className="lg:col-span-8 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+        <div className="lg:col-span-8 rounded-none border border-border bg-card p-6">
           <WebsiteScanForm
             onSubmit={handleScan}
             isLoading={websiteScan.isPending}

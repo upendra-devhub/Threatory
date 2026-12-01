@@ -100,10 +100,10 @@ export function HistoryView() {
     <div className="space-y-6" data-testid="history-view">
       {/* Page Header */}
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="font-sg text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
           Scan history
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 max-w-3xl leading-relaxed">
+        <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
           Every report saved to your account. Reports expire automatically and can be deleted at any time.
         </p>
       </div>
@@ -119,7 +119,7 @@ export function HistoryView() {
 
       {/* Main Content Area */}
       {isPending ? (
-        <div className="space-y-3 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+        <div className="space-y-3 rounded-none border border-border bg-card p-6">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-64 w-full" />
         </div>
@@ -150,7 +150,7 @@ export function HistoryView() {
             description="You have not run any scans yet. Run your first security check to see your saved reports here."
           >
             <div className="pt-2">
-              <Button asChild size="sm" className="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl">
+              <Button asChild size="sm" className="bg-brand hover:bg-brand-hover text-ink font-medium rounded-none">
                 <Link href="/url-analyzer">Run a scan</Link>
               </Button>
             </div>

@@ -9,64 +9,64 @@ export function PrivacyScopeNotice() {
       className="space-y-4"
     >
       {/* 1. What is checked Card */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-3">
-        <h2 className="text-sm font-bold text-slate-900">What is checked</h2>
-        <ul className="space-y-2 text-xs text-slate-600 leading-relaxed list-none">
+      <div className="rounded-none border border-border bg-card p-5 space-y-3">
+        <h2 className="text-sm font-bold text-foreground">What is checked</h2>
+        <ul className="space-y-2 text-xs text-muted-foreground leading-relaxed list-none">
           <li className="flex items-start gap-2">
-            <span className="text-slate-400 font-bold select-none">•</span>
+            <span className="text-muted-foreground font-bold select-none">•</span>
             <span>Same username across profiles</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-slate-400 font-bold select-none">•</span>
+            <span className="text-muted-foreground font-bold select-none">•</span>
             <span>Similar or personal-looking usernames</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-slate-400 font-bold select-none">•</span>
+            <span className="text-muted-foreground font-bold select-none">•</span>
             <span>Username vs profile URL mismatch</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-slate-400 font-bold select-none">•</span>
+            <span className="text-muted-foreground font-bold select-none">•</span>
             <span>Emails and phone numbers in text</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-slate-400 font-bold select-none">•</span>
+            <span className="text-muted-foreground font-bold select-none">•</span>
             <span>Secrets, tokens and card numbers</span>
           </li>
         </ul>
       </div>
 
       {/* 2. What is never done Card */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-3">
-        <h2 className="text-sm font-bold text-slate-900">What is never done</h2>
-        <ul className="space-y-2 text-xs text-slate-600 leading-relaxed list-none">
+      <div className="rounded-none border border-border bg-card p-5 space-y-3">
+        <h2 className="text-sm font-bold text-foreground">What is never done</h2>
+        <ul className="space-y-2 text-xs text-muted-foreground leading-relaxed list-none">
           <li className="flex items-start gap-2">
-            <span className="text-slate-400 font-bold select-none">•</span>
+            <span className="text-muted-foreground font-bold select-none">•</span>
             <span>No scraping or visiting profiles</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-slate-400 font-bold select-none">•</span>
+            <span className="text-muted-foreground font-bold select-none">•</span>
             <span>No private account access</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-slate-400 font-bold select-none">•</span>
+            <span className="text-muted-foreground font-bold select-none">•</span>
             <span>No claim that profiles belong to one person</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-slate-400 font-bold select-none">•</span>
+            <span className="text-muted-foreground font-bold select-none">•</span>
             <span>Sensitive values are masked in reports</span>
           </li>
         </ul>
       </div>
 
       {/* 3. Kept for 7 days Card */}
-      <div className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm space-y-1.5">
+      <div className="rounded-none border border-ok/40 bg-card p-5 space-y-1.5">
         <div className="flex items-center gap-2">
-          <Lock className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
-          <h2 className="text-xs sm:text-sm font-bold text-emerald-800">
+          <Lock className="h-4 w-4 text-ok shrink-0" aria-hidden="true" />
+          <h2 className="text-xs sm:text-sm font-bold text-ok">
             Kept for 7 days
           </h2>
         </div>
-        <p className="text-xs text-slate-500 leading-relaxed">
+        <p className="text-xs text-muted-foreground leading-relaxed">
           Privacy reports are the shortest-lived. Delete one any time from its report page.
         </p>
       </div>

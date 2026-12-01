@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, Globe, Link2, User, X } from "lucide-react";
+import { Globe, Link2, User, X } from "lucide-react";
 import { useEffect } from "react";
+import { ArrowIcon } from "@/components/brand/ArrowIcon";
 import { Button } from "@/components/ui/button";
 
 export interface NewScanModalProps {
@@ -28,27 +29,18 @@ export function NewScanModal({ isOpen, onClose }: NewScanModalProps) {
       description: "Inspect links against threat feeds, typosquatting, and heuristic checks.",
       href: "/url-analyzer",
       icon: Link2,
-      iconClass: "text-blue-600",
-      bgClass: "bg-blue-50",
-      hoverClass: "hover:border-blue-200 hover:bg-blue-50/30",
     },
     {
       title: "Privacy Analyzer",
       description: "Detect exposed credentials, handles, email addresses, and phone numbers.",
       href: "/privacy-analyzer",
       icon: User,
-      iconClass: "text-emerald-600",
-      bgClass: "bg-emerald-50",
-      hoverClass: "hover:border-emerald-200 hover:bg-emerald-50/30",
     },
     {
       title: "Website Auditor",
       description: "Non-invasively audit TLS configurations, security headers, cookies, and DNS.",
       href: "/website-auditor",
       icon: Globe,
-      iconClass: "text-amber-600",
-      bgClass: "bg-amber-50",
-      hoverClass: "hover:border-amber-200 hover:bg-amber-50/30",
     },
   ];
 
@@ -60,17 +52,19 @@ export function NewScanModal({ isOpen, onClose }: NewScanModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div
-        className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/80"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative w-full max-w-lg rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xl">
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+      <div className="relative w-full max-w-lg rounded-none border border-line bg-black p-6">
+        <div className="h-[2px] w-9 bg-brand mb-4" aria-hidden="true" />
+
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-line-soft">
           <div>
-            <h2 id="new-scan-title" className="text-lg font-bold text-slate-900">
+            <h2 id="new-scan-title" className="font-sg text-[22px] leading-[28px] font-[700] text-ink">
               Start a new scan
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="mt-1 font-jb text-[12.5px] leading-[18px] text-lab">
               Select an analyzer to run an evidence-backed security check
             </p>
           </div>
@@ -80,13 +74,13 @@ export function NewScanModal({ isOpen, onClose }: NewScanModalProps) {
             size="icon"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-full text-slate-400 hover:text-slate-700"
+            className="text-ink"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </Button>
         </div>
 
-        <div className="mt-4 space-y-3">
+        <div className="divide-y divide-line-soft">
           {tools.map((tool) => {
             const Icon = tool.icon;
             return (
@@ -94,24 +88,28 @@ export function NewScanModal({ isOpen, onClose }: NewScanModalProps) {
                 key={tool.title}
                 href={tool.href}
                 onClick={onClose}
-                className={`group flex items-center justify-between rounded-xl border border-slate-200/70 bg-slate-50/40 p-4 transition-all ${tool.hoverClass}`}
+                className="group relative flex min-h-[44px] items-center justify-between gap-4 py-4 pl-3 transition-colors"
               >
-                <div className="flex items-center gap-3.5">
-                  <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tool.bgClass}`}
-                  >
-                    <Icon className={`h-5 w-5 ${tool.iconClass}`} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
+                <span
+                  className="pointer-events-none absolute inset-y-2 left-0 w-[2px] bg-brand opacity-0 transition-opacity [@media(hover:hover)]:group-hover:opacity-100"
+                  aria-hidden="true"
+                />
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <Icon
+                    className="h-[22px] w-[22px] shrink-0 text-ink"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <div className="font-sg text-[17px] leading-[22px] font-[700] text-ink">
                       {tool.title}
                     </div>
-                    <div className="text-xs text-slate-500 mt-0.5">
+                    <div className="mt-0.5 font-jb text-[12.5px] leading-[18px] text-lab">
                       {tool.description}
                     </div>
                   </div>
                 </div>
-                <ChevronRight className="h-5 w-5 text-slate-300 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
+                <ArrowIcon className="text-ink" />
               </Link>
             );
           })}

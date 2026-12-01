@@ -25,10 +25,10 @@ export default function HelpPage() {
 
       {/* Visible Header */}
       <div>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        <h2 className="font-sg text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
           Help and limits
         </h2>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-muted-foreground">
           What each tool does, what it deliberately does not do, and how to read a report.
         </p>
       </div>
@@ -44,31 +44,31 @@ export default function HelpPage() {
       {/* Top Row: 3 Tool Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* URL Analyzer */}
-        <Card className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm flex flex-col justify-between">
+        <Card className="rounded-none border border-border bg-card p-6 flex flex-col justify-between">
           <CardContent className="p-0 space-y-4">
             <h2 className="sr-only">2. URL Analyzer</h2>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-sev-low/40 bg-sev-low/10 text-sev-low">
                 <Link2 className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="text-base font-bold text-slate-900">URL Analyzer</h3>
+              <h3 className="text-base font-bold text-foreground">URL Analyzer</h3>
             </div>
 
             <div className="space-y-3 pt-1">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-ok">
                   DOES
                 </span>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Parses the URL locally and applies phishing-style rules, producing a 0-100 score.
                 </p>
               </div>
 
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-rose-600">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-err">
                   DOES NOT
                 </span>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Visit the link, look up DNS, run scripts or confirm a site is malicious.
                 </p>
               </div>
@@ -77,32 +77,32 @@ export default function HelpPage() {
         </Card>
 
         {/* Privacy Analyzer */}
-        <Card className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm flex flex-col justify-between">
+        <Card className="rounded-none border border-border bg-card p-6 flex flex-col justify-between">
           <CardContent className="p-0 space-y-4">
             <h2 className="sr-only">3. Privacy Exposure Analyzer</h2>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-ok/40 bg-ok/10 text-ok">
                 <User className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="text-base font-bold text-slate-900">Privacy Analyzer</h3>
+              <h3 className="text-base font-bold text-foreground">Privacy Analyzer</h3>
             </div>
 
             <div className="space-y-3 pt-1">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-ok">
                   DOES
                 </span>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Analyses only the profiles and text you submit, with your consent, and masks
                   sensitive values.
                 </p>
               </div>
 
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-rose-600">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-err">
                   DOES NOT
                 </span>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Scrape profiles, access private accounts or link profiles to one person.
                 </p>
               </div>
@@ -111,32 +111,32 @@ export default function HelpPage() {
         </Card>
 
         {/* Website Auditor */}
-        <Card className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm flex flex-col justify-between">
+        <Card className="rounded-none border border-border bg-card p-6 flex flex-col justify-between">
           <CardContent className="p-0 space-y-4">
             <h2 className="sr-only">4. Website Security Auditor</h2>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-sev-med/40 bg-sev-med/10 text-sev-med">
                 <Globe className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="text-base font-bold text-slate-900">Website Auditor</h3>
+              <h3 className="text-base font-bold text-foreground">Website Auditor</h3>
             </div>
 
             <div className="space-y-3 pt-1">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-ok">
                   DOES
                 </span>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Checks TLS, redirects, headers and DNS records for public sites you are authorised
                   to test.
                 </p>
               </div>
 
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-rose-600">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-err">
                   DOES NOT
                 </span>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Crawl, exploit, test internal addresses or guarantee a site is secure.
                 </p>
               </div>
@@ -149,11 +149,11 @@ export default function HelpPage() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12 items-start">
         {/* Left Column: Reading your results (8 cols) */}
         <div className="md:col-span-8">
-          <Card className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm h-full">
+          <Card className="rounded-none border border-border bg-card p-6 h-full">
             <CardContent className="p-0 space-y-5">
               <div>
-                <h3 className="text-lg font-bold text-slate-900">Reading your results</h3>
-                <p className="mt-0.5 text-xs text-slate-400">
+                <h3 className="text-lg font-bold text-foreground">Reading your results</h3>
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   Outcomes are never colour-only, and nothing is ever labelled &ldquo;Safe&rdquo;.
                 </p>
               </div>
@@ -161,47 +161,47 @@ export default function HelpPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-1">
                 {/* Finding Outcomes */}
                 <div className="space-y-3">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     FINDING OUTCOMES
                   </div>
 
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex w-24 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-emerald-200/80 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 shadow-2xs">
+                      <span className="inline-flex w-24 shrink-0 items-center justify-center gap-1.5 rounded-none border border-ok/40 bg-ok/10 px-2.5 py-1 text-xs font-semibold text-ok">
                         <Check className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                         <span>Pass</span>
                       </span>
-                      <span className="text-xs text-slate-600 font-medium">
+                      <span className="text-xs text-muted-foreground font-medium">
                         Rule checked, nothing found
                       </span>
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex w-24 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-amber-200/80 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 shadow-2xs">
+                      <span className="inline-flex w-24 shrink-0 items-center justify-center gap-1.5 rounded-none border border-sev-med/40 bg-sev-med/10 px-2.5 py-1 text-xs font-semibold text-sev-med">
                         <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                         <span>Warning</span>
                       </span>
-                      <span className="text-xs text-slate-600 font-medium">
+                      <span className="text-xs text-muted-foreground font-medium">
                         Worth a closer look
                       </span>
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex w-24 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-rose-200/80 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-600 shadow-2xs">
+                      <span className="inline-flex w-24 shrink-0 items-center justify-center gap-1.5 rounded-none border border-err/40 bg-err/10 px-2.5 py-1 text-xs font-semibold text-err">
                         <X className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                         <span>Failed</span>
                       </span>
-                      <span className="text-xs text-slate-600 font-medium">
+                      <span className="text-xs text-muted-foreground font-medium">
                         Clear problem found
                       </span>
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 shadow-2xs">
+                      <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-none border border-dashed border-line bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
                         <CircleDashed className="h-3 w-3" aria-hidden="true" />
                         <span>Not assessed</span>
                       </span>
-                      <span className="text-xs text-slate-600 font-medium">
+                      <span className="text-xs text-muted-foreground font-medium">
                         Could not be checked
                       </span>
                     </div>
@@ -210,43 +210,43 @@ export default function HelpPage() {
 
                 {/* Overall Assessment */}
                 <div className="space-y-3">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     OVERALL ASSESSMENT
                   </div>
 
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 shadow-2xs">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-ok/40 bg-ok/10 px-3 py-1 text-xs font-medium text-ok">
+                        <span className="h-1.5 w-1.5 rounded-none bg-ok" />
                         <span>None detected</span>
                       </span>
-                      <span className="text-xs text-slate-600 font-medium">
+                      <span className="text-xs text-muted-foreground font-medium">
                         No suspicious signals detected
                       </span>
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-amber-200/80 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700 shadow-2xs">
-                        <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-sev-low/40 bg-sev-low/10 px-3 py-1 text-xs font-medium text-sev-low">
+                        <span className="h-1.5 w-1.5 rounded-none bg-sev-low" />
                         <span>Low</span>
                       </span>
-                      <span className="text-xs text-slate-600 font-medium">Minor signals</span>
+                      <span className="text-xs text-muted-foreground font-medium">Minor signals</span>
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-amber-200/80 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700 shadow-2xs">
-                        <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-sev-med/40 bg-sev-med/10 px-3 py-1 text-xs font-medium text-sev-med">
+                        <span className="h-1.5 w-1.5 rounded-none bg-sev-med" />
                         <span>Medium</span>
                       </span>
-                      <span className="text-xs text-slate-600 font-medium">Several signals</span>
+                      <span className="text-xs text-muted-foreground font-medium">Several signals</span>
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-rose-200/80 bg-rose-50 px-3 py-1 text-xs font-medium text-rose-700 shadow-2xs">
-                        <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-err/40 bg-err/10 px-3 py-1 text-xs font-medium text-err">
+                        <span className="h-1.5 w-1.5 rounded-none bg-err" />
                         <span>High</span>
                       </span>
-                      <span className="text-xs text-slate-600 font-medium">Strong signals</span>
+                      <span className="text-xs text-muted-foreground font-medium">Strong signals</span>
                     </div>
                   </div>
                 </div>
@@ -258,36 +258,36 @@ export default function HelpPage() {
         {/* Right Column: Limits & Your Data (4 cols) */}
         <div className="space-y-6 md:col-span-4">
           {/* Limits Card */}
-          <Card className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+          <Card className="rounded-none border border-border bg-card p-5">
             <CardContent className="p-0 space-y-3">
-              <h3 className="text-base font-bold text-slate-900">Limits</h3>
+              <h3 className="text-base font-bold text-foreground">Limits</h3>
 
-              <dl className="divide-y divide-slate-100 text-xs">
+              <dl className="divide-y divide-border text-xs">
                 <div className="flex items-center justify-between py-2 first:pt-0">
-                  <dt className="text-slate-500 font-medium">URL length</dt>
-                  <dd className="font-bold text-slate-900">2,048 characters</dd>
+                  <dt className="text-muted-foreground font-medium">URL length</dt>
+                  <dd className="font-bold text-foreground">2,048 characters</dd>
                 </div>
                 <div className="flex items-center justify-between py-2">
-                  <dt className="text-slate-500 font-medium">Profiles per review</dt>
-                  <dd className="font-bold text-slate-900">10</dd>
+                  <dt className="text-muted-foreground font-medium">Profiles per review</dt>
+                  <dd className="font-bold text-foreground">10</dd>
                 </div>
                 <div className="flex items-center justify-between py-2">
-                  <dt className="text-slate-500 font-medium">Text to review</dt>
-                  <dd className="font-bold text-slate-900">10,000 characters</dd>
+                  <dt className="text-muted-foreground font-medium">Text to review</dt>
+                  <dd className="font-bold text-foreground">10,000 characters</dd>
                 </div>
                 <div className="flex items-center justify-between py-2 last:pb-0">
-                  <dt className="text-slate-500 font-medium">Website audit budget</dt>
-                  <dd className="font-bold text-slate-900">25 seconds</dd>
+                  <dt className="text-muted-foreground font-medium">Website audit budget</dt>
+                  <dd className="font-bold text-foreground">25 seconds</dd>
                 </div>
               </dl>
             </CardContent>
           </Card>
 
           {/* Your Data Card */}
-          <Card className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+          <Card className="rounded-none border border-border bg-card p-5">
             <CardContent className="p-0 space-y-2">
-              <h3 className="text-base font-bold text-slate-900">Your data</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <h3 className="text-base font-bold text-foreground">Your data</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
                 Reports are tied to this browser through a signed cookie. Privacy reports are deleted
                 after 7 days and all others after 30 days. Delete any report earlier from its page.
               </p>
@@ -339,9 +339,9 @@ export default function HelpPage() {
       <div
         role="region"
         aria-label="Assessment disclaimer"
-        className="flex items-center gap-2.5 rounded-2xl border border-blue-100 bg-[#eff6ff] p-4 text-xs text-slate-700"
+        className="flex items-center gap-2.5 rounded-none border-t border-line-soft pt-4 text-xs text-sub"
       >
-        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-none border border-line text-lab">
           <Info className="h-3.5 w-3.5" aria-hidden="true" />
         </div>
         <p className="leading-relaxed">

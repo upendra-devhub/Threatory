@@ -48,16 +48,16 @@ export function ProfileFields({
     <div className="space-y-4">
       {/* Section Header */}
       <div>
-        <h2 className="text-sm sm:text-base font-bold text-slate-900">
+        <h2 className="text-sm sm:text-base font-bold text-foreground">
           Profiles to review
         </h2>
-        <p className="text-xs text-slate-500 mt-0.5">
+        <p className="text-xs text-muted-foreground mt-0.5">
           Add up to 10 profiles you own or are authorised to review.
         </p>
       </div>
 
       {errors.profiles?.root?.message && (
-        <p className="text-xs font-medium text-destructive" role="alert">
+        <p className="text-xs font-medium text-err" role="alert">
           {errors.profiles.root.message}
         </p>
       )}
@@ -80,7 +80,7 @@ export function ProfileFields({
               <div className="space-y-1">
                 <label
                   htmlFor={`profiles.${index}.platform`}
-                  className="block text-xs font-medium text-slate-700"
+                  className="block text-xs font-medium text-foreground"
                 >
                   Platform
                 </label>
@@ -95,7 +95,7 @@ export function ProfileFields({
                       MozAppearance: "none",
                       appearance: "none",
                     }}
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 pr-8 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer"
+                    className="h-10 w-full rounded-none border border-border bg-black px-3 py-2 pr-8 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
                     {...register(`profiles.${index}.platform` as const)}
                   >
                     <option value="GitHub">GitHub</option>
@@ -105,14 +105,14 @@ export function ProfileFields({
                     <option value="Reddit">Reddit</option>
                   </select>
                   <ChevronDown
-                    className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"
+                    className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
                     aria-hidden="true"
                   />
                 </div>
                 {rowError?.platform && (
                   <p
                     id={platformErrorId}
-                    className="text-[11px] font-medium text-destructive"
+                    className="text-[11px] font-medium text-err"
                     role="alert"
                   >
                     {rowError.platform.message}
@@ -124,7 +124,7 @@ export function ProfileFields({
               <div className="space-y-1">
                 <label
                   htmlFor={`profiles.${index}.username`}
-                  className="block text-xs font-medium text-slate-700"
+                  className="block text-xs font-medium text-foreground"
                 >
                   Username
                 </label>
@@ -134,13 +134,13 @@ export function ProfileFields({
                   disabled={disabled}
                   aria-invalid={Boolean(rowError?.username)}
                   aria-describedby={rowError?.username ? usernameErrorId : undefined}
-                  className="h-10 w-full font-mono rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="h-10 w-full font-mono rounded-none border border-border bg-black px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                   {...register(`profiles.${index}.username` as const)}
                 />
                 {rowError?.username && (
                   <p
                     id={usernameErrorId}
-                    className="text-[11px] font-medium text-destructive"
+                    className="text-[11px] font-medium text-err"
                     role="alert"
                   >
                     {rowError.username.message}
@@ -152,9 +152,9 @@ export function ProfileFields({
               <div className="space-y-1">
                 <label
                   htmlFor={`profiles.${index}.url`}
-                  className="block text-xs font-medium text-slate-700 truncate"
+                  className="block text-xs font-medium text-foreground truncate"
                 >
-                  Profile URL <span className="text-slate-400 font-normal">(optional, never opened)</span>
+                  Profile URL <span className="text-muted-foreground font-normal">(optional, never opened)</span>
                 </label>
                 <input
                   id={`profiles.${index}.url`}
@@ -166,13 +166,13 @@ export function ProfileFields({
                   disabled={disabled}
                   aria-invalid={Boolean(rowError?.url)}
                   aria-describedby={rowError?.url ? urlErrorId : undefined}
-                  className="h-10 w-full font-mono rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="h-10 w-full font-mono rounded-none border border-border bg-black px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                   {...register(`profiles.${index}.url` as const)}
                 />
                 {rowError?.url && (
                   <p
                     id={urlErrorId}
-                    className="text-[11px] font-medium text-destructive"
+                    className="text-[11px] font-medium text-err"
                     role="alert"
                   >
                     {rowError.url.message}
@@ -187,7 +187,7 @@ export function ProfileFields({
                     type="button"
                     onClick={() => remove(index)}
                     disabled={disabled}
-                    className="mt-6 h-10 w-8 flex items-center justify-center text-slate-400 hover:text-slate-600 transition-colors"
+                    className="mt-6 h-10 w-8 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                     aria-label={`Remove profile ${index + 1}`}
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
@@ -207,12 +207,12 @@ export function ProfileFields({
           type="button"
           onClick={handleAddProfile}
           disabled={disabled || !canAddProfile}
-          className="text-xs sm:text-sm font-semibold text-blue-600 hover:text-blue-700 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1"
+          className="text-xs sm:text-sm font-semibold text-foreground underline underline-offset-4 hover:text-brand disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1"
           aria-label="Add another profile"
         >
           <span>+ Add another profile</span>
         </button>
-        <span className="text-xs text-slate-400">
+        <span className="text-xs text-muted-foreground">
           · {fields.length} of 10
         </span>
         <span className="sr-only">{fields.length} / 10 profiles</span>

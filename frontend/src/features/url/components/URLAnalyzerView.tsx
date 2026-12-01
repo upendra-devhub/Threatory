@@ -94,22 +94,17 @@ export function URLAnalyzerView({
       {/* Page Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-sg text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             URL Analyzer
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-slate-500 max-w-2xl leading-relaxed">
+          <p className="mt-1 text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
             Examine a URL for suspicious phishing-related patterns and understand the indicators behind its risk assessment.
           </p>
         </div>
 
         {/* Top-Right Badge: Analysed as text · never visited */}
         <div
-          className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium self-start sm:self-auto shrink-0 shadow-2xs"
-          style={{
-            backgroundColor: "#eff6ff",
-            borderColor: "#dbeafe",
-            color: "#2563eb",
-          }}
+          className="inline-flex items-center gap-1.5 rounded-none border border-line bg-black px-3 py-1.5 font-jb text-xs font-medium text-foreground self-start sm:self-auto shrink-0"
         >
           <Eye className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Analysed as text · never visited</span>
@@ -117,7 +112,7 @@ export function URLAnalyzerView({
       </div>
 
       {/* Main Analysis Form Card */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      <div className="rounded-none border border-border bg-card p-6">
         <URLScanForm
           onSubmit={handleScan}
           isLoading={urlScan.isPending}

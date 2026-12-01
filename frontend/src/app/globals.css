@@ -3,54 +3,225 @@
 @tailwind utilities;
 
 :root {
-  --background: 210 40% 98%;
-  --foreground: 222 47% 11%;
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  --primary: 221 69% 35%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 214 32% 94%;
-  --secondary-foreground: 222 47% 11%;
-  --muted: 214 32% 94%;
-  --muted-foreground: 215 20% 35%;
-  --accent: 214 32% 94%;
-  --accent-foreground: 222 47% 11%;
-  --destructive: 0 72% 41%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 214 32% 86%;
-  --input: 214 32% 86%;
-  --ring: 221 69% 35%;
-  --radius: 0.5rem;
+  --radius: 0rem;
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 0%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 4%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 359 76% 44%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 8%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 8%;
+  --muted-foreground: 0 0% 58%;
+  --accent: 0 0% 10%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 100% 68%;
+  --destructive-foreground: 0 0% 0%;
+  --border: 0 0% 21%;
+  --input: 0 0% 21%;
+  --ring: 0 0% 100%;
+  --ok: #34d399;
+  --err: #ff5a5b;
+  --sev-none: #34d399;
+  --sev-low: #facc15;
+  --sev-med: #fb923c;
+  --sev-medium: #fb923c;
+  --sev-high: #ff5a5b;
 }
 
 @layer base {
+  html {
+    color-scheme: dark;
+  }
+
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family:
-      ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      "Helvetica Neue", Arial, sans-serif;
+    @apply bg-background text-foreground antialiased font-sg;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+}
+
+@layer components {
+  .hairline-t {
+    position: relative;
+  }
+
+  .hairline-t::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.21), rgba(255, 255, 255, 0.085) 70%, transparent);
+    pointer-events: none;
+  }
+
+  .vrule {
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.085),
+      rgba(255, 255, 255, 0.21) 50%,
+      rgba(255, 255, 255, 0.085)
+    );
+    flex: none;
+  }
+
+  .thr-ambient {
+    background: radial-gradient(900px 420px at 100% 0%, rgba(255, 255, 255, 0.05), transparent 70%);
+  }
+
+  .thr-btn-pending {
+    position: relative;
+    overflow: hidden;
+    cursor: progress;
+  }
+
+  .thr-btn-pending::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 40%;
+    background: #ffffff;
+    animation: thr-btnbar 1.1s linear infinite;
+  }
+
+  .thr-skel {
+    animation: thr-skel-pulse 1.2s ease-in-out infinite;
+  }
+
+  .thr-fade-in {
+    animation: thr-fade-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .thr-menu-rule {
+    transform-origin: left center;
+    animation: thr-rule-x 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.04s both;
+  }
+
+  .thr-menu-row {
+    animation: thr-menu-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes thr-btnbar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes thr-skel-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes thr-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes thr-rule-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes thr-menu-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+*:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .thr-btn-pending::after {
+    width: 100%;
+    opacity: 0.5;
+    transform: none;
   }
 }
 
 @media print {
-  /* Hide navigation, action bars, mobile drawers, and controls */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 30%;
+    --accent: 0 0% 94%;
+    --accent-foreground: 0 0% 0%;
+    --border: 0 0% 80%;
+  }
+
   header,
   nav,
   aside,
   button,
   .no-print,
-  [data-no-print] {
+  [data-no-print],
+  .thr-ambient {
     display: none !important;
   }
 
-  body {
+  html,
+  body,
+  .bg-black {
     background: #ffffff !important;
-    color: #0f172a !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body {
     font-size: 11pt !important;
+  }
+
+  .text-ink,
+  .text-sub {
+    color: #000000 !important;
   }
 
   main {
@@ -59,17 +230,14 @@
     max-width: 100% !important;
   }
 
-  /* Ensure colors and borders are preserved */
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* Ensure report sections and limitations avoid awkward page splits */
   section,
   article,
   [aria-label="Scan limitations"] {
     break-inside: avoid;
   }
 }
-

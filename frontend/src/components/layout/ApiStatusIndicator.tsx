@@ -14,32 +14,25 @@ export function ApiStatusBadge({ state, className }: ApiStatusBadgeProps) {
       role="status"
       aria-live="polite"
       data-api-status={state}
-      className={cn("inline-flex items-center gap-2", className)}
+      className={cn("inline-flex items-center gap-2 font-jb text-[12px] leading-4 font-normal", className)}
     >
       {state === "connected" ? (
         <>
-          <span className="relative flex h-2 w-2 items-center justify-center">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          <span className="text-xs font-semibold text-slate-800">
+          <span className="inline-block h-2 w-2 shrink-0 rounded-none bg-ok" aria-hidden="true" />
+          <span className="text-lab">
             API online
             <span className="sr-only">API: Connected</span>
           </span>
         </>
       ) : state === "checking" ? (
         <>
-          <span className="h-2 w-2 rounded-full bg-slate-400 animate-pulse" />
-          <span className="text-xs font-semibold text-slate-600">
-            API: Checking
-          </span>
+          <span className="inline-block h-2 w-2 shrink-0 rounded-none bg-lab" aria-hidden="true" />
+          <span className="text-lab">API: Checking</span>
         </>
       ) : (
         <>
-          <span className="h-2 w-2 rounded-full bg-red-500" />
-          <span className="text-xs font-semibold text-red-600">
-            API: Unavailable
-          </span>
+          <span className="inline-block h-2 w-2 shrink-0 rounded-none bg-err" aria-hidden="true" />
+          <span className="text-err">API: Unavailable</span>
         </>
       )}
     </div>

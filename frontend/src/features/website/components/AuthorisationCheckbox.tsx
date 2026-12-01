@@ -19,10 +19,10 @@ export function AuthorisationCheckbox({
   return (
     <div
       className={cn(
-        "rounded-xl border p-4 transition-colors",
+        "rounded-none border p-4 transition-colors",
         error
-          ? "border-destructive/60 bg-destructive/5"
-          : "border-[#fef08a] bg-[#fffbeb]"
+          ? "border-err/60 bg-err/10"
+          : "border-sev-med/40 bg-sev-med/5"
       )}
       data-testid="website-authorisation-container"
     >
@@ -34,17 +34,17 @@ export function AuthorisationCheckbox({
           disabled={disabled}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className="mt-1 h-4 w-4 shrink-0 rounded border-amber-300 text-amber-700 focus:ring-amber-500 cursor-pointer accent-[#b45309]"
+          className="mt-1 h-4 w-4 shrink-0 rounded-none border-line bg-black text-brand focus:ring-ring cursor-pointer accent-brand"
           {...register("authorised")}
         />
         <div>
           <label
             htmlFor="website-authorisation"
-            className="text-xs sm:text-sm font-bold text-slate-900 block select-none cursor-pointer"
+            className="text-xs sm:text-sm font-bold text-foreground block select-none cursor-pointer"
           >
             I own this site or have permission to assess it
           </label>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Only run audits on sites you are authorised to test. Threatory sends a few standard requests and nothing intrusive.
           </p>
         </div>

@@ -1,8 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
 import { Providers } from "./providers";
+
+const sg = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-sg",
+  display: "block",
+});
+
+const jb = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jb",
+  display: "block",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -28,8 +45,8 @@ export interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" className={`${sg.variable} ${jb.variable}`}>
+      <body className="bg-black font-sg text-ink antialiased">
         <Providers>
           <AppShell>{children}</AppShell>
         </Providers>

@@ -13,22 +13,22 @@ const OUTCOME_CONFIG: Record<Outcome, OutcomeConfig> = {
   pass: {
     label: "Pass",
     icon: CheckCircle2,
-    className: "border-emerald-300 bg-emerald-50 text-emerald-900",
+    className: "border-ok/40 bg-ok/10 text-ok",
   },
   warn: {
     label: "Warning",
     icon: AlertTriangle,
-    className: "border-amber-400 bg-amber-50 text-amber-950",
+    className: "border-sev-med/50 bg-sev-med/10 text-sev-med",
   },
   fail: {
     label: "Failed",
     icon: XCircle,
-    className: "border-red-400 bg-red-50 text-red-900",
+    className: "border-err/50 bg-err/10 text-err",
   },
   not_assessed: {
     label: "Not assessed",
     icon: CircleDashed,
-    className: "border-dashed border-slate-400 bg-slate-100 text-slate-800",
+    className: "border-dashed border-line bg-white/[0.04] text-sub",
   },
 };
 
@@ -46,7 +46,7 @@ export function OutcomeBadge({ outcome, className }: OutcomeBadgeProps) {
       data-testid="outcome-badge"
       data-outcome={outcome}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1.5 rounded-none border px-2.5 py-0.5 font-jb text-xs font-medium",
         config.className,
         className
       )}

@@ -25,21 +25,24 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className={cn("rounded-lg border border-red-300 bg-red-50/70 p-6 text-foreground", className)}
+      className={cn(
+        "rounded-none border-0 border-l-2 border-brand bg-transparent py-1 pl-3.5 text-foreground",
+        className,
+      )}
     >
       <div className="flex items-start gap-3">
-        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-700" aria-hidden="true" />
+        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-err" aria-hidden="true" />
         <div className="min-w-0 flex-1 space-y-3">
           <div className="space-y-1">
-            <h2 className="text-base font-semibold text-red-950">{title}</h2>
-            <p className="text-sm leading-relaxed text-red-900">{description}</p>
+            <h2 className="font-sg text-base font-bold text-foreground">{title}</h2>
+            <p className="font-jb text-sm leading-relaxed text-sub">{description}</p>
           </div>
           {onRetry || action ? (
             <div className="flex flex-wrap items-center gap-2">
               {onRetry ? (
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="ghost"
                   size="sm"
                   onClick={onRetry}
                   disabled={isRetrying}

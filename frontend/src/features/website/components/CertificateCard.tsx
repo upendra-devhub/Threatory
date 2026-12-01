@@ -53,7 +53,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
 
   return (
     <Card data-testid="certificate-summary-card">
-      <CardHeader className="pb-3 border-b border-border/70 bg-slate-50/60">
+      <CardHeader className="pb-3 border-b border-border bg-muted/50">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle as="h2" className="text-base font-semibold flex items-center gap-2">
             <Award className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -64,18 +64,18 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             className={cn(
               "flex items-center gap-1 font-medium text-xs",
               isAuthorized
-                ? "border-emerald-300 bg-emerald-50 text-emerald-900"
-                : "border-red-400 bg-red-50 text-red-900"
+                ? "border-ok/40 bg-ok/10 text-ok"
+                : "border-err/50 bg-err/10 text-err"
             )}
           >
             {isAuthorized ? (
               <>
-                <ShieldCheck className="h-3 w-3 text-emerald-600" aria-hidden="true" />
+                <ShieldCheck className="h-3 w-3 text-ok" aria-hidden="true" />
                 <span>Authorized</span>
               </>
             ) : (
               <>
-                <ShieldAlert className="h-3 w-3 text-destructive" aria-hidden="true" />
+                <ShieldAlert className="h-3 w-3 text-err" aria-hidden="true" />
                 <span>Unauthorized / Untrusted</span>
               </>
             )}
@@ -85,7 +85,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
 
       <CardContent className="pt-4">
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="rounded-md border border-border bg-slate-50/70 p-2.5">
+          <div className="rounded-none border border-border bg-muted/50 p-2.5">
             <dt className="font-semibold text-muted-foreground uppercase text-[11px] tracking-wide">
               Subject
             </dt>
@@ -95,7 +95,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             </dd>
           </div>
 
-          <div className="rounded-md border border-border bg-slate-50/70 p-2.5">
+          <div className="rounded-none border border-border bg-muted/50 p-2.5">
             <dt className="font-semibold text-muted-foreground uppercase text-[11px] tracking-wide">
               Issuer
             </dt>
@@ -104,7 +104,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             </dd>
           </div>
 
-          <div className="rounded-md border border-border bg-slate-50/70 p-2.5">
+          <div className="rounded-none border border-border bg-muted/50 p-2.5">
             <dt className="font-semibold text-muted-foreground uppercase text-[11px] tracking-wide">
               Valid From
             </dt>
@@ -113,7 +113,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             </dd>
           </div>
 
-          <div className="rounded-md border border-border bg-slate-50/70 p-2.5">
+          <div className="rounded-none border border-border bg-muted/50 p-2.5">
             <dt className="font-semibold text-muted-foreground uppercase text-[11px] tracking-wide">
               Valid To (Expires)
             </dt>
@@ -122,7 +122,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             </dd>
           </div>
 
-          <div className="rounded-md border border-border bg-slate-50/70 p-2.5">
+          <div className="rounded-none border border-border bg-muted/50 p-2.5">
             <dt className="font-semibold text-muted-foreground uppercase text-[11px] tracking-wide">
               Negotiated Protocol
             </dt>
@@ -131,7 +131,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             </dd>
           </div>
 
-          <div className="rounded-md border border-border bg-slate-50/70 p-2.5">
+          <div className="rounded-none border border-border bg-muted/50 p-2.5">
             <dt className="font-semibold text-muted-foreground uppercase text-[11px] tracking-wide">
               Days Remaining
             </dt>
@@ -143,7 +143,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
           </div>
 
           {certificate.authorizationError && (
-            <div className="sm:col-span-2 rounded-md border border-destructive/30 bg-destructive/5 p-2.5">
+            <div className="sm:col-span-2 rounded-none border border-err/40 bg-err/10 p-2.5">
               <dt className="font-semibold text-destructive uppercase text-[11px] tracking-wide">
                 Authorization Error
               </dt>

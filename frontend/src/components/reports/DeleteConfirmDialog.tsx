@@ -54,10 +54,10 @@ export function DeleteConfirmDialog({
         aria-modal="true"
         aria-labelledby="delete-report-title"
         aria-describedby="delete-report-description"
-        className="w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-xl"
+        className="w-full max-w-md rounded-none border border-line bg-black p-6"
       >
         <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-err/50 bg-err/10 text-err">
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="space-y-2">

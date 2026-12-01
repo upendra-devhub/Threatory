@@ -91,7 +91,7 @@ export function SavedReportView({ scanId }: SavedReportViewProps) {
         <Card className="border-border">
           <CardHeader className="pb-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground">
+              <span className="flex h-9 w-9 items-center justify-center rounded-none border border-border bg-secondary text-muted-foreground">
                 <FileQuestion className="h-5 w-5" aria-hidden="true" />
               </span>
               <CardTitle as="h1" className="text-xl font-semibold text-foreground">

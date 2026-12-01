@@ -13,14 +13,14 @@ export function FindingCard({ finding, className }: FindingCardProps) {
   return (
     <Card className={cn("overflow-hidden", className)} data-finding-code={finding.code}>
       <article aria-label={finding.title}>
-        <CardHeader className="gap-3 border-b border-border/70 bg-slate-50/60 pb-4">
+        <CardHeader className="gap-3 border-b border-border bg-muted/60 pb-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0 space-y-1.5">
               <CardTitle as="h4" className="break-words text-base font-semibold text-foreground">
                 {finding.title}
               </CardTitle>
               <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <code className="break-all rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                <code className="break-all rounded-none border border-border bg-card px-1.5 py-0.5 font-mono text-[11px] text-foreground">
                   {finding.code}
                 </code>
                 <span aria-hidden="true">•</span>
@@ -39,7 +39,7 @@ export function FindingCard({ finding, className }: FindingCardProps) {
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Evidence
             </p>
-            <p className="break-words whitespace-pre-wrap rounded-md border border-border bg-slate-50 px-3 py-2 font-mono text-xs leading-relaxed text-foreground">
+            <p className="break-words whitespace-pre-wrap rounded-none border border-border bg-muted px-3 py-2 font-mono text-xs leading-relaxed text-foreground">
               {finding.evidence}
             </p>
           </div>
@@ -52,8 +52,8 @@ export function FindingCard({ finding, className }: FindingCardProps) {
           </div>
 
           {finding.recommendation ? (
-            <div className="space-y-1 rounded-md border border-primary/20 border-l-4 border-l-primary bg-primary/5 px-3.5 py-2.5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+            <div className="space-y-1 rounded-none border border-border border-l-2 border-l-brand bg-muted/40 px-3.5 py-2.5">
+              <p className="font-jb text-xs uppercase tracking-[.14em] text-foreground">
                 Recommendation
               </p>
               <p className="break-words leading-relaxed text-foreground">

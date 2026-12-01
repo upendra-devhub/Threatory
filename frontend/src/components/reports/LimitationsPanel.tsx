@@ -9,10 +9,10 @@ export interface LimitationsPanelProps {
 
 export function LimitationsPanel({ limitations, className }: LimitationsPanelProps) {
   return (
-    <Card className={cn("border-slate-300 bg-slate-50/70", className)}>
+    <Card className={cn("border-border bg-muted/40", className)}>
       <CardHeader className="pb-3">
         <div className="flex items-center gap-2">
-          <Info className="h-4 w-4 shrink-0 text-slate-700" aria-hidden="true" />
+          <Info className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <CardTitle as="h2" className="text-base font-semibold text-foreground">
             What was not checked (Limitations)
           </CardTitle>

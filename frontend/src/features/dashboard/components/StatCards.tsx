@@ -1,20 +1,20 @@
+import { Fragment } from "react";
 import type { DashboardSummary } from "@threatory/contracts";
 import { Globe, LayoutGrid, Link2, User } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 export interface StatCardsProps {
   summary: DashboardSummary;
+  omitTestIds?: boolean;
 }
 
-export function StatCards({ summary }: StatCardsProps) {
-  const cards = [
+export function StatCards({ summary, omitTestIds = false }: StatCardsProps) {
+  const stats = [
     {
       title: "Total scans",
       count: summary.totalScans,
       description: "All saved reports",
       icon: LayoutGrid,
-      iconColor: "#2563eb",
-      bgColor: "#eff6ff",
       testId: "stat-total-scans",
     },
     {
@@ -22,8 +22,6 @@ export function StatCards({ summary }: StatCardsProps) {
       count: summary.byModule.url,
       description: "Analysed as data, never visited",
       icon: Link2,
-      iconColor: "#2563eb",
-      bgColor: "#eff6ff",
       testId: "stat-url-scans",
     },
     {
@@ -31,8 +29,6 @@ export function StatCards({ summary }: StatCardsProps) {
       count: summary.byModule.privacy,
       description: "Only what you submitted",
       icon: User,
-      iconColor: "#059669",
-      bgColor: "#ecfdf5",
       testId: "stat-privacy-scans",
     },
     {
@@ -40,53 +36,73 @@ export function StatCards({ summary }: StatCardsProps) {
       count: summary.byModule.website,
       description: "Authorised targets only",
       icon: Globe,
-      iconColor: "#d97706",
-      bgColor: "#fffbeb",
       testId: "stat-website-scans",
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
-      {cards.map((card) => {
-        const Icon = card.icon;
-        return (
-          <Card
-            key={card.title}
-            className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all hover:shadow"
-          >
-            <CardContent className="p-0 flex flex-col justify-between h-full">
-              <div className="flex items-start gap-3.5">
+    <section className="hairline-t pt-6 sm:pt-7 xl:pt-8" aria-label="Summary statistics">
+      <div className="grid grid-cols-2 gap-y-6 lg:grid-cols-[1fr_1px_1fr_1px_1fr_1px_1fr] lg:gap-y-0">
+        {stats.map((stat, idx) => {
+          const Icon = stat.icon;
+          const isSecondRowMobile = idx >= 2;
+          const isRightColMobile = idx % 2 === 1;
+
+          return (
+            <Fragment key={stat.title}>
+              {idx > 0 ? (
                 <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                  style={{ backgroundColor: card.bgColor, color: card.iconColor }}
+                  className="vrule my-1 hidden lg:block"
+                  data-intro="vrule"
+                  aria-hidden="true"
+                />
+              ) : null}
+              <div
+                data-intro="stat"
+                className={cn(
+                  "flex flex-col justify-between min-w-0",
+                  idx > 0 && "lg:pl-4 xl:pl-6",
+                  idx < stats.length - 1 && "lg:pr-4 xl:pr-6",
+                  isRightColMobile
+                    ? "max-lg:border-l max-lg:border-line-soft max-lg:pl-4 sm:max-lg:pl-6"
+                    : "max-lg:pr-4 sm:max-lg:pr-6",
+                  isSecondRowMobile && "max-lg:hairline-t max-lg:pt-6"
+                )}
+              >
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <Icon
+                    className="h-[18px] w-[18px] shrink-0 text-lab"
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                  <span className="font-sg text-[16px] leading-[22px] xl:text-[17px] font-normal tracking-[-0.4px] text-lab">
+                    {stat.title}
+                  </span>
+                </div>
+
+                <div
+                  data-testid={omitTestIds ? undefined : stat.testId}
+                  className="thr-fade-in mt-3 font-jb text-[32px] leading-[36px] sm:text-[40px] sm:leading-[44px] lg:text-[44px] lg:leading-[48px] xl:text-[48px] xl:leading-[52px] font-[480] tracking-[-1px] text-ink tabular-nums"
                 >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+                  {stat.count}
                 </div>
-                <div className="min-w-0 flex-1">
-                  <div className="text-xs font-medium text-slate-500">
-                    {card.title}
-                  </div>
-                  <div
-                    data-testid={card.testId}
-                    className="mt-0.5 text-3xl font-bold tracking-tight text-slate-900 leading-none"
-                  >
-                    {card.count}
-                  </div>
-                </div>
+
+                <p className="mt-2 font-jb text-[12.5px] leading-[18px] font-normal text-lab">
+                  {stat.description}
+                </p>
               </div>
-              <p className="mt-4 text-xs text-slate-400 font-normal">
-                {card.description}
-              </p>
-            </CardContent>
-          </Card>
-        );
-      })}
+            </Fragment>
+          );
+        })}
+      </div>
 
       {/* Screen-reader / test fixture fallback for high-risk count */}
-      <span data-testid="stat-high-risk" className="sr-only">
+      <span
+        data-testid={omitTestIds ? undefined : "stat-high-risk"}
+        className="sr-only"
+      >
         {summary.byRiskLevel.high}
       </span>
-    </div>
+    </section>
   );
 }

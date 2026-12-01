@@ -167,9 +167,9 @@ export function PrivacyScanForm({
         <div className="sm:col-span-4 space-y-1">
           <label
             htmlFor="privacy-display-name"
-            className="block text-xs font-medium text-slate-700"
+            className="block text-xs font-medium text-foreground"
           >
-            Display name <span className="text-slate-400 font-normal">(optional)</span>
+            Display name <span className="text-muted-foreground font-normal">(optional)</span>
           </label>
           <input
             id="privacy-display-name"
@@ -182,7 +182,7 @@ export function PrivacyScanForm({
                 ? "display-name-error"
                 : "display-name-helper"
             }
-            className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="h-10 w-full rounded-none border border-border bg-black px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             {...register("displayName")}
           />
           <p id="display-name-helper" className="sr-only">
@@ -191,7 +191,7 @@ export function PrivacyScanForm({
           {errors.displayName && (
             <p
               id="display-name-error"
-              className="text-xs font-medium text-destructive"
+              className="text-xs font-medium text-err"
               role="alert"
             >
               {errors.displayName.message}
@@ -204,9 +204,9 @@ export function PrivacyScanForm({
           <div className="flex items-center justify-between">
             <label
               htmlFor="privacy-submitted-text"
-              className="block text-xs font-medium text-slate-700"
+              className="block text-xs font-medium text-foreground"
             >
-              Text to review <span className="text-slate-400 font-normal">(optional)</span>
+              Text to review <span className="text-muted-foreground font-normal">(optional)</span>
               <span className="sr-only"> (Text to analyze)</span>
             </label>
           </div>
@@ -220,7 +220,7 @@ export function PrivacyScanForm({
                 ? "submitted-text-error"
                 : "privacy-text-counter submitted-text-helper"
             }
-            className="min-h-[100px] w-full rounded-xl border border-slate-200 bg-white p-3 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none font-sans"
+            className="min-h-[100px] w-full rounded-none border border-border bg-black p-3 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none font-sans"
             {...register("submittedText")}
           />
           <div
@@ -228,7 +228,7 @@ export function PrivacyScanForm({
             data-testid="char-counter"
             aria-live="polite"
             className={`text-[11px] font-mono text-right mt-1 ${
-              isOverCharLimit ? "text-destructive font-semibold" : "text-slate-400"
+              isOverCharLimit ? "text-err font-semibold" : "text-muted-foreground"
             }`}
           >
             {charCount.toLocaleString("en-US")} / 10,000 characters
@@ -239,7 +239,7 @@ export function PrivacyScanForm({
           {errors.submittedText && (
             <p
               id="submitted-text-error"
-              className="text-xs font-medium text-destructive"
+              className="text-xs font-medium text-err"
               role="alert"
             >
               {errors.submittedText.message}
@@ -260,8 +260,7 @@ export function PrivacyScanForm({
         <button
           type="submit"
           disabled={isLoading || !watchConsent}
-          className="inline-flex items-center justify-center font-medium px-6 py-2.5 rounded-xl text-xs sm:text-sm shadow-xs transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-white min-w-[160px]"
-          style={{ backgroundColor: "#15803d" }}
+          className="inline-flex items-center justify-center font-sg font-medium px-6 py-2.5 rounded-none text-xs sm:text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed bg-brand hover:bg-brand-hover text-ink min-w-[160px]"
           aria-label={isLoading ? "Analyzing privacy exposure..." : "Analyze privacy exposure"}
         >
           {isLoading ? "Analyzing exposure..." : "Analyze exposure"}

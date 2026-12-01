@@ -15,26 +15,26 @@ const RISK_LEVEL_CONFIG: Record<RiskLevel, RiskLevelConfig> = {
   none_detected: {
     label: "None detected",
     icon: Shield,
-    badgeClass: "border-slate-300 bg-slate-100 text-slate-900",
+    badgeClass: "border-line bg-white/[0.04] text-ink",
     panelClass: "border-border bg-card",
   },
   low: {
     label: "Low risk",
     icon: Info,
-    badgeClass: "border-sky-300 bg-sky-50 text-sky-900",
-    panelClass: "border-sky-200 bg-card",
+    badgeClass: "border-sev-low/50 bg-sev-low/10 text-sev-low",
+    panelClass: "border-sev-low/40 bg-card",
   },
   medium: {
     label: "Medium risk",
     icon: AlertTriangle,
-    badgeClass: "border-amber-400 bg-amber-50 text-amber-950",
-    panelClass: "border-amber-300 bg-card",
+    badgeClass: "border-sev-med/50 bg-sev-med/10 text-sev-med",
+    panelClass: "border-sev-med/40 bg-card",
   },
   high: {
     label: "High risk",
     icon: ShieldAlert,
-    badgeClass: "border-2 border-red-700 bg-red-50 text-red-950",
-    panelClass: "border-red-300 bg-card",
+    badgeClass: "border-2 border-err/60 bg-err/10 text-err",
+    panelClass: "border-err/40 bg-card",
   },
 };
 
@@ -58,7 +58,7 @@ export function AssessmentHeader({ assessment, module, className }: AssessmentHe
               <span
                 data-risk-level={assessment.riskLevel}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-md border px-3 py-1 text-sm font-semibold",
+                  "inline-flex items-center gap-2 rounded-none border px-3 py-1 font-jb text-sm font-semibold",
                   config.badgeClass
                 )}
               >
@@ -75,7 +75,7 @@ export function AssessmentHeader({ assessment, module, className }: AssessmentHe
           </div>
 
           {hasScore ? (
-            <div className="rounded-lg border border-border bg-slate-50 px-4 py-3 sm:min-w-56 sm:text-right">
+            <div className="rounded-none border border-border bg-muted px-4 py-3 sm:min-w-56 sm:text-right">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Rule-based score
               </p>

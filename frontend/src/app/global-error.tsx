@@ -19,8 +19,8 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
   return (
     <html lang="en">
       <body className="min-h-screen bg-background text-foreground flex items-center justify-center p-4">
-        <div className="max-w-md w-full p-6 border rounded-lg bg-card text-card-foreground text-center space-y-4 shadow-sm">
-          <div className="w-12 h-12 mx-auto rounded-full bg-destructive/10 text-destructive flex items-center justify-center">
+        <div className="max-w-md w-full p-6 border border-border rounded-none bg-card text-card-foreground text-center space-y-4">
+          <div className="w-12 h-12 mx-auto rounded-none border border-err/50 bg-err/10 text-err flex items-center justify-center">
             <AlertCircle className="w-6 h-6" aria-hidden="true" />
           </div>
           <h1 className="text-xl font-bold">Application Error</h1>

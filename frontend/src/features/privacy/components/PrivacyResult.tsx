@@ -26,7 +26,7 @@ export function PrivacyResult({ report }: PrivacyResultProps) {
   return (
     <div className="space-y-6 pt-2" data-testid="privacy-scan-result">
       {/* 1. Header bar with Saved Report Link and Sanitized Target Summary */}
-      <div className="rounded-lg border border-border bg-card p-4 sm:p-5 shadow-xs space-y-4">
+      <div className="rounded-none border border-border bg-card p-4 sm:p-5 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
@@ -59,7 +59,7 @@ export function PrivacyResult({ report }: PrivacyResultProps) {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border/60 pt-3 text-xs text-muted-foreground">
           <div>
             <span className="font-medium text-foreground">Report ID: </span>
-            <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-foreground">
+            <code className="rounded-none border border-border bg-secondary px-1.5 py-0.5 font-mono text-foreground">
               {report.scanId}
             </code>
           </div>
@@ -102,7 +102,7 @@ export function PrivacyResult({ report }: PrivacyResultProps) {
 
       {/* 6. Sanitized Analysis Details if available */}
       {report.details && Object.keys(report.details).length > 0 && (
-        <section aria-label="Sanitized analysis details" className="rounded-lg border border-border bg-card p-4 space-y-2">
+        <section aria-label="Sanitized analysis details" className="rounded-none border border-border bg-card p-4 space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             Analysis Metrics

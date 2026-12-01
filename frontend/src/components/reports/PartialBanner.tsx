@@ -10,7 +10,7 @@ export function PartialBanner({ unassessedChecks, className }: PartialBannerProp
   return (
     <Alert variant="warning" className={className} data-testid="partial-scan-banner">
       <div className="flex items-start gap-3">
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true" />
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-sev-med" aria-hidden="true" />
         <div className="space-y-1">
           <AlertTitle>Partial scan results</AlertTitle>
           <AlertDescription className="space-y-2">
@@ -20,10 +20,10 @@ export function PartialBanner({ unassessedChecks, className }: PartialBannerProp
             </p>
             {unassessedChecks && unassessedChecks.length > 0 && (
               <div className="mt-2 text-xs" data-testid="unassessed-checks-list">
-                <span className="font-semibold text-amber-950">
+                <span className="font-semibold text-foreground">
                   Checks that could not complete:
                 </span>{" "}
-                <span className="font-mono text-amber-900">
+                <span className="font-mono text-sev-med">
                   {unassessedChecks.join(", ")}
                 </span>
               </div>

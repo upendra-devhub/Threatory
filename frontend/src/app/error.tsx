@@ -19,9 +19,9 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
-      <Card className="max-w-md w-full text-center border-destructive/20">
+      <Card className="max-w-md w-full text-center border-destructive/30">
         <CardHeader className="flex flex-col items-center pb-2">
-          <div className="w-12 h-12 rounded-full bg-destructive/10 text-destructive flex items-center justify-center mb-3">
+          <div className="w-12 h-12 rounded-none border border-err/50 bg-err/10 text-err flex items-center justify-center mb-3">
             <AlertCircle className="w-6 h-6" aria-hidden="true" />
           </div>
           <CardTitle as="h1" className="text-xl font-bold">

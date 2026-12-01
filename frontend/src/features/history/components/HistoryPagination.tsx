@@ -25,10 +25,10 @@ export function HistoryPagination({
   }
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-2 pt-1 text-xs text-slate-500">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-2 pt-1 text-xs text-muted-foreground">
       <div>
-        Showing <span className="font-medium text-slate-700">{startItem}–{endItem}</span> of{" "}
-        <span className="font-medium text-slate-700">{total}</span> reports
+        Showing <span className="font-medium text-foreground">{startItem}–{endItem}</span> of{" "}
+        <span className="font-medium text-foreground">{total}</span> reports
       </div>
 
       <div className="flex items-center gap-1.5 self-end sm:self-auto">
@@ -36,7 +36,7 @@ export function HistoryPagination({
           type="button"
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
-          className="rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="rounded-none border border-border bg-transparent px-3 py-1 text-xs font-medium text-muted-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           Previous
         </button>
@@ -49,10 +49,10 @@ export function HistoryPagination({
               type="button"
               onClick={() => onPageChange(p)}
               className={cn(
-                "rounded-lg px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
+                "rounded-none px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
                 isActive
-                  ? "border border-blue-200 bg-[#eff6ff] text-blue-600 font-semibold"
-                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                  ? "border border-brand bg-brand/15 text-ink font-semibold"
+                  : "border border-border bg-transparent text-muted-foreground hover:bg-muted"
               )}
             >
               {p}
@@ -64,7 +64,7 @@ export function HistoryPagination({
           type="button"
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
-          className="rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="rounded-none border border-border bg-transparent px-3 py-1 text-xs font-medium text-muted-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           Next
         </button>

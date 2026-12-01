@@ -82,7 +82,7 @@ export function WebsiteScanForm({
       <div className="space-y-1.5">
         <label
           htmlFor="website-url-input"
-          className="block text-xs sm:text-sm font-medium text-slate-700"
+          className="block text-xs sm:text-sm font-medium text-foreground"
         >
           Website to audit
           <span className="sr-only">Target website URL</span>
@@ -104,12 +104,12 @@ export function WebsiteScanForm({
                 ? "website-url-error website-url-helper"
                 : "website-url-helper"
             }
-            className="h-10 w-full font-mono rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="h-10 w-full font-mono rounded-none border border-border bg-black px-3.5 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             {...register("url")}
           />
         </div>
 
-        <p id="website-url-helper" className="text-xs text-slate-400">
+        <p id="website-url-helper" className="text-xs text-muted-foreground">
           Public http:// or https:// addresses only. Internal and private addresses are blocked.
         </p>
 
@@ -117,7 +117,7 @@ export function WebsiteScanForm({
           <p
             id="website-url-error"
             role="alert"
-            className="text-xs font-medium text-destructive mt-1"
+            className="text-xs font-medium text-err mt-1"
             data-testid="website-url-error"
           >
             {urlErrorMessage}
@@ -139,7 +139,7 @@ export function WebsiteScanForm({
           disabled={isLoading}
           aria-label="Audit website · Run audit"
           data-testid="submit-website-scan-button"
-          className="inline-flex items-center justify-center rounded-xl bg-[#b45309] hover:bg-[#92400e] text-white text-xs sm:text-sm font-semibold px-6 py-2.5 shadow-xs transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="inline-flex items-center justify-center rounded-none bg-brand hover:bg-brand-hover text-ink text-xs sm:text-sm font-sg font-semibold px-6 py-2.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
           {isLoading ? (
             <>
