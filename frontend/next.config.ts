@@ -15,12 +15,28 @@ function getApiOrigin(): string {
 const nextConfig: NextConfig = {
   async rewrites() {
     const apiOrigin = getApiOrigin();
-    return [
-      {
-        source: "/api/:path*",
-        destination: `${apiOrigin}/api/:path*`,
-      },
-    ];
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          destination: "/landing.html",
+        },
+        {
+          source: "/signin",
+          destination: "/signin.html",
+        },
+        {
+          source: "/signup",
+          destination: "/signup.html",
+        },
+      ],
+      afterFiles: [
+        {
+          source: "/api/:path*",
+          destination: `${apiOrigin}/api/:path*`,
+        },
+      ],
+    };
   },
 };
 
