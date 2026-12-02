@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { HistoryItem, Module, RiskLevel } from "@threatory/contracts";
 import { ChevronRight, Trash2 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, formatAssessmentLabel } from "@/lib/utils";
 
 const MODULE_LABELS: Record<Module, string> = {
   url: "URL",
@@ -67,43 +67,43 @@ export function HistoryTable({ items, onDelete }: HistoryTableProps) {
   const router = useRouter();
 
   return (
-    <div className="overflow-hidden rounded-none border border-border bg-card">
+    <div className="url-panel overflow-hidden rounded-[16px]">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm" aria-label="Scan history list">
-          <thead className="border-b border-border bg-card text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <thead className="border-b border-line-soft font-jb text-[11px] font-medium uppercase tracking-wider text-lab">
             <tr>
-              <th scope="col" className="px-6 py-3.5">WHEN</th>
-              <th scope="col" className="px-4 py-3.5">MODULE</th>
-              <th scope="col" className="px-4 py-3.5">TARGET</th>
-              <th scope="col" className="px-4 py-3.5">ASSESSMENT</th>
-              <th scope="col" className="px-4 py-3.5">STATUS</th>
-              <th scope="col" className="px-6 py-3.5 text-right"><span className="sr-only">Actions</span></th>
+              <th scope="col" className="px-6 py-4">WHEN</th>
+              <th scope="col" className="px-4 py-4">MODULE</th>
+              <th scope="col" className="px-4 py-4">TARGET</th>
+              <th scope="col" className="px-4 py-4">ASSESSMENT</th>
+              <th scope="col" className="px-4 py-4">STATUS</th>
+              <th scope="col" className="px-6 py-4 text-right"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody className="divide-y divide-line-soft">
             {items.map((item) => {
               const reportUrl = `/reports/${encodeURIComponent(item.scanId)}`;
               const riskCfg = RISK_BADGE_CLASSES[item.assessment.riskLevel] ?? RISK_BADGE_CLASSES.none_detected;
-              const statusDot = STATUS_DOT_CLASSES[item.status] ?? "bg-muted-foreground";
+              const statusDot = STATUS_DOT_CLASSES[item.status] ?? "bg-lab";
 
               return (
                 <tr
                   key={item.scanId}
                   data-testid="history-table-row"
                   onClick={() => router.push(reportUrl)}
-                  className="cursor-pointer transition-colors hover:bg-muted/40"
+                  className="cursor-pointer transition-colors [@media(hover:hover)]:hover:bg-wash-1"
                 >
                   {/* When / Timestamp */}
-                  <td className="whitespace-nowrap px-6 py-3.5 text-xs font-medium text-muted-foreground">
+                  <td className="whitespace-nowrap px-6 py-4 font-jb text-xs font-normal text-lab">
                     <time dateTime={item.createdAt}>{formatHistoryDate(item.createdAt)}</time>
                   </td>
 
                   {/* Module badge */}
-                  <td className="whitespace-nowrap px-4 py-3.5">
+                  <td className="whitespace-nowrap px-4 py-4">
                     <span
                       className={cn(
-                        "inline-flex items-center rounded-none px-2 py-0.5 text-xs font-semibold",
-                        MODULE_CLASSES[item.module] ?? "border border-border text-foreground"
+                        "inline-flex items-center rounded-[6px] px-2.5 py-0.5 font-jb text-xs font-semibold",
+                        MODULE_CLASSES[item.module] ?? "border border-border text-ink"
                       )}
                     >
                       {MODULE_LABELS[item.module]}
@@ -111,10 +111,10 @@ export function HistoryTable({ items, onDelete }: HistoryTableProps) {
                   </td>
 
                   {/* Plain text target - strictly not an <a> tag */}
-                  <td className="max-w-md px-4 py-3.5">
+                  <td className="max-w-md px-4 py-4">
                     <span
                       data-testid="history-target-summary"
-                      className="block truncate font-mono text-xs text-foreground"
+                      className="block truncate font-jb text-xs text-ink"
                       title={item.targetSummary}
                     >
                       {item.targetSummary}
@@ -122,34 +122,34 @@ export function HistoryTable({ items, onDelete }: HistoryTableProps) {
                   </td>
 
                   {/* Assessment risk badge */}
-                  <td className="whitespace-nowrap px-4 py-3.5">
+                  <td className="whitespace-nowrap px-4 py-4">
                     <span
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 text-xs font-semibold",
+                        "inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-0.5 font-jb text-xs font-semibold",
                         riskCfg.badge
                       )}
                     >
-                      <span className={cn("h-1.5 w-1.5 rounded-none", riskCfg.dot)} aria-hidden="true" />
-                      <span>{item.assessment.label}</span>
+                      <span className={cn("h-1.5 w-1.5 rounded-[2px]", riskCfg.dot)} aria-hidden="true" />
+                      <span>{formatAssessmentLabel(item.assessment.label)}</span>
                     </span>
                   </td>
 
                   {/* Status dot + text */}
-                  <td className="whitespace-nowrap px-4 py-3.5">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium capitalize text-foreground">
-                      <span className={cn("h-1.5 w-1.5 rounded-none", statusDot)} aria-hidden="true" />
+                  <td className="whitespace-nowrap px-4 py-4">
+                    <span className="inline-flex items-center gap-2 font-jb text-xs font-medium capitalize text-ink">
+                      <span className={cn("h-1.5 w-1.5 rounded-[2px]", statusDot)} aria-hidden="true" />
                       <span>{item.status}</span>
                     </span>
                   </td>
 
                   {/* Actions: Trash button + Right Chevron Link */}
-                  <td className="whitespace-nowrap px-6 py-3.5 text-right">
+                  <td className="whitespace-nowrap px-6 py-4 text-right">
                     <div className="flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
                       <button
                         type="button"
                         onClick={() => onDelete?.(item.scanId)}
                         aria-label={`Delete scan ${item.scanId}`}
-                        className="rounded-none p-1.5 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                        className="cursor-pointer rounded-[6px] p-1.5 text-lab transition-colors hover:text-ink"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -157,7 +157,7 @@ export function HistoryTable({ items, onDelete }: HistoryTableProps) {
                       <Link
                         href={reportUrl}
                         aria-label={`View report ${item.scanId}`}
-                        className="rounded-none p-1 text-muted-foreground hover:text-foreground transition-colors inline-flex items-center"
+                        className="inline-flex items-center rounded-[6px] p-1 text-lab transition-colors hover:text-ink"
                       >
                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
                         <span className="sr-only">View report</span>

@@ -1,72 +1,68 @@
 import React from "react";
-import { Lock } from "lucide-react";
 
 export function PrivacyScopeNotice() {
   return (
     <section
       aria-label="Privacy analysis scope notice"
       data-testid="privacy-scope-notice"
-      className="space-y-4"
+      className="flex h-full flex-col gap-4"
     >
       {/* 1. What is checked Card */}
-      <div className="rounded-none border border-border bg-card p-5 space-y-3">
-        <h2 className="text-sm font-bold text-foreground">What is checked</h2>
-        <ul className="space-y-2 text-xs text-muted-foreground leading-relaxed list-none">
-          <li className="flex items-start gap-2">
-            <span className="text-muted-foreground font-bold select-none">•</span>
+      <div className="url-panel flex-1 space-y-3 p-5 sm:p-6">
+        <h2 className="font-sg text-[16px] font-[700] text-ink">What is checked</h2>
+        <ul className="list-none space-y-2 font-sg text-[13px] leading-[20px] text-ink/80">
+          <li className="flex items-start gap-2.5">
+            <span className="select-none font-bold text-lab">•</span>
             <span>Same username across profiles</span>
           </li>
-          <li className="flex items-start gap-2">
-            <span className="text-muted-foreground font-bold select-none">•</span>
+          <li className="flex items-start gap-2.5">
+            <span className="select-none font-bold text-lab">•</span>
             <span>Similar or personal-looking usernames</span>
           </li>
-          <li className="flex items-start gap-2">
-            <span className="text-muted-foreground font-bold select-none">•</span>
+          <li className="flex items-start gap-2.5">
+            <span className="select-none font-bold text-lab">•</span>
             <span>Username vs profile URL mismatch</span>
           </li>
-          <li className="flex items-start gap-2">
-            <span className="text-muted-foreground font-bold select-none">•</span>
+          <li className="flex items-start gap-2.5">
+            <span className="select-none font-bold text-lab">•</span>
             <span>Emails and phone numbers in text</span>
           </li>
-          <li className="flex items-start gap-2">
-            <span className="text-muted-foreground font-bold select-none">•</span>
+          <li className="flex items-start gap-2.5">
+            <span className="select-none font-bold text-lab">•</span>
             <span>Secrets, tokens and card numbers</span>
           </li>
         </ul>
       </div>
 
       {/* 2. What is never done Card */}
-      <div className="rounded-none border border-border bg-card p-5 space-y-3">
-        <h2 className="text-sm font-bold text-foreground">What is never done</h2>
-        <ul className="space-y-2 text-xs text-muted-foreground leading-relaxed list-none">
-          <li className="flex items-start gap-2">
-            <span className="text-muted-foreground font-bold select-none">•</span>
+      <div className="url-panel flex-1 space-y-3 p-5 sm:p-6">
+        <h2 className="font-sg text-[16px] font-[700] text-ink">What is never done</h2>
+        <ul className="list-none space-y-2 font-sg text-[13px] leading-[20px] text-ink/80">
+          <li className="flex items-start gap-2.5">
+            <span className="select-none font-bold text-lab">•</span>
             <span>No scraping or visiting profiles</span>
           </li>
-          <li className="flex items-start gap-2">
-            <span className="text-muted-foreground font-bold select-none">•</span>
+          <li className="flex items-start gap-2.5">
+            <span className="select-none font-bold text-lab">•</span>
             <span>No private account access</span>
           </li>
-          <li className="flex items-start gap-2">
-            <span className="text-muted-foreground font-bold select-none">•</span>
+          <li className="flex items-start gap-2.5">
+            <span className="select-none font-bold text-lab">•</span>
             <span>No claim that profiles belong to one person</span>
           </li>
-          <li className="flex items-start gap-2">
-            <span className="text-muted-foreground font-bold select-none">•</span>
+          <li className="flex items-start gap-2.5">
+            <span className="select-none font-bold text-lab">•</span>
             <span>Sensitive values are masked in reports</span>
           </li>
         </ul>
       </div>
 
       {/* 3. Kept for 7 days Card */}
-      <div className="rounded-none border border-sev-none/55 bg-card p-5 space-y-1.5">
-        <div className="flex items-center gap-2">
-          <Lock className="h-4 w-4 text-sev-none-text shrink-0" aria-hidden="true" />
-          <h2 className="text-xs sm:text-sm font-bold text-sev-none-text">
-            Kept for 7 days
-          </h2>
-        </div>
-        <p className="text-xs text-muted-foreground leading-relaxed">
+      <div className="privacy-retention-card flex-1 space-y-2 p-5 sm:p-6">
+        <h2 className="font-sg text-[16px] font-[700] text-ink">
+          Kept for 7 days
+        </h2>
+        <p className="font-sg text-[13px] leading-[20px] text-ink/80">
           Privacy reports are the shortest-lived. Delete one any time from its report page.
         </p>
       </div>

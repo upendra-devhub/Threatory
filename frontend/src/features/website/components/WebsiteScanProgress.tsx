@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export function WebsiteScanProgress() {
   return (
     <Card
-      className="border-primary/20 bg-primary/[0.02]"
+      className="url-panel rounded-[16px]"
       role="status"
       aria-live="polite"
       data-testid="website-scan-progress"

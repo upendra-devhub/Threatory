@@ -7,7 +7,6 @@ import { URLScanResult } from "./URLScanResult";
 import { ErrorState } from "@/components/reports/ErrorState";
 import { useUrlScan } from "../hooks/useUrlScan";
 import { UrlScanRequest, Report } from "@threatory/contracts";
-import { Eye } from "lucide-react";
 
 export interface URLAnalyzerViewProps {
   onScanOverride?: (data: UrlScanRequest) => Promise<Report>;
@@ -90,55 +89,55 @@ export function URLAnalyzerView({
   const currentReport = urlScan.report ?? initialReport;
 
   return (
-    <div className="space-y-6">
-      {/* Page Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div className="relative">
+      {/* Theme-aware viewport backdrop confined to main content area */}
+      <div
+        className="url-analyzer-bg pointer-events-none fixed inset-0 z-0 lg:left-[264px] xl:left-[280px] print:hidden"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 max-w-[1100px] space-y-6 sm:space-y-9">
+        {/* Page Header */}
         <div>
-          <h1 className="font-sg text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+          <div className="mb-4 h-[3px] w-10 bg-brand" aria-hidden="true" />
+          <h1 className="font-sg text-[36px] leading-[40px] tracking-[-1.2px] sm:text-[42px] sm:leading-[46px] sm:tracking-[-1.4px] lg:text-[46px] lg:leading-[50px] lg:tracking-[-1.5px] font-[700] text-ink">
             URL Analyzer
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-            Examine a URL for suspicious phishing-related patterns and understand the indicators behind its risk assessment.
+          <p className="mt-2.5 max-w-3xl font-sg text-[15px] leading-[22px] sm:text-[16px] sm:leading-[24px] font-normal text-ink/75">
+            Examine a URL for suspicious patterns and understand the indicators behind its risk assessment.
           </p>
         </div>
 
-        {/* Top-Right Badge: Analysed as text · never visited */}
-        <div
-          className="inline-flex items-center gap-1.5 rounded-none border border-line-strong bg-background px-3 py-1.5 font-jb text-xs font-medium text-foreground self-start sm:self-auto shrink-0"
-        >
-          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Analysed as text · never visited</span>
+        {/* Main URL Analysis Panel */}
+        <div className="url-panel p-5 sm:p-8 lg:p-9">
+          <URLScanForm
+            onSubmit={handleScan}
+            isLoading={urlScan.isPending}
+            fieldError={urlScan.fieldError}
+            initialValue={urlScan.lastSubmittedUrl}
+          />
         </div>
+
+        {/* Progress Indicator */}
+        {urlScan.isPending && <URLScanProgress />}
+
+        {/* General Error State */}
+        {urlScan.generalError && !urlScan.isPending && (
+          <ErrorState
+            title="Analysis could not be completed"
+            description={urlScan.generalError}
+            onRetry={urlScan.lastSubmittedUrl ? urlScan.retry : undefined}
+            isRetrying={urlScan.isPending}
+            retryLabel="Retry analysis"
+            className="url-panel border border-line-strong border-l-2 border-l-brand p-6"
+          />
+        )}
+
+        {/* Result Card */}
+        {currentReport && !urlScan.isPending && (
+          <URLScanResult report={currentReport} />
+        )}
       </div>
-
-      {/* Main Analysis Form Card */}
-      <div className="rounded-none border border-border bg-card p-6">
-        <URLScanForm
-          onSubmit={handleScan}
-          isLoading={urlScan.isPending}
-          fieldError={urlScan.fieldError}
-          initialValue={urlScan.lastSubmittedUrl}
-        />
-      </div>
-
-      {/* Progress Indicator */}
-      {urlScan.isPending && <URLScanProgress />}
-
-      {/* General Error State */}
-      {urlScan.generalError && !urlScan.isPending && (
-        <ErrorState
-          title="Analysis could not be completed"
-          description={urlScan.generalError}
-          onRetry={urlScan.lastSubmittedUrl ? urlScan.retry : undefined}
-          isRetrying={urlScan.isPending}
-          retryLabel="Retry analysis"
-        />
-      )}
-
-      {/* Result Card */}
-      {currentReport && !urlScan.isPending && (
-        <URLScanResult report={currentReport} />
-      )}
     </div>
   );
 }

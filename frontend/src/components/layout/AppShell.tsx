@@ -135,6 +135,101 @@ function MobileNavList({ pathname, onNavigate }: MobileNavListProps) {
   );
 }
 
+interface SidebarFooterProps {
+  user: ReturnType<typeof useAuth>["user"];
+  signOut: () => Promise<void>;
+  resolvedStatusIndicator: ReactNode;
+  size: "desktop" | "mobile";
+  onNavigate?: () => void;
+}
+
+function SidebarFooter({
+  user,
+  signOut,
+  resolvedStatusIndicator,
+  size,
+  onNavigate,
+}: SidebarFooterProps) {
+  const isMobile = size === "mobile";
+
+  if (user) {
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-line-strong bg-background font-jb text-sm font-[480] text-ink">
+            {user.email.charAt(0).toUpperCase()}
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="font-jb text-[12px] leading-4 font-normal text-lab">
+              Signed in
+            </div>
+            <div
+              className="truncate font-jb text-[13.5px] leading-5 font-normal text-ink"
+              title={user.email}
+            >
+              {user.email}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              onNavigate?.();
+              void signOut();
+            }}
+            className={cn(
+              "min-w-0 flex-1 rounded-none border-line-strong bg-transparent px-4 font-sg font-[480] text-ink [@media(hover:hover)]:hover:border-ink",
+              isMobile ? "h-11 text-[16px]" : "h-9 text-[15px]"
+            )}
+          >
+            Sign out
+          </Button>
+          <ThemeToggle size={size} />
+        </div>
+
+        <div className="min-w-0 empty:hidden">{resolvedStatusIndicator}</div>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <div className="space-y-2">
+        <div className="font-jb text-xs text-lab">Get started with Threatory</div>
+        <Button
+          variant="default"
+          size="sm"
+          asChild
+          className={cn("min-w-0 w-full text-sm", isMobile ? "h-11" : "h-10")}
+        >
+          <Link href="/signup" onClick={onNavigate}>
+            <span>Create account</span>
+            <ArrowIcon />
+          </Link>
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          asChild
+          className={cn("min-w-0 w-full text-sm", isMobile ? "h-11" : "h-10")}
+        >
+          <Link href="/signin" onClick={onNavigate}>
+            Sign in
+          </Link>
+        </Button>
+      </div>
+
+      <div className="mt-4 flex items-center justify-between gap-2">
+        <div className="min-w-0">{resolvedStatusIndicator}</div>
+        <ThemeToggle size={size} />
+      </div>
+    </>
+  );
+}
+
 export function AppShell({ children, statusIndicator }: AppShellProps) {
   const resolvedStatusIndicator =
     statusIndicator === undefined ? <ApiStatusIndicator /> : statusIndicator;
@@ -182,52 +277,12 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
         </nav>
 
         <div className="hairline-t shrink-0 pt-5">
-          {user ? (
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-line-strong bg-background font-jb text-sm font-[480] text-ink">
-                  {user.email.charAt(0).toUpperCase()}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="font-jb text-[12px] leading-4 font-normal text-lab">
-                    Signed in
-                  </div>
-                  <div
-                    className="truncate font-jb text-[13.5px] leading-5 font-normal text-ink"
-                    title={user.email}
-                  >
-                    {user.email}
-                  </div>
-                </div>
-              </div>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => void signOut()}
-                className="h-10 min-w-0 w-full rounded-none border-line-strong bg-transparent px-4 font-sg text-[16px] font-[480] text-ink [@media(hover:hover)]:hover:border-ink"
-              >
-                Sign out
-              </Button>
-            </div>
-          ) : (
-            <div className="space-y-2">
-              <div className="font-jb text-xs text-lab">Get started with Threatory</div>
-              <Button variant="default" size="sm" asChild className="h-10 min-w-0 w-full text-sm">
-                <Link href="/signup">
-                  <span>Create account</span>
-                  <ArrowIcon />
-                </Link>
-              </Button>
-              <Button variant="outline" size="sm" asChild className="h-10 min-w-0 w-full text-sm">
-                <Link href="/signin">Sign in</Link>
-              </Button>
-            </div>
-          )}
-
-          <div className="mt-4 flex items-center justify-between gap-2">
-            <div className="min-w-0">{resolvedStatusIndicator}</div>
-            <ThemeToggle size="desktop" />
-          </div>
+          <SidebarFooter
+            user={user}
+            signOut={signOut}
+            resolvedStatusIndicator={resolvedStatusIndicator}
+            size="desktop"
+          />
         </div>
       </aside>
 
@@ -324,66 +379,13 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
           </div>
 
           <div className="hairline-t mt-8 pt-5">
-            {user ? (
-              <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-line-strong bg-background font-jb text-sm font-[480] text-ink">
-                    {user.email.charAt(0).toUpperCase()}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="font-jb text-[12px] leading-4 font-normal text-lab">
-                      Signed in
-                    </div>
-                    <div
-                      className="truncate font-jb text-[13.5px] leading-5 font-normal text-ink"
-                      title={user.email}
-                    >
-                      {user.email}
-                    </div>
-                  </div>
-                </div>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => {
-                    closeMobileMenu();
-                    void signOut();
-                  }}
-                  className="h-11 min-w-0 w-full rounded-none border-line-strong bg-transparent px-4 font-sg text-[16px] font-[480] text-ink [@media(hover:hover)]:hover:border-ink"
-                >
-                  Sign out
-                </Button>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                <Button
-                  variant="default"
-                  size="sm"
-                  asChild
-                  className="h-11 min-w-0 w-full text-sm"
-                >
-                  <Link href="/signup" onClick={closeMobileMenu}>
-                    <span>Create account</span>
-                    <ArrowIcon />
-                  </Link>
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  asChild
-                  className="h-11 min-w-0 w-full text-sm"
-                >
-                  <Link href="/signin" onClick={closeMobileMenu}>
-                    Sign in
-                  </Link>
-                </Button>
-              </div>
-            )}
-
-            <div className="mt-4 flex items-center justify-between gap-2">
-              <div className="min-w-0">{resolvedStatusIndicator}</div>
-              <ThemeToggle size="mobile" />
-            </div>
+            <SidebarFooter
+              user={user}
+              signOut={signOut}
+              resolvedStatusIndicator={resolvedStatusIndicator}
+              size="mobile"
+              onNavigate={closeMobileMenu}
+            />
           </div>
         </SheetContent>
       </Sheet>

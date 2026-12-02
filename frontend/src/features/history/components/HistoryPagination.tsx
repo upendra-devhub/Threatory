@@ -36,7 +36,7 @@ export function HistoryPagination({
           type="button"
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
-          className="rounded-none border border-border bg-transparent px-3 py-1 text-xs font-medium text-muted-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="analyzer-field cursor-pointer rounded-[8px] px-3 py-1.5 text-xs font-medium text-lab transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
         >
           Previous
         </button>
@@ -49,10 +49,10 @@ export function HistoryPagination({
               type="button"
               onClick={() => onPageChange(p)}
               className={cn(
-                "rounded-none px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
+                "cursor-pointer rounded-[8px] px-3 py-1.5 text-xs transition-colors",
                 isActive
-                  ? "border border-brand bg-brand/15 text-ink font-semibold"
-                  : "border border-border bg-transparent text-muted-foreground hover:bg-muted"
+                  ? "url-submit-btn font-semibold text-white"
+                  : "analyzer-field font-medium text-lab hover:text-ink"
               )}
             >
               {p}
@@ -64,7 +64,7 @@ export function HistoryPagination({
           type="button"
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
-          className="rounded-none border border-border bg-transparent px-3 py-1 text-xs font-medium text-muted-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="analyzer-field cursor-pointer rounded-[8px] px-3 py-1.5 text-xs font-medium text-lab transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
         >
           Next
         </button>

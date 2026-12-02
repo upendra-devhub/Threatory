@@ -58,7 +58,7 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
 
   return (
     <div
-      className="rounded-none border border-border bg-card p-6 space-y-4"
+      className="url-panel rounded-[16px] p-6 sm:p-7 space-y-4"
       data-testid="website-scan-result"
     >
       {/* Header bar: Title, Badges, Summary counts */}

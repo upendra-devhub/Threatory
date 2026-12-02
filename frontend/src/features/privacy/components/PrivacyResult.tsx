@@ -26,7 +26,7 @@ export function PrivacyResult({ report }: PrivacyResultProps) {
   return (
     <div className="space-y-6 pt-2" data-testid="privacy-scan-result">
       {/* 1. Header bar with Saved Report Link and Sanitized Target Summary */}
-      <div className="rounded-none border border-border bg-card p-4 sm:p-5 space-y-4">
+      <div className="url-panel rounded-[16px] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">

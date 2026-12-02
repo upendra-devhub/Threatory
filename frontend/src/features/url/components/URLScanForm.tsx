@@ -7,7 +7,7 @@ import { UrlScanRequest } from "@threatory/contracts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { URLExamples } from "./URLExamples";
-import { Loader2 } from "lucide-react";
+import { ArrowRight, Link2, Loader2 } from "lucide-react";
 
 export interface URLScanFormProps {
   onSubmit: (data: UrlScanRequest) => void | Promise<void>;
@@ -67,13 +67,23 @@ export function URLScanForm({
   const errorMessage = errors.url?.message;
 
   return (
-    <form onSubmit={handleFormSubmit} className="space-y-4" noValidate>
-      <div className="space-y-1.5">
-        <label htmlFor="url-input" className="block text-xs font-semibold text-foreground">
+    <form onSubmit={handleFormSubmit} noValidate>
+      {/* Top label row with link badge */}
+      <div className="flex items-center gap-3.5">
+        <div className="url-icon-badge flex h-10 w-10 shrink-0 items-center justify-center">
+          <Link2 className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+        </div>
+        <label
+          htmlFor="url-input"
+          className="cursor-pointer font-sg text-[17px] sm:text-[18px] font-[700] tracking-[-0.01em] text-ink"
+        >
           URL to analyze
         </label>
+      </div>
 
-        <div className="relative">
+      {/* URL input + CTA button row */}
+      <div className="mt-5 flex flex-col gap-3.5 sm:flex-row sm:items-stretch sm:gap-4">
+        <div className="relative min-w-0 flex-1">
           <Input
             id="url-input"
             type="text"
@@ -84,45 +94,55 @@ export function URLScanForm({
             disabled={isLoading}
             aria-invalid={!!errorMessage}
             aria-describedby={errorMessage ? "url-error url-helper" : "url-helper"}
-            className="font-mono text-xs sm:text-sm text-foreground bg-background border border-border rounded-none px-4 py-3 pr-24 w-full"
+            className="url-input-box h-[52px] w-full rounded-[10px] px-4 pr-24 font-jb text-[13.5px] sm:text-[14.5px] text-ink placeholder:text-lab"
             {...register("url")}
           />
-          <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-mono text-xs text-muted-foreground">
+          <span
+            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-jb text-[12.5px] text-lab tabular-nums"
+            aria-hidden="true"
+          >
             {charCount} / 2048
           </span>
         </div>
 
-        {errorMessage && (
-          <p id="url-error" role="alert" className="text-xs font-medium text-err mt-1">
-            {errorMessage}
-          </p>
-        )}
-
-        <p id="url-helper" className="text-xs text-muted-foreground mt-1">
-          Enter a complete URL beginning with <code className="font-mono">http://</code> or{" "}
-          <code className="font-mono">https://</code>. The destination website will not be visited.
-        </p>
-      </div>
-
-      <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-end sm:justify-between">
-        <URLExamples onSelect={handleSelectExample} disabled={isLoading} />
-
         <Button
           type="submit"
           disabled={isLoading}
-          className="bg-brand hover:bg-brand-hover text-ink font-medium px-6 py-2.5 rounded-none text-sm transition-all min-w-[130px] self-end sm:self-auto shrink-0"
+          className="url-submit-btn h-[52px] min-w-[164px] shrink-0 justify-center gap-2.5 rounded-[10px] px-6 font-sg text-[15.5px] font-[600] text-white"
           aria-label="Analyze URL"
         >
           {isLoading ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               <span>Analyzing...</span>
             </>
           ) : (
-            "Analyze URL"
+            <>
+              <span>Analyze URL</span>
+              <ArrowRight
+                className="h-[17px] w-[17px] shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5"
+                strokeWidth={2.1}
+                aria-hidden="true"
+              />
+            </>
           )}
         </Button>
       </div>
+
+      {errorMessage && (
+        <p id="url-error" role="alert" className="mt-2.5 font-jb text-xs font-medium text-err">
+          {errorMessage}
+        </p>
+      )}
+
+      <p id="url-helper" className="mt-2.5 font-jb text-[12px] leading-[18px] text-lab">
+        Enter a complete URL beginning with <code className="font-jb">http://</code> or{" "}
+        <code className="font-jb">https://</code>. The destination website will not be visited.
+      </p>
+
+      <div className="url-panel-divider my-5 sm:my-6 h-px w-full" aria-hidden="true" />
+
+      <URLExamples onSelect={handleSelectExample} disabled={isLoading} />
     </form>
   );
 }

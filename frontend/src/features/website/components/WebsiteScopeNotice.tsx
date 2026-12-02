@@ -3,39 +3,40 @@ import React from "react";
 export function WebsiteScopeNotice() {
   return (
     <div
-      className="rounded-none border border-border bg-card p-6 h-full flex flex-col justify-between"
+      className="url-panel flex h-full flex-col justify-between p-5 sm:p-7 lg:p-8"
       data-testid="website-scope-notice"
     >
       <div>
-        <h2 className="text-base font-bold text-foreground mb-4">
+        <h2 className="mb-4 font-sg text-[17px] sm:text-[18px] font-[700] text-ink">
           What is checked
         </h2>
 
-        <ul className="space-y-2.5 text-xs text-muted-foreground leading-relaxed">
-          <li className="flex items-center gap-2">
-            <span className="text-foreground text-sm leading-none">•</span>
+        <ul className="space-y-2.5 font-sg text-[13px] leading-[20px] text-ink/80">
+          <li className="flex items-center gap-2.5">
+            <span className="text-sm leading-none text-lab">•</span>
             <span>TLS version and certificate expiry</span>
           </li>
-          <li className="flex items-center gap-2">
-            <span className="text-foreground text-sm leading-none">•</span>
+          <li className="flex items-center gap-2.5">
+            <span className="text-sm leading-none text-lab">•</span>
             <span>HTTP to HTTPS redirect</span>
           </li>
-          <li className="flex items-center gap-2">
-            <span className="text-foreground text-sm leading-none">•</span>
+          <li className="flex items-center gap-2.5">
+            <span className="text-sm leading-none text-lab">•</span>
             <span>HSTS and security headers</span>
           </li>
-          <li className="flex items-center gap-2">
-            <span className="text-foreground text-sm leading-none">•</span>
+          <li className="flex items-center gap-2.5">
+            <span className="text-sm leading-none text-lab">•</span>
             <span>SPF, DMARC and CAA records</span>
           </li>
         </ul>
       </div>
 
-      <div className="pt-6 mt-6 border-t border-border">
-        <p className="text-xs text-muted-foreground leading-relaxed">
+      <div className="mt-6">
+        <div className="url-panel-divider mb-5 h-px w-full" aria-hidden="true" />
+        <p className="font-sg text-[13px] leading-[20px] text-ink/75">
           Each audit has a 25 second budget. Anything that cannot be checked in
-          time is marked <span className="font-bold text-foreground">Not assessed</span>,{" "}
-          <span className="font-bold text-foreground">never Pass</span>.
+          time is marked <span className="font-[700] text-ink">Not assessed</span>,{" "}
+          <span className="font-[700] text-ink">never Pass</span>.
         </p>
       </div>
 

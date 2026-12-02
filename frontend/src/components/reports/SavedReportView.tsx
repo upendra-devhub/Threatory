@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, FileQuestion } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -64,8 +65,10 @@ export function SavedReportView({ scanId }: SavedReportViewProps) {
   const trimmedScanId = scanId.trim();
   const { data, error, isPending, isFetching, refetch } = useReportQuery(trimmedScanId);
 
+  let content: ReactNode;
+
   if (trimmedScanId.length === 0) {
-    return (
+    content = (
       <ErrorState
         title="Missing report ID"
         description="A valid report ID is required in the URL to view a saved report."
@@ -79,15 +82,11 @@ export function SavedReportView({ scanId }: SavedReportViewProps) {
         }
       />
     );
-  }
-
-  if (isPending) {
-    return <ReportSkeleton />;
-  }
-
-  if (error) {
+  } else if (isPending) {
+    content = <ReportSkeleton />;
+  } else if (error) {
     if (error instanceof ApiClientError && error.code === "NOT_FOUND") {
-      return (
+      content = (
         <Card className="border-border">
           <CardHeader className="pb-3">
             <div className="flex items-center gap-2.5">
@@ -118,31 +117,40 @@ export function SavedReportView({ scanId }: SavedReportViewProps) {
           </CardContent>
         </Card>
       );
+    } else {
+      const { title, description } = getSafeErrorDetails(error);
+
+      content = (
+        <ErrorState
+          title={title}
+          description={description}
+          onRetry={() => {
+            void refetch();
+          }}
+          isRetrying={isFetching}
+          retryLabel="Retry"
+          action={
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="/">Return to Overview</Link>
+            </Button>
+          }
+        />
+      );
     }
+  } else if (!data) {
+    content = <ReportSkeleton />;
+  } else {
+    content = <ReportView report={data} stickyLayout />;
+  }
 
-    const { title, description } = getSafeErrorDetails(error);
-
-    return (
-      <ErrorState
-        title={title}
-        description={description}
-        onRetry={() => {
-          void refetch();
-        }}
-        isRetrying={isFetching}
-        retryLabel="Retry"
-        action={
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/">Return to Overview</Link>
-          </Button>
-        }
+  return (
+    <div className="relative" data-testid="saved-report-view">
+      {/* Shared dark/light wave background assets confined to main pane */}
+      <div
+        className="url-analyzer-bg pointer-events-none fixed inset-0 z-0 lg:left-[264px] xl:left-[280px] print:hidden"
+        aria-hidden="true"
       />
-    );
-  }
-
-  if (!data) {
-    return <ReportSkeleton />;
-  }
-
-  return <ReportView report={data} />;
+      <div className="relative z-10">{content}</div>
+    </div>
+  );
 }

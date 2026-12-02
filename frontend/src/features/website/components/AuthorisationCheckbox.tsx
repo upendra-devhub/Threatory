@@ -19,10 +19,10 @@ export function AuthorisationCheckbox({
   return (
     <div
       className={cn(
-        "rounded-none border p-4 transition-colors",
+        "rounded-[12px] p-4 transition-colors",
         error
-          ? "border-sev-high/60 bg-sev-high/[0.08]"
-          : "border-sev-medium/40 bg-sev-medium/[0.06]"
+          ? "border border-sev-high/60 bg-sev-high/[0.08]"
+          : "website-auth-card"
       )}
       data-testid="website-authorisation-container"
     >
@@ -34,17 +34,17 @@ export function AuthorisationCheckbox({
           disabled={disabled}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className="mt-1 h-4 w-4 shrink-0 rounded-none border-line-strong bg-background text-brand focus:ring-ring cursor-pointer accent-brand"
+          className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded-[4px] border-line-strong bg-background text-brand accent-brand focus:ring-ring"
           {...register("authorised")}
         />
         <div>
           <label
             htmlFor="website-authorisation"
-            className="text-xs sm:text-sm font-bold text-foreground block select-none cursor-pointer"
+            className="block cursor-pointer select-none font-sg text-xs font-[700] text-ink sm:text-[13.5px]"
           >
             I own this site or have permission to assess it
           </label>
-          <p className="text-xs text-muted-foreground mt-0.5">
+          <p className="mt-0.5 font-sg text-[12px] leading-relaxed text-ink/75">
             Only run audits on sites you are authorised to test. Threatory sends a few standard requests and nothing intrusive.
           </p>
         </div>
@@ -54,7 +54,7 @@ export function AuthorisationCheckbox({
         <p
           id={errorId}
           role="alert"
-          className="text-xs font-medium text-destructive mt-2 ml-7"
+          className="ml-7 mt-2 text-xs font-medium text-err"
           data-testid="website-authorisation-error"
         >
           {error}

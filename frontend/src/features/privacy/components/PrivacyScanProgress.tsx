@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export function PrivacyScanProgress() {
   return (
-    <Card className="border-primary/20 bg-primary/[0.02]" role="status" aria-live="polite" data-testid="privacy-scan-progress">
+    <Card className="url-panel rounded-[16px]" role="status" aria-live="polite" data-testid="privacy-scan-progress">
       <CardContent className="flex flex-col items-center justify-center py-8 text-center space-y-3">
         <Loader2 className="h-8 w-8 animate-spin text-primary" aria-hidden="true" />
         <div className="space-y-1">

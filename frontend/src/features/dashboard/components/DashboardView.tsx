@@ -45,7 +45,14 @@ export function DashboardView() {
   ];
 
   return (
-    <div className="space-y-9 sm:space-y-11 lg:space-y-12 xl:space-y-14">
+    <div className="relative" data-testid="dashboard-view">
+      {/* Shared dark/light wave background assets confined to main pane */}
+      <div
+        className="url-analyzer-bg pointer-events-none fixed inset-0 z-0 lg:left-[264px] xl:left-[280px] print:hidden"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 space-y-9 sm:space-y-11 lg:space-y-12 xl:space-y-14">
       {/* Top Header */}
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -201,7 +208,7 @@ export function DashboardView() {
 
           {/* Middle row: Risk distribution, Scans by module, Start a scan */}
           <div className="grid grid-cols-1 items-stretch gap-9 lg:grid-cols-2 lg:gap-10 xl:grid-cols-[1.45fr_1px_0.95fr_1px_0.85fr] xl:gap-0">
-            <div className="lg:col-span-2 xl:col-span-1 xl:pr-6">
+            <div className="h-full lg:col-span-2 xl:col-span-1 xl:pr-6">
               <RiskLevelDonutChart byRiskLevel={data.byRiskLevel} playIntro={playIntro} />
             </div>
             <div
@@ -209,7 +216,7 @@ export function DashboardView() {
               data-intro="vrule"
               aria-hidden="true"
             />
-            <div className="xl:px-6">
+            <div className="h-full xl:px-6">
               <ModuleBarChart byModule={data.byModule} playIntro={playIntro} />
             </div>
             <div
@@ -217,15 +224,16 @@ export function DashboardView() {
               data-intro="vrule"
               aria-hidden="true"
             />
-            <div className="xl:pl-6">
+            <div className="h-full xl:pl-6">
               <StartScanCard />
             </div>
           </div>
 
-          {/* Bottom row: Recent scans table with retention notice */}
+          {/* Bottom row: Recent scans table */}
           {data.recent.length > 0 ? <RecentScansTable recent={data.recent} /> : null}
         </div>
       ) : null}
+      </div>
     </div>
   );
 }

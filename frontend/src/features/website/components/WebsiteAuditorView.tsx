@@ -114,56 +114,66 @@ export function WebsiteAuditorView({
   const currentReport = websiteScan.report ?? initialReport;
 
   return (
-    <div className="space-y-6" data-testid="website-auditor-view">
-      {/* Page Header */}
-      <div className="flex flex-col gap-1">
-        <h1 className="font-sg text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-          Website Auditor
-        </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
-          Check whether a site you control is configured safely: encryption, redirects, headers and email-authentication records.
-        </p>
-      </div>
+    <div className="relative" data-testid="website-auditor-view">
+      {/* Shared dark/light wave background assets confined to main pane */}
+      <div
+        className="url-analyzer-bg pointer-events-none fixed inset-0 z-0 lg:left-[264px] xl:left-[280px] print:hidden"
+        aria-hidden="true"
+      />
 
-      {/* 2-Column Responsive Layout: Form on Left (8 cols), Info on Right (4 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Form Card */}
-        <div className="lg:col-span-8 rounded-none border border-border bg-card p-6">
-          <WebsiteScanForm
-            onSubmit={handleScan}
-            isLoading={websiteScan.isPending}
-            fieldError={websiteScan.fieldError}
-            initialUrl={websiteScan.lastSubmittedRequest?.url ?? initialUrl}
-            initialAuthorised={
-              websiteScan.lastSubmittedRequest?.authorised ?? initialAuthorised
-            }
+      <div className="relative z-10 space-y-7 sm:space-y-9">
+        {/* Page Header */}
+        <div>
+          <div className="mb-4 h-[3px] w-10 bg-brand" aria-hidden="true" />
+          <h1 className="font-sg text-[36px] leading-[40px] tracking-[-1.2px] sm:text-[42px] sm:leading-[46px] sm:tracking-[-1.4px] lg:text-[46px] lg:leading-[50px] lg:tracking-[-1.5px] font-[700] text-ink">
+            Website Auditor
+          </h1>
+          <p className="mt-2.5 max-w-3xl font-sg text-[15px] leading-[22px] sm:text-[16px] sm:leading-[24px] font-normal text-ink/75">
+            Check whether a site you control is configured safely: encryption, redirects, headers and email-authentication records.
+          </p>
+        </div>
+
+        {/* 2-Column Equal-Height Layout Grid */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+          {/* Left Column: Form Panel */}
+          <div className="url-panel flex flex-col p-5 sm:p-7 lg:col-span-8 lg:p-8">
+            <WebsiteScanForm
+              onSubmit={handleScan}
+              isLoading={websiteScan.isPending}
+              fieldError={websiteScan.fieldError}
+              initialUrl={websiteScan.lastSubmittedRequest?.url ?? initialUrl}
+              initialAuthorised={
+                websiteScan.lastSubmittedRequest?.authorised ?? initialAuthorised
+              }
+            />
+          </div>
+
+          {/* Right Column: What is checked info card */}
+          <div className="lg:col-span-4 lg:h-full">
+            <WebsiteScopeNotice />
+          </div>
+        </div>
+
+        {/* Progress state during active audit (up to 25 seconds) */}
+        {websiteScan.isPending && <WebsiteScanProgress />}
+
+        {/* General error state (SSRF TARGET_BLOCKED, rate limit, server error, timeout, network error) */}
+        {websiteScan.generalError && !websiteScan.isPending && (
+          <ErrorState
+            title="Website audit could not be completed"
+            description={websiteScan.generalError}
+            onRetry={websiteScan.lastSubmittedRequest ? websiteScan.retry : undefined}
+            isRetrying={websiteScan.isPending}
+            retryLabel="Retry audit"
+            className="url-panel border border-line-strong border-l-2 border-l-brand p-6"
           />
-        </div>
+        )}
 
-        {/* Right Column: What is checked info card */}
-        <div className="lg:col-span-4">
-          <WebsiteScopeNotice />
-        </div>
+        {/* Audit Result Card */}
+        {currentReport && !websiteScan.isPending && !websiteScan.generalError && (
+          <WebsiteResult report={currentReport} />
+        )}
       </div>
-
-      {/* Progress state during active audit (up to 25 seconds) */}
-      {websiteScan.isPending && <WebsiteScanProgress />}
-
-      {/* General error state (SSRF TARGET_BLOCKED, rate limit, server error, timeout, network error) */}
-      {websiteScan.generalError && !websiteScan.isPending && (
-        <ErrorState
-          title="Website audit could not be completed"
-          description={websiteScan.generalError}
-          onRetry={websiteScan.lastSubmittedRequest ? websiteScan.retry : undefined}
-          isRetrying={websiteScan.isPending}
-          retryLabel="Retry audit"
-        />
-      )}
-
-      {/* Audit Result Card */}
-      {currentReport && !websiteScan.isPending && !websiteScan.generalError && (
-        <WebsiteResult report={currentReport} />
-      )}
     </div>
   );
 }

@@ -1,13 +1,17 @@
 import React from "react";
-import type { Module } from "@threatory/contracts";
+import type { Module, RiskLevel } from "@threatory/contracts";
 import { Search, ChevronDown, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface HistoryFiltersProps {
   module?: Module;
   status?: "completed" | "partial" | "failed";
+  searchQuery?: string;
+  riskLevel?: RiskLevel | "all";
   onModuleChange: (module: Module | undefined) => void;
   onStatusChange: (status: "completed" | "partial" | "failed" | undefined) => void;
+  onSearchChange?: (query: string) => void;
+  onRiskLevelChange?: (riskLevel: RiskLevel | "all") => void;
   onReset: () => void;
   counts?: {
     all: number;
@@ -20,88 +24,72 @@ export interface HistoryFiltersProps {
 export function HistoryFilters({
   module,
   status,
+  searchQuery = "",
+  riskLevel = "all",
   onModuleChange,
   onStatusChange,
+  onSearchChange,
+  onRiskLevelChange,
   onReset,
-  counts = { all: 24, url: 12, privacy: 5, website: 7 },
+  counts,
 }: HistoryFiltersProps) {
-  const isFiltered = Boolean(module || status);
+  const isFiltered = Boolean(
+    module || status || searchQuery.trim() || (riskLevel && riskLevel !== "all")
+  );
+
+  const tabs: Array<{ value: Module | undefined; label: string; count?: number }> = [
+    { value: undefined, label: "All", count: counts?.all },
+    { value: "url", label: "URL", count: counts?.url },
+    { value: "privacy", label: "Privacy", count: counts?.privacy },
+    { value: "website", label: "Website", count: counts?.website },
+  ];
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       {/* Left side: Segmented tab buttons */}
-      <div className="inline-flex items-center gap-1 rounded-none border border-border bg-muted p-1">
-        <button
-          type="button"
-          onClick={() => onModuleChange(undefined)}
-          className={cn(
-            "rounded-none px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-            !module
-              ? "bg-background font-semibold text-foreground border border-line-strong"
-              : "text-muted-foreground hover:text-foreground"
-          )}
-        >
-          All {counts.all}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onModuleChange("url")}
-          className={cn(
-            "rounded-none px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-            module === "url"
-              ? "bg-background font-semibold text-foreground border border-line-strong"
-              : "text-muted-foreground hover:text-foreground"
-          )}
-        >
-          URL {counts.url}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onModuleChange("privacy")}
-          className={cn(
-            "rounded-none px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-            module === "privacy"
-              ? "bg-background font-semibold text-foreground border border-line-strong"
-              : "text-muted-foreground hover:text-foreground"
-          )}
-        >
-          Privacy {counts.privacy}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onModuleChange("website")}
-          className={cn(
-            "rounded-none px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-            module === "website"
-              ? "bg-background font-semibold text-foreground border border-line-strong"
-              : "text-muted-foreground hover:text-foreground"
-          )}
-        >
-          Website {counts.website}
-        </button>
+      <div className="analyzer-subcard inline-flex flex-wrap items-center gap-1 rounded-[10px] p-1">
+        {tabs.map((tab) => {
+          const isActive = tab.value === module;
+          return (
+            <button
+              key={tab.label}
+              type="button"
+              onClick={() => onModuleChange(tab.value)}
+              className={cn(
+                "cursor-pointer rounded-[8px] px-3.5 py-1.5 font-sg text-xs font-medium transition-colors",
+                isActive
+                  ? "history-tab-active font-semibold"
+                  : "text-lab [@media(hover:hover)]:hover:text-ink"
+              )}
+            >
+              {tab.count !== undefined ? `${tab.label} ${tab.count}` : tab.label}
+            </button>
+          );
+        })}
       </div>
 
       {/* Right side: Search targets & Risk level dropdown */}
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         {/* Search targets input */}
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-lab" aria-hidden="true" />
           <input
             type="text"
+            value={searchQuery}
+            onChange={(e) => onSearchChange?.(e.target.value)}
             placeholder="Search targets"
-            className="h-9 w-44 sm:w-56 rounded-none border border-border bg-background pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+            aria-label="Search targets"
+            className="analyzer-field h-10 w-44 rounded-[10px] pl-8 pr-3 font-sg text-xs text-ink placeholder:text-lab sm:w-56"
           />
         </div>
 
         {/* Risk level dropdown */}
         <div className="relative">
           <select
-            defaultValue="all"
+            value={riskLevel}
+            onChange={(e) => onRiskLevelChange?.(e.target.value as RiskLevel | "all")}
             aria-label="Risk levels filter"
-            className="h-9 appearance-none rounded-none border border-border bg-background pl-3 pr-8 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
+            className="analyzer-field h-10 cursor-pointer appearance-none rounded-[10px] pl-3 pr-8 font-sg text-xs text-ink"
             style={{ WebkitAppearance: "none", MozAppearance: "none" }}
           >
             <option value="all">All risk levels</option>
@@ -110,14 +98,14 @@ export function HistoryFilters({
             <option value="medium">Medium</option>
             <option value="high">High</option>
           </select>
-          <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+          <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-lab" aria-hidden="true" />
         </div>
 
         {isFiltered && (
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1 rounded-none border border-border bg-transparent px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted transition-colors"
+            className="analyzer-field inline-flex h-10 items-center gap-1.5 rounded-[10px] px-3 font-sg text-xs font-medium text-lab transition-colors [@media(hover:hover)]:hover:text-ink"
             aria-label="Reset filters"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />

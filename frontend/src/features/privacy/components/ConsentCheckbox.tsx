@@ -19,10 +19,10 @@ export function ConsentCheckbox({
   return (
     <div
       className={cn(
-        "space-y-2 rounded-none border p-4 transition-colors",
+        "space-y-2 rounded-[12px] p-4 transition-colors",
         error
-          ? "border-err/60 bg-err/10"
-          : "border-border bg-muted/50"
+          ? "border border-err/60 bg-err/10"
+          : "analyzer-subcard"
       )}
       data-testid="privacy-consent-container"
     >
@@ -35,17 +35,17 @@ export function ConsentCheckbox({
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           aria-label="I consent to this analysis. I confirm that I have the right to submit this information and consent to its analysis by Threatory."
-          className="mt-1 h-4 w-4 shrink-0 rounded-none border-line-strong bg-background text-brand focus:ring-ring cursor-pointer accent-brand"
+          className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded-[4px] border-line-strong bg-background text-brand accent-brand focus:ring-ring"
           {...register("consent")}
         />
         <label
           htmlFor="privacy-consent"
-          className="text-xs sm:text-sm leading-relaxed text-foreground select-none cursor-pointer"
+          className="cursor-pointer select-none font-sg text-xs leading-relaxed text-ink sm:text-[13px]"
         >
-          <span className="font-bold text-foreground block">
+          <span className="block font-[700] text-ink">
             I consent to this analysis.
           </span>
-          <span className="text-xs text-muted-foreground block mt-0.5">
+          <span className="mt-0.5 block text-[12px] text-lab">
             This information is mine, or I am authorised to submit it. It is analysed exactly as entered. No profile page is visited.
           </span>
           <span className="sr-only">
@@ -58,7 +58,7 @@ export function ConsentCheckbox({
         <p
           id={errorId}
           data-testid="consent-error-message"
-          className="text-xs font-medium text-destructive pl-7"
+          className="pl-7 text-xs font-medium text-err"
           role="alert"
         >
           {error}

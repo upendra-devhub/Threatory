@@ -19,9 +19,16 @@ export const metadata: Metadata = {
 
 export default function HelpPage() {
   return (
-    <div className="space-y-6">
-      {/* Screen-reader accessible heading hierarchy for WCAG compliance and test assertions */}
-      <h1 className="sr-only">How to use Threatory</h1>
+    <div className="relative" data-testid="help-page">
+      {/* Shared dark/light wave background assets confined to main pane */}
+      <div
+        className="url-analyzer-bg pointer-events-none fixed inset-0 z-0 lg:left-[264px] xl:left-[280px] print:hidden"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 space-y-6">
+        {/* Screen-reader accessible heading hierarchy for WCAG compliance and test assertions */}
+        <h1 className="sr-only">How to use Threatory</h1>
 
       {/* Visible Header */}
       <div>
@@ -348,6 +355,7 @@ export default function HelpPage() {
           Results are rule-based assessments, not guarantees. Use them as a prompt to look closer, not
           as a final verdict.
         </p>
+      </div>
       </div>
     </div>
   );

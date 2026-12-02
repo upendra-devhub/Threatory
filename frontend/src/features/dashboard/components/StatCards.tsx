@@ -13,28 +13,24 @@ export function StatCards({ summary, omitTestIds = false }: StatCardsProps) {
     {
       title: "Total scans",
       count: summary.totalScans,
-      description: "All saved reports",
       icon: LayoutGrid,
       testId: "stat-total-scans",
     },
     {
       title: "URL checks",
       count: summary.byModule.url,
-      description: "Analysed as data, never visited",
       icon: Link2,
       testId: "stat-url-scans",
     },
     {
       title: "Privacy reviews",
       count: summary.byModule.privacy,
-      description: "Only what you submitted",
       icon: User,
       testId: "stat-privacy-scans",
     },
     {
       title: "Website audits",
       count: summary.byModule.website,
-      description: "Authorised targets only",
       icon: Globe,
       testId: "stat-website-scans",
     },
@@ -60,7 +56,7 @@ export function StatCards({ summary, omitTestIds = false }: StatCardsProps) {
               <div
                 data-intro="stat"
                 className={cn(
-                  "flex flex-col justify-between min-w-0",
+                  "flex flex-col justify-start min-w-0",
                   idx > 0 && "lg:pl-4 xl:pl-6",
                   idx < stats.length - 1 && "lg:pr-4 xl:pr-6",
                   isRightColMobile
@@ -86,10 +82,6 @@ export function StatCards({ summary, omitTestIds = false }: StatCardsProps) {
                 >
                   {stat.count}
                 </div>
-
-                <p className="mt-2 font-jb text-[12.5px] leading-[18px] font-normal text-lab">
-                  {stat.description}
-                </p>
               </div>
             </Fragment>
           );

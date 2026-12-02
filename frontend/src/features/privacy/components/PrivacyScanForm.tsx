@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { PrivacyScanRequest } from "@threatory/contracts";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { ProfileFields, PrivacyFormValues } from "./ProfileFields";
 import { ConsentCheckbox } from "./ConsentCheckbox";
 
@@ -162,14 +163,14 @@ export function PrivacyScanForm({
       />
 
       {/* 2. Display Name & Text to Review Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+      <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-12">
         {/* Optional Display Name */}
-        <div className="sm:col-span-4 space-y-1">
+        <div className="space-y-1.5 sm:col-span-4">
           <label
             htmlFor="privacy-display-name"
-            className="block text-xs font-medium text-foreground"
+            className="block font-sg text-[12.5px] font-medium text-ink"
           >
-            Display name <span className="text-muted-foreground font-normal">(optional)</span>
+            Display name <span className="font-normal text-lab">(optional)</span>
           </label>
           <input
             id="privacy-display-name"
@@ -182,7 +183,7 @@ export function PrivacyScanForm({
                 ? "display-name-error"
                 : "display-name-helper"
             }
-            className="h-10 w-full rounded-none border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+            className="analyzer-field h-10 w-full px-3 py-2 font-sg text-[13px] text-ink placeholder:text-lab"
             {...register("displayName")}
           />
           <p id="display-name-helper" className="sr-only">
@@ -200,13 +201,13 @@ export function PrivacyScanForm({
         </div>
 
         {/* Optional Text to Review */}
-        <div className="sm:col-span-8 space-y-1">
+        <div className="space-y-1.5 sm:col-span-8">
           <div className="flex items-center justify-between">
             <label
               htmlFor="privacy-submitted-text"
-              className="block text-xs font-medium text-foreground"
+              className="block font-sg text-[12.5px] font-medium text-ink"
             >
-              Text to review <span className="text-muted-foreground font-normal">(optional)</span>
+              Text to review <span className="font-normal text-lab">(optional)</span>
               <span className="sr-only"> (Text to analyze)</span>
             </label>
           </div>
@@ -220,15 +221,15 @@ export function PrivacyScanForm({
                 ? "submitted-text-error"
                 : "privacy-text-counter submitted-text-helper"
             }
-            className="min-h-[100px] w-full rounded-none border border-border bg-background p-3 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none font-sans"
+            className="analyzer-field min-h-[108px] w-full resize-none p-3 font-sg text-[13px] leading-[20px] text-ink placeholder:text-lab"
             {...register("submittedText")}
           />
           <div
             id="privacy-text-counter"
             data-testid="char-counter"
             aria-live="polite"
-            className={`text-[11px] font-mono text-right mt-1 ${
-              isOverCharLimit ? "text-err font-semibold" : "text-muted-foreground"
+            className={`mt-1 text-right font-jb text-[11.5px] ${
+              isOverCharLimit ? "font-semibold text-err" : "text-lab"
             }`}
           >
             {charCount.toLocaleString("en-US")} / 10,000 characters
@@ -256,14 +257,28 @@ export function PrivacyScanForm({
       />
 
       {/* 4. Form Submission Action */}
-      <div className="flex items-center justify-end pt-2">
+      <div className="flex items-center justify-end pt-1">
         <button
           type="submit"
           disabled={isLoading || !watchConsent}
-          className="inline-flex items-center justify-center font-sg font-medium px-6 py-2.5 rounded-none text-xs sm:text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed bg-brand hover:bg-brand-hover text-ink min-w-[160px]"
+          className="url-submit-btn group inline-flex h-[46px] min-w-[190px] items-center justify-center gap-2.5 rounded-[10px] px-6 font-sg text-[15px] font-[600] text-white transition-all disabled:cursor-not-allowed disabled:opacity-50"
           aria-label={isLoading ? "Analyzing privacy exposure..." : "Analyze privacy exposure"}
         >
-          {isLoading ? "Analyzing exposure..." : "Analyze exposure"}
+          {isLoading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span>Analyzing exposure...</span>
+            </>
+          ) : (
+            <>
+              <span>Analyze exposure</span>
+              <ArrowRight
+                className="h-[17px] w-[17px] shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5"
+                strokeWidth={2.1}
+                aria-hidden="true"
+              />
+            </>
+          )}
           <span className="sr-only"> privacy</span>
         </button>
       </div>

@@ -126,7 +126,7 @@ export function URLScanResult({ report }: URLScanResultProps) {
 
   return (
     <div
-      className="rounded-none border border-border bg-card p-6 space-y-6"
+      className="url-panel rounded-[16px] p-6 sm:p-8 space-y-6"
       data-testid="url-scan-result"
     >
       {/* Top Section: Result header & Score Gauge */}

@@ -88,21 +88,16 @@ export function RiskLevelDonutChart({
     <section
       data-intro="panel"
       aria-labelledby="risk-dist-heading"
-      className="hairline-t flex h-full flex-col justify-between pt-6 sm:pt-7 xl:pt-8"
+      className="hairline-t flex h-full flex-col pt-6 sm:pt-7 xl:pt-8"
     >
-      <div>
-        <h2
-          id="risk-dist-heading"
-          className="font-sg text-[20px] leading-[26px] sm:text-[22px] sm:leading-[28px] xl:text-[24px] xl:leading-[30px] font-[700] tracking-[-0.02em] text-ink"
-        >
-          Risk level distribution
-        </h2>
-        <p className="mt-1 font-jb text-[12.5px] leading-[18px] sm:text-[13px] sm:leading-[20px] font-normal text-lab">
-          Highest severity found in each report
-        </p>
-      </div>
+      <h2
+        id="risk-dist-heading"
+        className="font-sg text-[20px] leading-[26px] sm:text-[22px] sm:leading-[28px] xl:text-[24px] xl:leading-[30px] font-[700] tracking-[-0.02em] text-ink"
+      >
+        Risk level distribution
+      </h2>
 
-      <div className="thr-fade-in mt-6 flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-6 xl:gap-5">
+      <div className="thr-fade-in mt-6 flex flex-1 flex-col items-center justify-center gap-6 sm:flex-row sm:items-center sm:justify-start sm:gap-6 xl:gap-5">
         {/* Donut chart (Recharts PieChart -> Pie) */}
         <div
           className="relative flex shrink-0 items-center justify-center"

@@ -48,10 +48,10 @@ export function ProfileFields({
     <div className="space-y-4">
       {/* Section Header */}
       <div>
-        <h2 className="text-sm sm:text-base font-bold text-foreground">
+        <h2 className="font-sg text-[17px] sm:text-[18px] font-[700] text-ink">
           Profiles to review
         </h2>
-        <p className="text-xs text-muted-foreground mt-0.5">
+        <p className="mt-1 font-sg text-[13px] text-lab">
           Add up to 10 profiles you own or are authorised to review.
         </p>
       </div>
@@ -73,14 +73,18 @@ export function ProfileFields({
           return (
             <div
               key={field.id}
-              className="grid grid-cols-1 sm:grid-cols-[125px_165px_1fr_auto] gap-3 items-start"
+              className={`grid grid-cols-1 items-start gap-3 ${
+                canRemoveProfile
+                  ? "sm:grid-cols-[135px_165px_1fr_auto]"
+                  : "sm:grid-cols-[135px_165px_1fr]"
+              }`}
               data-testid={`profile-row-${index}`}
             >
               {/* Platform Select */}
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <label
                   htmlFor={`profiles.${index}.platform`}
-                  className="block text-xs font-medium text-foreground"
+                  className="block font-sg text-[12.5px] font-medium text-ink"
                 >
                   Platform
                 </label>
@@ -95,7 +99,7 @@ export function ProfileFields({
                       MozAppearance: "none",
                       appearance: "none",
                     }}
-                    className="h-10 w-full rounded-none border border-border bg-background px-3 py-2 pr-8 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
+                    className="analyzer-field h-10 w-full cursor-pointer px-3 py-2 pr-8 font-sg text-[13px] text-ink"
                     {...register(`profiles.${index}.platform` as const)}
                   >
                     <option value="GitHub">GitHub</option>
@@ -105,7 +109,7 @@ export function ProfileFields({
                     <option value="Reddit">Reddit</option>
                   </select>
                   <ChevronDown
-                    className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
+                    className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-lab"
                     aria-hidden="true"
                   />
                 </div>
@@ -121,10 +125,10 @@ export function ProfileFields({
               </div>
 
               {/* Username Input */}
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <label
                   htmlFor={`profiles.${index}.username`}
-                  className="block text-xs font-medium text-foreground"
+                  className="block font-sg text-[12.5px] font-medium text-ink"
                 >
                   Username
                 </label>
@@ -134,7 +138,7 @@ export function ProfileFields({
                   disabled={disabled}
                   aria-invalid={Boolean(rowError?.username)}
                   aria-describedby={rowError?.username ? usernameErrorId : undefined}
-                  className="h-10 w-full font-mono rounded-none border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="analyzer-field h-10 w-full px-3 py-2 font-jb text-[13px] text-ink placeholder:text-lab"
                   {...register(`profiles.${index}.username` as const)}
                 />
                 {rowError?.username && (
@@ -149,12 +153,12 @@ export function ProfileFields({
               </div>
 
               {/* Profile URL Input */}
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <label
                   htmlFor={`profiles.${index}.url`}
-                  className="block text-xs font-medium text-foreground truncate"
+                  className="block truncate font-sg text-[12.5px] font-medium text-ink"
                 >
-                  Profile URL <span className="text-muted-foreground font-normal">(optional, never opened)</span>
+                  Profile URL <span className="font-normal text-lab">(optional, never opened)</span>
                 </label>
                 <input
                   id={`profiles.${index}.url`}
@@ -166,7 +170,7 @@ export function ProfileFields({
                   disabled={disabled}
                   aria-invalid={Boolean(rowError?.url)}
                   aria-describedby={rowError?.url ? urlErrorId : undefined}
-                  className="h-10 w-full font-mono rounded-none border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="analyzer-field h-10 w-full px-3 py-2 font-jb text-[13px] text-ink placeholder:text-lab"
                   {...register(`profiles.${index}.url` as const)}
                 />
                 {rowError?.url && (
@@ -181,43 +185,41 @@ export function ProfileFields({
               </div>
 
               {/* Remove Button */}
-              <div className="flex items-center justify-center">
-                {canRemoveProfile ? (
+              {canRemoveProfile ? (
+                <div className="flex items-center justify-center">
                   <button
                     type="button"
                     onClick={() => remove(index)}
                     disabled={disabled}
-                    className="mt-6 h-10 w-8 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                    className="mt-6 flex h-10 w-8 items-center justify-center rounded-[8px] text-lab transition-colors hover:text-ink"
                     aria-label={`Remove profile ${index + 1}`}
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
-                ) : (
-                  <div className="hidden sm:block w-8" />
-                )}
-              </div>
+                </div>
+              ) : null}
             </div>
           );
         })}
       </div>
 
       {/* Add profile button + Count */}
-      <div className="flex items-center gap-1.5 pt-1">
+      <div className="flex flex-wrap items-center gap-3 pt-1">
         <button
           type="button"
           onClick={handleAddProfile}
           disabled={disabled || !canAddProfile}
-          className="text-xs sm:text-sm font-semibold text-foreground underline underline-offset-4 hover:text-brand disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1"
+          className="privacy-add-btn inline-flex items-center gap-1.5 px-3.5 py-2 font-sg text-[13px] font-[600] transition-colors disabled:cursor-not-allowed disabled:opacity-50"
           aria-label="Add another profile"
         >
           <span>+ Add another profile</span>
         </button>
-        <span className="text-xs text-muted-foreground">
-          · {fields.length} of 10
+        <span className="font-jb text-[12.5px] text-lab">
+          {fields.length} of 10
         </span>
         <span className="sr-only">{fields.length} / 10 profiles</span>
         {!canAddProfile && (
-          <span className="text-xs text-muted-foreground font-medium ml-2">
+          <span className="font-jb text-xs font-medium text-lab">
             Maximum of 10 profiles reached.
           </span>
         )}

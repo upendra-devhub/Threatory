@@ -47,22 +47,29 @@ export function PrivacyAnalyzerView({
   const currentGeneralError = overrideError ?? privacyScan.generalError;
 
   return (
-    <div className="space-y-6">
-      {/* Page Header */}
-      <div className="space-y-1">
-        <h1 className="font-sg text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-          Privacy Analyzer
-        </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
-          See what your own public details could reveal when taken together. You supply the information, and Threatory only analyses what you submit.
-        </p>
-      </div>
+    <div className="relative">
+      {/* Reuse shared dark/light wave background assets confined to main pane */}
+      <div
+        className="url-analyzer-bg pointer-events-none fixed inset-0 z-0 lg:left-[264px] xl:left-[280px] print:hidden"
+        aria-hidden="true"
+      />
 
-      {/* Two Column Layout Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Form Card + Analysis Progress / Error / Result */}
-        <div className="lg:col-span-8 space-y-6">
-          <div className="rounded-none border border-border bg-card p-6">
+      <div className="relative z-10 space-y-7 sm:space-y-9">
+        {/* Page Header */}
+        <div>
+          <div className="mb-4 h-[3px] w-10 bg-brand" aria-hidden="true" />
+          <h1 className="font-sg text-[36px] leading-[40px] tracking-[-1.2px] sm:text-[42px] sm:leading-[46px] sm:tracking-[-1.4px] lg:text-[46px] lg:leading-[50px] lg:tracking-[-1.5px] font-[700] text-ink">
+            Privacy Analyzer
+          </h1>
+          <p className="mt-2.5 max-w-3xl font-sg text-[15px] leading-[22px] sm:text-[16px] sm:leading-[24px] font-normal text-ink/75">
+            See what your own public details could reveal when taken together. You supply the information, and Threatory only analyses what you submit.
+          </p>
+        </div>
+
+        {/* Two Column Layout Grid */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+          {/* Left Column Top: Form Panel */}
+          <div className="url-panel order-1 flex flex-col p-5 sm:p-7 lg:order-none lg:col-span-8 lg:row-start-1 lg:p-8">
             <PrivacyScanForm
               onSubmit={handleScan}
               isLoading={privacyScan.isPending}
@@ -71,29 +78,32 @@ export function PrivacyAnalyzerView({
             />
           </div>
 
-          {/* Progress state during active scan */}
-          {privacyScan.isPending && <PrivacyScanProgress />}
+          {/* Right Column Top: Information Cards (matched height with form panel on desktop) */}
+          <div className="order-3 lg:order-none lg:col-span-4 lg:row-start-1 lg:h-full">
+            <PrivacyScopeNotice />
+          </div>
 
-          {/* General error state (rate limit, server error, timeout, network error) */}
-          {currentGeneralError && !privacyScan.isPending && (
-            <ErrorState
-              title="Analysis could not be completed"
-              description={currentGeneralError}
-              onRetry={privacyScan.lastSubmittedRequest ? privacyScan.retry : undefined}
-              isRetrying={privacyScan.isPending}
-              retryLabel="Retry analysis"
-            />
+          {/* Progress / Error / Result beneath Form Panel */}
+          {(privacyScan.isPending || currentGeneralError || currentReport) && (
+            <div className="order-2 space-y-6 lg:order-none lg:col-span-8 lg:row-start-2">
+              {privacyScan.isPending && <PrivacyScanProgress />}
+
+              {currentGeneralError && !privacyScan.isPending && (
+                <ErrorState
+                  title="Analysis could not be completed"
+                  description={currentGeneralError}
+                  onRetry={privacyScan.lastSubmittedRequest ? privacyScan.retry : undefined}
+                  isRetrying={privacyScan.isPending}
+                  retryLabel="Retry analysis"
+                  className="url-panel border border-line-strong border-l-2 border-l-brand p-6"
+                />
+              )}
+
+              {currentReport && !privacyScan.isPending && (
+                <PrivacyResult report={currentReport} />
+              )}
+            </div>
           )}
-
-          {/* Successful report result */}
-          {currentReport && !privacyScan.isPending && (
-            <PrivacyResult report={currentReport} />
-          )}
-        </div>
-
-        {/* Right Column: Information Cards */}
-        <div className="lg:col-span-4">
-          <PrivacyScopeNotice />
         </div>
       </div>
     </div>

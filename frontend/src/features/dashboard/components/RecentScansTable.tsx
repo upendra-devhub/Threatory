@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { HistoryItem, Module, RiskLevel } from "@threatory/contracts";
 import { ChevronRight, Info } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, formatAssessmentLabel } from "@/lib/utils";
 
 export interface RecentScansTableProps {
   recent: HistoryItem[];
@@ -159,7 +159,7 @@ export function RecentScansTable({ recent }: RecentScansTableProps) {
                         className={cn("h-1.5 w-1.5 shrink-0 rounded-none", riskStyle.dot)}
                         aria-hidden="true"
                       />
-                      <span>{item.assessment.label}</span>
+                      <span>{formatAssessmentLabel(item.assessment.label)}</span>
                     </span>
                   </td>
 

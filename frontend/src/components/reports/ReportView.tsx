@@ -145,9 +145,10 @@ function useSafeQueryClient() {
 export interface ReportViewProps {
   report: Report;
   className?: string;
+  stickyLayout?: boolean;
 }
 
-export function ReportView({ report, className }: ReportViewProps) {
+export function ReportView({ report, className, stickyLayout = false }: ReportViewProps) {
   const routerPush = useSafeRouterPush();
   const queryClient = useSafeQueryClient();
   const renderableDetails = getRenderableDetails(report.details);
@@ -308,7 +309,14 @@ export function ReportView({ report, className }: ReportViewProps) {
   const scoreVal = hasScore ? Math.min(Math.max(report.assessment.score ?? 0, 0), 100) : 0;
 
   return (
-    <div className={cn("space-y-6", className)}>
+    <div
+      className={cn(
+        stickyLayout
+          ? "flex flex-col gap-6 lg:h-[calc(100vh-5.75rem)] xl:h-[calc(100vh-6rem)] lg:overflow-hidden print:block print:h-auto print:overflow-visible"
+          : "space-y-6",
+        className
+      )}
+    >
       {/* Top Navigation */}
       <div>
         <button
@@ -461,58 +469,81 @@ export function ReportView({ report, className }: ReportViewProps) {
       ) : null}
 
       {/* Main Two-Column Layout */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-        {/* Left Column (8 cols) */}
-        <div className="space-y-6 lg:col-span-8">
+      <div
+        className={cn(
+          "grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start print:block print:space-y-6",
+          stickyLayout && "lg:flex-1 lg:min-h-0 lg:grid-rows-[minmax(0,1fr)]"
+        )}
+      >
+        {/* Left Column (8 cols): fixed Risk Score + independently scrolling report body */}
+        <div
+          data-testid="report-left-column"
+          className={cn(
+            "flex min-w-0 flex-col gap-6 lg:col-span-8 print:static print:block print:h-auto print:max-h-none",
+            stickyLayout
+              ? "lg:h-full lg:min-h-0"
+              : "lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)]"
+          )}
+        >
           {/* Rule-Based Score Card (when score exists) */}
           {hasScore ? (
-            <Card className="rounded-none border border-border bg-card p-6">
-              <CardContent className="p-0">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                  Rule-based score
-                </div>
-
-                <div className="mt-3 flex flex-col gap-6 sm:flex-row sm:items-center">
-                  {/* Big Number */}
-                  <div className="shrink-0 flex items-baseline">
-                    <span className="text-4xl sm:text-5xl font-black tracking-tight text-foreground">
-                      {report.assessment.score}
-                    </span>
-                    <span className="ml-1.5 text-xs font-semibold text-muted-foreground">/ 100</span>
+            <div className="shrink-0" data-testid="report-score-section">
+              <Card className="rounded-none border border-border bg-card p-6">
+                <CardContent className="p-0">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                    Rule-based score
                   </div>
 
-                  {/* Multi-segment Gauge */}
-                  <div className="flex-1 w-full space-y-2">
-                    <div className="relative h-2 w-full rounded-none flex overflow-hidden bg-muted">
-                      <div className="h-full w-1/4 bg-sev-none" />
-                      <div className="h-full w-1/4 bg-sev-low" />
-                      <div className="h-full w-1/4 bg-sev-medium" />
-                      <div className="h-full w-1/4 bg-sev-high" />
-                      {/* Marker indicator line */}
-                      <div
-                        className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-1 h-4 rounded-none bg-foreground"
-                        style={{ left: `${scoreVal}%` }}
-                      />
+                  <div className="mt-3 flex flex-col gap-6 sm:flex-row sm:items-center">
+                    {/* Big Number */}
+                    <div className="shrink-0 flex items-baseline">
+                      <span className="text-4xl sm:text-5xl font-black tracking-tight text-foreground">
+                        {report.assessment.score}
+                      </span>
+                      <span className="ml-1.5 text-xs font-semibold text-muted-foreground">/ 100</span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-muted-foreground font-medium">
-                      <span>0 · None detected</span>
-                      <span>Low</span>
-                      <span>Medium</span>
-                      <span>High · 100</span>
+
+                    {/* Multi-segment Gauge aligned with score brackets (0-14, 15-39, 40-69, 70-100) */}
+                    <div className="flex-1 w-full space-y-2">
+                      <div className="relative h-2 w-full">
+                        <div className="flex h-full w-full overflow-hidden rounded-none bg-muted">
+                          <div className="h-full bg-sev-none" style={{ width: "15%" }} />
+                          <div className="h-full bg-sev-low" style={{ width: "25%" }} />
+                          <div className="h-full bg-sev-medium" style={{ width: "30%" }} />
+                          <div className="h-full bg-sev-high" style={{ width: "30%" }} />
+                        </div>
+                        {/* Marker indicator line */}
+                        <div
+                          data-testid="risk-score-marker"
+                          className="pointer-events-none absolute top-1/2 h-4 w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-none bg-foreground"
+                          style={{ left: `${scoreVal}%` }}
+                        />
+                      </div>
+                      <div className="flex items-center justify-between text-[11px] text-muted-foreground font-medium">
+                        <span>0 · None detected</span>
+                        <span>Low</span>
+                        <span>Medium</span>
+                        <span>High · 100</span>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                  The score shows how many phishing-style patterns matched. It is not a probability,
-                  and it cannot show that a URL is risk-free.
-                </p>
-                {report.assessment.scoreMeaning ? (
-                  <p className="sr-only">{report.assessment.scoreMeaning}</p>
-                ) : null}
-              </CardContent>
-            </Card>
+                  <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+                    The score shows how many phishing-style patterns matched. It is not a probability,
+                    and it cannot show that a URL is risk-free.
+                  </p>
+                  {report.assessment.scoreMeaning ? (
+                    <p className="sr-only">{report.assessment.scoreMeaning}</p>
+                  ) : null}
+                </CardContent>
+              </Card>
+            </div>
           ) : null}
+
+          <div
+            data-testid="report-findings-scroll"
+            className="space-y-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-2 print:overflow-visible print:pr-0"
+          >
 
           {/* Findings Card */}
           <Card className="rounded-none border border-border bg-card p-6">
@@ -697,10 +728,19 @@ export function ReportView({ report, className }: ReportViewProps) {
               </CardContent>
             </Card>
           ) : null}
+          </div>
         </div>
 
-        {/* Right Column (4 cols) */}
-        <div className="space-y-6 lg:col-span-4">
+        {/* Right Column (4 cols): stays sticky alongside scrolling left report body */}
+        <div
+          data-testid="report-right-column"
+          className={cn(
+            "min-w-0 space-y-6 lg:col-span-4 print:static print:max-h-none print:overflow-visible",
+            stickyLayout
+              ? "lg:sticky lg:top-0 lg:max-h-full lg:overflow-y-auto"
+              : "lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto"
+          )}
+        >
           {/* Card 1: Report Details */}
           <Card className="rounded-none border border-border bg-card p-5">
             <CardContent className="p-0 space-y-3.5">
