@@ -21,8 +21,8 @@ export function AuthorisationCheckbox({
       className={cn(
         "rounded-none border p-4 transition-colors",
         error
-          ? "border-err/60 bg-err/10"
-          : "border-sev-med/40 bg-sev-med/5"
+          ? "border-sev-high/60 bg-sev-high/[0.08]"
+          : "border-sev-medium/40 bg-sev-medium/[0.06]"
       )}
       data-testid="website-authorisation-container"
     >
@@ -34,7 +34,7 @@ export function AuthorisationCheckbox({
           disabled={disabled}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className="mt-1 h-4 w-4 shrink-0 rounded-none border-line bg-black text-brand focus:ring-ring cursor-pointer accent-brand"
+          className="mt-1 h-4 w-4 shrink-0 rounded-none border-line-strong bg-background text-brand focus:ring-ring cursor-pointer accent-brand"
           {...register("authorised")}
         />
         <div>

@@ -13,22 +13,22 @@ const OUTCOME_CONFIG: Record<Outcome, OutcomeConfig> = {
   pass: {
     label: "Pass",
     icon: CheckCircle2,
-    className: "border-ok/40 bg-ok/10 text-ok",
+    className: "border-sev-none/55 bg-sev-none/[0.08] text-sev-none-text",
   },
   warn: {
     label: "Warning",
     icon: AlertTriangle,
-    className: "border-sev-med/50 bg-sev-med/10 text-sev-med",
+    className: "border-sev-medium/55 bg-sev-medium/[0.08] text-sev-medium-text",
   },
   fail: {
     label: "Failed",
     icon: XCircle,
-    className: "border-err/50 bg-err/10 text-err",
+    className: "border-sev-high/55 bg-sev-high/[0.08] text-sev-high-text",
   },
   not_assessed: {
     label: "Not assessed",
     icon: CircleDashed,
-    className: "border-dashed border-line bg-white/[0.04] text-sub",
+    className: "border-dashed border-line-strong bg-wash-1 text-sub",
   },
 };
 

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { ArrowIcon } from "@/components/brand/ArrowIcon";
 import { ThreatoryMark } from "@/components/brand/ThreatoryMark";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useAuth } from "@/features/auth";
@@ -59,8 +60,8 @@ function SidebarNavList({ pathname }: SidebarNavListProps) {
                     className={cn(
                       "relative flex h-[44px] items-center gap-3 rounded-none px-3 font-sg text-[17px] tracking-[-0.4px] transition-colors",
                       active
-                        ? "bg-white/[0.06] font-[480] text-ink"
-                        : "font-normal text-sub [@media(hover:hover)]:hover:bg-white/[0.04] [@media(hover:hover)]:hover:text-ink"
+                        ? "bg-wash-2 font-[480] text-ink"
+                        : "font-normal text-sub [@media(hover:hover)]:hover:bg-wash-1 [@media(hover:hover)]:hover:text-ink"
                     )}
                   >
                     {active ? (
@@ -162,16 +163,16 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
   const brandHref = user ? "/dashboard" : "/";
 
   return (
-    <div className="min-h-screen bg-black text-ink">
+    <div className="min-h-screen bg-background text-ink">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-none focus:border focus:border-ink focus:bg-black focus:px-3 focus:py-2 focus:font-jb focus:text-sm focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-none focus:border focus:border-ink focus:bg-background focus:px-3 focus:py-2 focus:font-jb focus:text-sm focus:text-ink"
       >
         Skip to main content
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-[264px] xl:w-[280px] lg:flex-col lg:border-r lg:border-line-soft lg:bg-black lg:px-5 lg:py-7 print:hidden">
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-[264px] xl:w-[280px] lg:flex-col lg:border-r lg:border-line-soft lg:bg-background lg:px-5 lg:py-7 print:hidden">
         <div className="shrink-0">
           <SidebarBrand href={brandHref} />
         </div>
@@ -184,7 +185,7 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
           {user ? (
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-line bg-black font-jb text-sm font-[480] text-ink">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-line-strong bg-background font-jb text-sm font-[480] text-ink">
                   {user.email.charAt(0).toUpperCase()}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -203,7 +204,7 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
                 type="button"
                 variant="outline"
                 onClick={() => void signOut()}
-                className="h-10 min-w-0 w-full rounded-none border-line bg-transparent px-4 font-sg text-[16px] font-[480] text-ink [@media(hover:hover)]:hover:border-ink [@media(hover:hover)]:hover:bg-transparent"
+                className="h-10 min-w-0 w-full rounded-none border-line-strong bg-transparent px-4 font-sg text-[16px] font-[480] text-ink [@media(hover:hover)]:hover:border-ink"
               >
                 Sign out
               </Button>
@@ -223,14 +224,15 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
             </div>
           )}
 
-          {resolvedStatusIndicator ? (
-            <div className="mt-4">{resolvedStatusIndicator}</div>
-          ) : null}
+          <div className="mt-4 flex items-center justify-between gap-2">
+            <div className="min-w-0">{resolvedStatusIndicator}</div>
+            <ThemeToggle size="desktop" />
+          </div>
         </div>
       </aside>
 
       {/* Mobile and tablet top header */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line-soft bg-black px-5 sm:px-8 lg:hidden print:hidden">
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line-soft bg-background px-5 sm:px-8 lg:hidden print:hidden">
         <Link href={brandHref} aria-label="Threatory" className="inline-flex items-center">
           <ThreatoryMark className="h-[30px] w-[30px] text-ink" />
         </Link>
@@ -282,7 +284,7 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
             e.preventDefault();
             toggleButtonRef.current?.focus();
           }}
-          className="flex flex-col justify-between overflow-y-auto bg-black px-5 pb-8 sm:px-8"
+          className="flex flex-col justify-between overflow-y-auto bg-background px-5 pb-8 sm:px-8"
         >
           <div>
             <div className="flex h-16 items-center justify-between">
@@ -325,7 +327,7 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
             {user ? (
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-line bg-black font-jb text-sm font-[480] text-ink">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-line-strong bg-background font-jb text-sm font-[480] text-ink">
                     {user.email.charAt(0).toUpperCase()}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -347,7 +349,7 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
                     closeMobileMenu();
                     void signOut();
                   }}
-                  className="h-11 min-w-0 w-full rounded-none border-line bg-transparent px-4 font-sg text-[16px] font-[480] text-ink [@media(hover:hover)]:hover:border-ink [@media(hover:hover)]:hover:bg-transparent"
+                  className="h-11 min-w-0 w-full rounded-none border-line-strong bg-transparent px-4 font-sg text-[16px] font-[480] text-ink [@media(hover:hover)]:hover:border-ink"
                 >
                   Sign out
                 </Button>
@@ -378,17 +380,18 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
               </div>
             )}
 
-            {resolvedStatusIndicator ? (
-              <div className="mt-4">{resolvedStatusIndicator}</div>
-            ) : null}
+            <div className="mt-4 flex items-center justify-between gap-2">
+              <div className="min-w-0">{resolvedStatusIndicator}</div>
+              <ThemeToggle size="mobile" />
+            </div>
           </div>
         </SheetContent>
       </Sheet>
 
       {/* Main content area */}
-      <div className="relative min-h-screen bg-black lg:pl-[264px] xl:pl-[280px] print:pl-0">
+      <div className="relative min-h-screen bg-background lg:pl-[264px] xl:pl-[280px] print:pl-0">
         <div
-          className="thr-ambient pointer-events-none fixed inset-0 z-0 print:hidden"
+          className="atmosphere pointer-events-none fixed inset-0 z-0"
           aria-hidden="true"
         />
         <main

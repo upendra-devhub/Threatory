@@ -15,26 +15,26 @@ const RISK_LEVEL_CONFIG: Record<RiskLevel, RiskLevelConfig> = {
   none_detected: {
     label: "None detected",
     icon: Shield,
-    badgeClass: "border-line bg-white/[0.04] text-ink",
+    badgeClass: "border-line-strong bg-wash-1 text-ink",
     panelClass: "border-border bg-card",
   },
   low: {
     label: "Low risk",
     icon: Info,
-    badgeClass: "border-sev-low/50 bg-sev-low/10 text-sev-low",
+    badgeClass: "border-sev-low/55 bg-sev-low/[0.08] text-sev-low-text",
     panelClass: "border-sev-low/40 bg-card",
   },
   medium: {
     label: "Medium risk",
     icon: AlertTriangle,
-    badgeClass: "border-sev-med/50 bg-sev-med/10 text-sev-med",
-    panelClass: "border-sev-med/40 bg-card",
+    badgeClass: "border-sev-medium/55 bg-sev-medium/[0.08] text-sev-medium-text",
+    panelClass: "border-sev-medium/40 bg-card",
   },
   high: {
     label: "High risk",
     icon: ShieldAlert,
-    badgeClass: "border-2 border-err/60 bg-err/10 text-err",
-    panelClass: "border-err/40 bg-card",
+    badgeClass: "border-2 border-sev-high/60 bg-sev-high/[0.08] text-sev-high-text",
+    panelClass: "border-sev-high/40 bg-card",
   },
 };
 

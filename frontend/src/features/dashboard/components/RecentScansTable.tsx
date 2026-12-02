@@ -18,19 +18,19 @@ const MODULE_LABELS: Record<Module, string> = {
 
 const RISK_STYLES: Record<RiskLevel, { chip: string; dot: string }> = {
   none_detected: {
-    chip: "border-sev-none/55 bg-sev-none/[0.08] text-sev-none",
+    chip: "border-sev-none/[.55] bg-sev-none/[.08] text-sev-none-text",
     dot: "bg-sev-none",
   },
   low: {
-    chip: "border-sev-low/55 bg-sev-low/[0.08] text-sev-low",
+    chip: "border-sev-low/[.55] bg-sev-low/[.08] text-sev-low-text",
     dot: "bg-sev-low",
   },
   medium: {
-    chip: "border-sev-medium/55 bg-sev-medium/[0.08] text-sev-medium",
+    chip: "border-sev-medium/[.55] bg-sev-medium/[.08] text-sev-medium-text",
     dot: "bg-sev-medium",
   },
   high: {
-    chip: "border-sev-high/55 bg-sev-high/[0.08] text-sev-high",
+    chip: "border-sev-high/[.55] bg-sev-high/[.08] text-sev-high-text",
     dot: "bg-sev-high",
   },
 };
@@ -113,7 +113,7 @@ export function RecentScansTable({ recent }: RecentScansTableProps) {
                   key={item.scanId}
                   data-intro="row"
                   onClick={() => router.push(reportUrl)}
-                  className="cursor-pointer transition-colors [@media(hover:hover)]:hover:bg-white/[0.03] max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:items-center max-md:gap-x-3 max-md:gap-y-2 max-md:py-4"
+                  className="cursor-pointer transition-colors [@media(hover:hover)]:hover:bg-wash-1 max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:items-center max-md:gap-x-3 max-md:gap-y-2 max-md:py-4"
                 >
                   <td
                     data-label="When"
@@ -126,7 +126,7 @@ export function RecentScansTable({ recent }: RecentScansTableProps) {
                     data-label="Module"
                     className="whitespace-nowrap px-4 py-[18px] align-middle max-md:col-start-1 max-md:row-start-3 max-md:p-0"
                   >
-                    <span className="inline-block rounded-none border border-line px-2 py-[2px] font-jb text-[12px] font-normal uppercase tracking-[0.14em] text-ink">
+                    <span className="inline-block rounded-none border border-line-strong px-2 py-[2px] font-jb text-[12px] font-normal uppercase tracking-[0.14em] text-ink">
                       {moduleLabel}
                     </span>
                   </td>

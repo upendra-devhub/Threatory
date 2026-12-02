@@ -59,10 +59,10 @@ export function PrivacyScopeNotice() {
       </div>
 
       {/* 3. Kept for 7 days Card */}
-      <div className="rounded-none border border-ok/40 bg-card p-5 space-y-1.5">
+      <div className="rounded-none border border-sev-none/55 bg-card p-5 space-y-1.5">
         <div className="flex items-center gap-2">
-          <Lock className="h-4 w-4 text-ok shrink-0" aria-hidden="true" />
-          <h2 className="text-xs sm:text-sm font-bold text-ok">
+          <Lock className="h-4 w-4 text-sev-none-text shrink-0" aria-hidden="true" />
+          <h2 className="text-xs sm:text-sm font-bold text-sev-none-text">
             Kept for 7 days
           </h2>
         </div>

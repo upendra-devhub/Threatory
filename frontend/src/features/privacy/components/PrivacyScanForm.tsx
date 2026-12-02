@@ -182,7 +182,7 @@ export function PrivacyScanForm({
                 ? "display-name-error"
                 : "display-name-helper"
             }
-            className="h-10 w-full rounded-none border border-border bg-black px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+            className="h-10 w-full rounded-none border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             {...register("displayName")}
           />
           <p id="display-name-helper" className="sr-only">
@@ -220,7 +220,7 @@ export function PrivacyScanForm({
                 ? "submitted-text-error"
                 : "privacy-text-counter submitted-text-helper"
             }
-            className="min-h-[100px] w-full rounded-none border border-border bg-black p-3 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none font-sans"
+            className="min-h-[100px] w-full rounded-none border border-border bg-background p-3 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none font-sans"
             {...register("submittedText")}
           />
           <div

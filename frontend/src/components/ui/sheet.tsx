@@ -17,7 +17,7 @@ const SheetOverlay = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SheetPrimitive.Overlay>
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Overlay
-    className={cn("fixed inset-0 z-50 bg-black", className)}
+    className={cn("fixed inset-0 z-50 bg-background", className)}
     {...props}
     ref={ref}
   />
@@ -25,7 +25,7 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
 
 const sheetVariants = cva(
-  "fixed z-50 rounded-none bg-black text-ink shadow-none focus:outline-none",
+  "fixed z-50 rounded-none bg-background text-ink shadow-none focus:outline-none",
   {
     variants: {
       side: {

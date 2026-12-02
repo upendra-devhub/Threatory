@@ -8,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <LandingPageView />;
+  return (
+    <div data-theme="dark" className="min-h-screen bg-background">
+      <LandingPageView />
+    </div>
+  );
 }

@@ -16,7 +16,7 @@ export function RetentionNotice({ className }: RetentionNoticeProps) {
         className
       )}
     >
-      <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-none border border-line text-lab">
+      <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-none border border-line-strong text-lab">
         <Info className="h-3.5 w-3.5" aria-hidden="true" />
       </div>
       <p className="leading-relaxed">

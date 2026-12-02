@@ -54,7 +54,7 @@ export function DeleteConfirmDialog({
         aria-modal="true"
         aria-labelledby="delete-report-title"
         aria-describedby="delete-report-description"
-        className="w-full max-w-md rounded-none border border-line bg-black p-6"
+        className="w-full max-w-md rounded-none border border-line-strong bg-background p-6 text-foreground"
       >
         <div className="flex items-start gap-4">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-err/50 bg-err/10 text-err">

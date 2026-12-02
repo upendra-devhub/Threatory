@@ -127,7 +127,7 @@ export function ReportActions({ report, className }: ReportActionsProps) {
           >
             {copiedMd ? (
               <>
-                <Check className="h-3.5 w-3.5 text-ok" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 text-sev-none-text" aria-hidden="true" />
                 <span>Copied Markdown!</span>
               </>
             ) : (
@@ -148,7 +148,7 @@ export function ReportActions({ report, className }: ReportActionsProps) {
           >
             {copiedJson ? (
               <>
-                <Check className="h-3.5 w-3.5 text-ok" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 text-sev-none-text" aria-hidden="true" />
                 <span>Copied JSON!</span>
               </>
             ) : (

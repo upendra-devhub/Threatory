@@ -58,7 +58,7 @@ export function URLExamples({ onSelect, disabled = false }: URLExamplesProps) {
             type="button"
             disabled={disabled}
             onClick={() => onSelect(example.url)}
-            className="inline-flex items-center gap-1.5 rounded-none border border-border bg-black px-2.5 py-1 text-xs transition-colors hover:bg-muted hover:border-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-none border border-border bg-background px-2.5 py-1 text-xs transition-colors hover:bg-muted hover:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
             aria-label={`${example.label}: ${example.url}`}
             title={example.description}
           >

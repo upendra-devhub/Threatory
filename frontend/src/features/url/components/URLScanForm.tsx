@@ -84,7 +84,7 @@ export function URLScanForm({
             disabled={isLoading}
             aria-invalid={!!errorMessage}
             aria-describedby={errorMessage ? "url-error url-helper" : "url-helper"}
-            className="font-mono text-xs sm:text-sm text-foreground bg-black border border-border rounded-none px-4 py-3 pr-24 w-full"
+            className="font-mono text-xs sm:text-sm text-foreground bg-background border border-border rounded-none px-4 py-3 pr-24 w-full"
             {...register("url")}
           />
           <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-mono text-xs text-muted-foreground">

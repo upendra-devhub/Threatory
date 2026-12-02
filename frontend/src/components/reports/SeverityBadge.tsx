@@ -13,22 +13,22 @@ const SEVERITY_CONFIG: Record<Severity, SeverityConfig> = {
   info: {
     label: "Info",
     icon: Info,
-    className: "border border-line bg-white/[0.04] font-normal text-sub",
+    className: "border border-line-strong bg-wash-1 font-normal text-sub",
   },
   low: {
     label: "Low",
     icon: CircleDot,
-    className: "border border-sev-low/50 bg-sev-low/10 font-medium text-sev-low",
+    className: "border border-sev-low/55 bg-sev-low/[0.08] font-medium text-sev-low-text",
   },
   medium: {
     label: "Medium",
     icon: AlertCircle,
-    className: "border border-sev-med/50 bg-sev-med/10 font-semibold text-sev-med",
+    className: "border border-sev-medium/55 bg-sev-medium/[0.08] font-semibold text-sev-medium-text",
   },
   high: {
     label: "High",
     icon: ShieldAlert,
-    className: "border-2 border-err/60 bg-err/10 font-bold text-err",
+    className: "border-2 border-sev-high/60 bg-sev-high/[0.08] font-bold text-sev-high-text",
   },
 };
 

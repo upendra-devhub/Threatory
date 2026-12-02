@@ -67,14 +67,14 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
           <h2 className="font-sg text-lg sm:text-xl font-bold text-foreground">Audit result</h2>
 
           {/* Risk Level Badge */}
-          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 text-xs font-semibold bg-sev-low/10 text-sev-low border border-sev-low/40">
+          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 text-xs font-semibold bg-sev-low/[0.08] text-sev-low-text border border-sev-low/55">
             <span className="h-1.5 w-1.5 rounded-none bg-sev-low" aria-hidden="true" />
             {report.assessment.label}
           </span>
 
           {/* Scan Status Badge */}
-          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 text-xs font-semibold bg-sev-med/10 text-sev-med border border-sev-med/40">
-            <span className="h-1.5 w-1.5 rounded-none bg-sev-med" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 text-xs font-semibold bg-sev-medium/[0.08] text-sev-medium-text border border-sev-medium/55">
+            <span className="h-1.5 w-1.5 rounded-none bg-sev-medium" aria-hidden="true" />
             {statusLabel}
           </span>
 
@@ -86,19 +86,19 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
 
         {/* Outcome Count Chips */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-xs font-medium bg-ok/10 text-ok border border-ok/40">
+          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-xs font-medium bg-sev-none/[0.08] text-sev-none-text border border-sev-none/55">
             <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
             <span className="font-semibold">Pass</span>
             <span>{passCount}</span>
           </span>
 
-          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-xs font-medium bg-sev-med/10 text-sev-med border border-sev-med/40">
+          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-xs font-medium bg-sev-medium/[0.08] text-sev-medium-text border border-sev-medium/55">
             <TriangleAlert className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
             <span className="font-semibold">Warning</span>
             <span>{warnCount}</span>
           </span>
 
-          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-xs font-medium bg-err/10 text-err border border-err/40">
+          <span className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-xs font-medium bg-sev-high/[0.08] text-sev-high-text border border-sev-high/55">
             <X className="h-3 w-3 stroke-[3]" aria-hidden="true" />
             <span className="font-semibold">Failed</span>
             <span>{failCount}</span>
@@ -132,7 +132,7 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
                     <span
                       data-testid="outcome-badge"
                       data-outcome="pass"
-                      className="inline-flex items-center gap-1 rounded-none border border-ok/40 px-2.5 py-1 text-xs font-semibold bg-ok/10 text-ok"
+                      className="inline-flex items-center gap-1 rounded-none border border-sev-none/55 px-2.5 py-1 text-xs font-semibold bg-sev-none/[0.08] text-sev-none-text"
                     >
                       <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                       <span>Pass</span>
@@ -142,7 +142,7 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
                     <span
                       data-testid="outcome-badge"
                       data-outcome="warn"
-                      className="inline-flex items-center gap-1 rounded-none border border-sev-med/40 px-2.5 py-1 text-xs font-semibold bg-sev-med/10 text-sev-med"
+                      className="inline-flex items-center gap-1 rounded-none border border-sev-medium/55 px-2.5 py-1 text-xs font-semibold bg-sev-medium/[0.08] text-sev-medium-text"
                     >
                       <TriangleAlert className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                       <span>Warning</span>
@@ -152,7 +152,7 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
                     <span
                       data-testid="outcome-badge"
                       data-outcome="fail"
-                      className="inline-flex items-center gap-1 rounded-none border border-err/40 px-2.5 py-1 text-xs font-semibold bg-err/10 text-err"
+                      className="inline-flex items-center gap-1 rounded-none border border-sev-high/55 px-2.5 py-1 text-xs font-semibold bg-sev-high/[0.08] text-sev-high-text"
                     >
                       <X className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                       <span>Failed</span>

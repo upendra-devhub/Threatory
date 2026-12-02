@@ -95,7 +95,7 @@ export function ProfileFields({
                       MozAppearance: "none",
                       appearance: "none",
                     }}
-                    className="h-10 w-full rounded-none border border-border bg-black px-3 py-2 pr-8 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
+                    className="h-10 w-full rounded-none border border-border bg-background px-3 py-2 pr-8 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
                     {...register(`profiles.${index}.platform` as const)}
                   >
                     <option value="GitHub">GitHub</option>
@@ -134,7 +134,7 @@ export function ProfileFields({
                   disabled={disabled}
                   aria-invalid={Boolean(rowError?.username)}
                   aria-describedby={rowError?.username ? usernameErrorId : undefined}
-                  className="h-10 w-full font-mono rounded-none border border-border bg-black px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="h-10 w-full font-mono rounded-none border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                   {...register(`profiles.${index}.username` as const)}
                 />
                 {rowError?.username && (
@@ -166,7 +166,7 @@ export function ProfileFields({
                   disabled={disabled}
                   aria-invalid={Boolean(rowError?.url)}
                   aria-describedby={rowError?.url ? urlErrorId : undefined}
-                  className="h-10 w-full font-mono rounded-none border border-border bg-black px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="h-10 w-full font-mono rounded-none border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                   {...register(`profiles.${index}.url` as const)}
                 />
                 {rowError?.url && (

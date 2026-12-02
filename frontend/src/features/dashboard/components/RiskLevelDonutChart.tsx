@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { DashboardSummary } from "@threatory/contracts";
 import { Cell, Pie, PieChart } from "recharts";
+import { cn } from "@/lib/utils";
 
 export interface RiskLevelDonutChartProps {
   byRiskLevel: DashboardSummary["byRiskLevel"];
@@ -12,14 +13,40 @@ export interface RiskLevelDonutChartProps {
 interface RiskItem {
   key: keyof DashboardSummary["byRiskLevel"];
   name: string;
-  cssVar: string;
+  fillClass: string;
+  swatchClass: string;
+  cssFill: string;
 }
 
 const RISK_LEVELS: RiskItem[] = [
-  { key: "none_detected", name: "None detected", cssVar: "var(--sev-none)" },
-  { key: "low", name: "Low", cssVar: "var(--sev-low)" },
-  { key: "medium", name: "Medium", cssVar: "var(--sev-medium)" },
-  { key: "high", name: "High", cssVar: "var(--sev-high)" },
+  {
+    key: "none_detected",
+    name: "None detected",
+    fillClass: "fill-sev-none",
+    swatchClass: "bg-sev-none",
+    cssFill: "rgb(var(--sev-none))",
+  },
+  {
+    key: "low",
+    name: "Low",
+    fillClass: "fill-sev-low",
+    swatchClass: "bg-sev-low",
+    cssFill: "rgb(var(--sev-low))",
+  },
+  {
+    key: "medium",
+    name: "Medium",
+    fillClass: "fill-sev-medium",
+    swatchClass: "bg-sev-medium",
+    cssFill: "rgb(var(--sev-medium))",
+  },
+  {
+    key: "high",
+    name: "High",
+    fillClass: "fill-sev-high",
+    swatchClass: "bg-sev-high",
+    cssFill: "rgb(var(--sev-high))",
+  },
 ];
 
 interface DonutGeometry {
@@ -95,7 +122,6 @@ export function RiskLevelDonutChart({
                 startAngle={90}
                 endAngle={-270}
                 paddingAngle={0}
-                stroke="#000000"
                 strokeWidth={2}
                 cornerRadius={0}
                 isAnimationActive={playIntro}
@@ -104,8 +130,11 @@ export function RiskLevelDonutChart({
                 {activeSegments.map((seg) => (
                   <Cell
                     key={seg.key}
-                    fill="none"
-                    style={{ fill: seg.cssVar }}
+                    className={cn(seg.fillClass, "stroke-background")}
+                    style={{
+                      fill: seg.cssFill,
+                      stroke: "hsl(var(--background))",
+                    }}
                   />
                 ))}
               </Pie>
@@ -127,7 +156,10 @@ export function RiskLevelDonutChart({
                 cornerRadius={0}
                 isAnimationActive={false}
               >
-                <Cell fill="none" style={{ fill: "rgba(255,255,255,.085)" }} />
+                <Cell
+                  className="fill-line-soft"
+                  style={{ fill: "rgb(var(--line-rgb) / .085)" }}
+                />
               </Pie>
             </PieChart>
           )}
@@ -155,8 +187,7 @@ export function RiskLevelDonutChart({
                 className="grid grid-cols-[10px_1fr_auto] items-center gap-x-3"
               >
                 <span
-                  className="h-[10px] w-[10px] shrink-0 rounded-none"
-                  style={{ backgroundColor: item.cssVar }}
+                  className={cn("h-[10px] w-[10px] shrink-0 rounded-none", item.swatchClass)}
                   aria-hidden="true"
                 />
                 <div className="min-w-0">

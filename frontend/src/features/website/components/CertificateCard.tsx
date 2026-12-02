@@ -64,18 +64,18 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             className={cn(
               "flex items-center gap-1 font-medium text-xs",
               isAuthorized
-                ? "border-ok/40 bg-ok/10 text-ok"
-                : "border-err/50 bg-err/10 text-err"
+                ? "border-sev-none/55 bg-sev-none/[0.08] text-sev-none-text"
+                : "border-sev-high/55 bg-sev-high/[0.08] text-sev-high-text"
             )}
           >
             {isAuthorized ? (
               <>
-                <ShieldCheck className="h-3 w-3 text-ok" aria-hidden="true" />
+                <ShieldCheck className="h-3 w-3 text-sev-none-text" aria-hidden="true" />
                 <span>Authorized</span>
               </>
             ) : (
               <>
-                <ShieldAlert className="h-3 w-3 text-err" aria-hidden="true" />
+                <ShieldAlert className="h-3 w-3 text-sev-high-text" aria-hidden="true" />
                 <span>Unauthorized / Untrusted</span>
               </>
             )}

@@ -265,20 +265,20 @@ export function ReportView({ report, className }: ReportViewProps) {
   // Severity styling
   const severityStyles: Record<string, { pill: string; dot: string }> = {
     none_detected: {
-      pill: "bg-ok/10 text-ok border-ok/40",
-      dot: "bg-ok",
+      pill: "bg-sev-none/[0.08] text-sev-none-text border-sev-none/55",
+      dot: "bg-sev-none",
     },
     low: {
-      pill: "bg-sev-low/10 text-sev-low border-sev-low/40",
+      pill: "bg-sev-low/[0.08] text-sev-low-text border-sev-low/55",
       dot: "bg-sev-low",
     },
     medium: {
-      pill: "bg-sev-med/10 text-sev-med border-sev-med/40",
-      dot: "bg-sev-med",
+      pill: "bg-sev-medium/[0.08] text-sev-medium-text border-sev-medium/55",
+      dot: "bg-sev-medium",
     },
     high: {
-      pill: "bg-err/10 text-err border-err/40",
-      dot: "bg-err",
+      pill: "bg-sev-high/[0.08] text-sev-high-text border-sev-high/55",
+      dot: "bg-sev-high",
     },
   };
   const currentSeverityStyle =
@@ -287,17 +287,17 @@ export function ReportView({ report, className }: ReportViewProps) {
   // Status styling
   const statusStyles: Record<string, { pill: string; dot: string; label: string }> = {
     completed: {
-      pill: "bg-ok/10 text-ok border-ok/40",
+      pill: "bg-sev-none/[0.08] text-sev-none-text border-sev-none/55",
       dot: "bg-ok",
       label: "Completed",
     },
     partial: {
-      pill: "bg-sev-med/10 text-sev-med border-sev-med/40",
-      dot: "bg-sev-med",
+      pill: "bg-sev-medium/[0.08] text-sev-medium-text border-sev-medium/55",
+      dot: "bg-sev-medium",
       label: "Partial",
     },
     failed: {
-      pill: "bg-err/10 text-err border-err/40",
+      pill: "bg-sev-high/[0.08] text-sev-high-text border-sev-high/55",
       dot: "bg-err",
       label: "Failed",
     },
@@ -366,7 +366,7 @@ export function ReportView({ report, className }: ReportViewProps) {
             aria-label="Copy report ID"
           >
             {copiedId ? (
-              <Check className="h-3.5 w-3.5 text-ok" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-sev-none-text" aria-hidden="true" />
             ) : (
               <Copy className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
             )}
@@ -382,7 +382,7 @@ export function ReportView({ report, className }: ReportViewProps) {
             aria-label="Copy report as Markdown"
           >
             {copiedMd ? (
-              <Check className="h-3.5 w-3.5 text-ok" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-sev-none-text" aria-hidden="true" />
             ) : (
               <Copy className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
             )}
@@ -398,7 +398,7 @@ export function ReportView({ report, className }: ReportViewProps) {
             aria-label="Copy report as JSON"
           >
             {copiedJson ? (
-              <Check className="h-3.5 w-3.5 text-ok" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-sev-none-text" aria-hidden="true" />
             ) : (
               <Copy className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
             )}
@@ -484,10 +484,10 @@ export function ReportView({ report, className }: ReportViewProps) {
                   {/* Multi-segment Gauge */}
                   <div className="flex-1 w-full space-y-2">
                     <div className="relative h-2 w-full rounded-none flex overflow-hidden bg-muted">
-                      <div className="h-full w-1/4" style={{ backgroundColor: "var(--ok)" }} />
-                      <div className="h-full w-1/4" style={{ backgroundColor: "var(--sev-low)" }} />
-                      <div className="h-full w-1/4" style={{ backgroundColor: "var(--sev-med)" }} />
-                      <div className="h-full w-1/4" style={{ backgroundColor: "var(--sev-high)" }} />
+                      <div className="h-full w-1/4 bg-sev-none" />
+                      <div className="h-full w-1/4 bg-sev-low" />
+                      <div className="h-full w-1/4 bg-sev-medium" />
+                      <div className="h-full w-1/4 bg-sev-high" />
                       {/* Marker indicator line */}
                       <div
                         className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-1 h-4 rounded-none bg-foreground"
@@ -524,17 +524,17 @@ export function ReportView({ report, className }: ReportViewProps) {
                 </h2>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-none border border-err/40 bg-err/10 px-2 py-0.5 text-xs font-medium text-err">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-sev-high/55 bg-sev-high/[0.08] px-2 py-0.5 text-xs font-medium text-sev-high-text">
                     <X className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                     <span>Failed {failCount}</span>
                   </span>
 
-                  <span className="inline-flex items-center gap-1 rounded-none border border-sev-med/40 bg-sev-med/10 px-2 py-0.5 text-xs font-medium text-sev-med">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-sev-medium/55 bg-sev-medium/[0.08] px-2 py-0.5 text-xs font-medium text-sev-medium-text">
                     <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                     <span>Warning {warnCount}</span>
                   </span>
 
-                  <span className="inline-flex items-center gap-1 rounded-none border border-ok/40 bg-ok/10 px-2 py-0.5 text-xs font-medium text-ok">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-sev-none/55 bg-sev-none/[0.08] px-2 py-0.5 text-xs font-medium text-sev-none-text">
                     <Check className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                     <span>Pass {passCount}</span>
                   </span>
@@ -570,7 +570,7 @@ export function ReportView({ report, className }: ReportViewProps) {
                             {finding.outcome === "fail" && (
                               <span
                                 data-outcome="fail"
-                                className="inline-flex items-center gap-1 rounded-none border border-err/40 bg-err/10 px-2 py-0.5 text-xs font-semibold text-err"
+                                className="inline-flex items-center gap-1 rounded-none border border-sev-high/55 bg-sev-high/[0.08] px-2 py-0.5 text-xs font-semibold text-sev-high-text"
                               >
                                 <X className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                                 <span>
@@ -581,7 +581,7 @@ export function ReportView({ report, className }: ReportViewProps) {
                             {finding.outcome === "warn" && (
                               <span
                                 data-outcome="warn"
-                                className="inline-flex items-center gap-1 rounded-none border border-sev-med/40 bg-sev-med/10 px-2 py-0.5 text-xs font-semibold text-sev-med"
+                                className="inline-flex items-center gap-1 rounded-none border border-sev-medium/55 bg-sev-medium/[0.08] px-2 py-0.5 text-xs font-semibold text-sev-medium-text"
                               >
                                 <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                                 <span>
@@ -592,7 +592,7 @@ export function ReportView({ report, className }: ReportViewProps) {
                             {finding.outcome === "pass" && (
                               <span
                                 data-outcome="pass"
-                                className="inline-flex items-center gap-1 rounded-none border border-ok/40 bg-ok/10 px-2 py-0.5 text-xs font-semibold text-ok"
+                                className="inline-flex items-center gap-1 rounded-none border border-sev-none/55 bg-sev-none/[0.08] px-2 py-0.5 text-xs font-semibold text-sev-none-text"
                               >
                                 <Check className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                                 <span>

@@ -52,14 +52,14 @@ export function NewScanModal({ isOpen, onClose }: NewScanModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div
-        className="fixed inset-0 bg-black/80"
+        className="fixed inset-0 bg-black/70"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative w-full max-w-lg rounded-none border border-line bg-black p-6">
-        <div className="h-[2px] w-9 bg-brand mb-4" aria-hidden="true" />
+      <div className="relative w-full max-w-lg rounded-none border border-line-strong bg-background p-6 text-ink">
+        <div className="mb-4 h-[2px] w-9 bg-brand" aria-hidden="true" />
 
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-line-soft">
+        <div className="flex items-start justify-between gap-4 border-b border-line-soft pb-4">
           <div>
             <h2 id="new-scan-title" className="font-sg text-[22px] leading-[28px] font-[700] text-ink">
               Start a new scan

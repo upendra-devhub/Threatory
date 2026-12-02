@@ -48,7 +48,7 @@ export default function HelpPage() {
           <CardContent className="p-0 space-y-4">
             <h2 className="sr-only">2. URL Analyzer</h2>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-sev-low/40 bg-sev-low/10 text-sev-low">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-sev-low/55 bg-sev-low/[0.08] text-sev-low-text">
                 <Link2 className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="text-base font-bold text-foreground">URL Analyzer</h3>
@@ -56,7 +56,7 @@ export default function HelpPage() {
 
             <div className="space-y-3 pt-1">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-ok">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-sev-none-text">
                   DOES
                 </span>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -81,7 +81,7 @@ export default function HelpPage() {
           <CardContent className="p-0 space-y-4">
             <h2 className="sr-only">3. Privacy Exposure Analyzer</h2>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-ok/40 bg-ok/10 text-ok">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-sev-none/55 bg-sev-none/[0.08] text-sev-none-text">
                 <User className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="text-base font-bold text-foreground">Privacy Analyzer</h3>
@@ -89,7 +89,7 @@ export default function HelpPage() {
 
             <div className="space-y-3 pt-1">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-ok">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-sev-none-text">
                   DOES
                 </span>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -115,7 +115,7 @@ export default function HelpPage() {
           <CardContent className="p-0 space-y-4">
             <h2 className="sr-only">4. Website Security Auditor</h2>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-sev-med/40 bg-sev-med/10 text-sev-med">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-sev-medium/55 bg-sev-medium/[0.08] text-sev-medium-text">
                 <Globe className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="text-base font-bold text-foreground">Website Auditor</h3>
@@ -123,7 +123,7 @@ export default function HelpPage() {
 
             <div className="space-y-3 pt-1">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-ok">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-sev-none-text">
                   DOES
                 </span>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -167,7 +167,7 @@ export default function HelpPage() {
 
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex w-24 shrink-0 items-center justify-center gap-1.5 rounded-none border border-ok/40 bg-ok/10 px-2.5 py-1 text-xs font-semibold text-ok">
+                      <span className="inline-flex w-24 shrink-0 items-center justify-center gap-1.5 rounded-none border border-sev-none/55 bg-sev-none/[0.08] px-2.5 py-1 text-xs font-semibold text-sev-none-text">
                         <Check className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                         <span>Pass</span>
                       </span>
@@ -177,7 +177,7 @@ export default function HelpPage() {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex w-24 shrink-0 items-center justify-center gap-1.5 rounded-none border border-sev-med/40 bg-sev-med/10 px-2.5 py-1 text-xs font-semibold text-sev-med">
+                      <span className="inline-flex w-24 shrink-0 items-center justify-center gap-1.5 rounded-none border border-sev-medium/55 bg-sev-medium/[0.08] px-2.5 py-1 text-xs font-semibold text-sev-medium-text">
                         <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                         <span>Warning</span>
                       </span>
@@ -187,7 +187,7 @@ export default function HelpPage() {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex w-24 shrink-0 items-center justify-center gap-1.5 rounded-none border border-err/40 bg-err/10 px-2.5 py-1 text-xs font-semibold text-err">
+                      <span className="inline-flex w-24 shrink-0 items-center justify-center gap-1.5 rounded-none border border-sev-high/55 bg-sev-high/[0.08] px-2.5 py-1 text-xs font-semibold text-sev-high-text">
                         <X className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                         <span>Failed</span>
                       </span>
@@ -197,7 +197,7 @@ export default function HelpPage() {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-none border border-dashed border-line bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
+                      <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-none border border-dashed border-line-strong bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
                         <CircleDashed className="h-3 w-3" aria-hidden="true" />
                         <span>Not assessed</span>
                       </span>
@@ -216,8 +216,8 @@ export default function HelpPage() {
 
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-ok/40 bg-ok/10 px-3 py-1 text-xs font-medium text-ok">
-                        <span className="h-1.5 w-1.5 rounded-none bg-ok" />
+                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-sev-none/55 bg-sev-none/[0.08] px-3 py-1 text-xs font-medium text-sev-none-text">
+                        <span className="h-1.5 w-1.5 rounded-none bg-sev-none" />
                         <span>None detected</span>
                       </span>
                       <span className="text-xs text-muted-foreground font-medium">
@@ -226,7 +226,7 @@ export default function HelpPage() {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-sev-low/40 bg-sev-low/10 px-3 py-1 text-xs font-medium text-sev-low">
+                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-sev-low/55 bg-sev-low/[0.08] px-3 py-1 text-xs font-medium text-sev-low-text">
                         <span className="h-1.5 w-1.5 rounded-none bg-sev-low" />
                         <span>Low</span>
                       </span>
@@ -234,16 +234,16 @@ export default function HelpPage() {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-sev-med/40 bg-sev-med/10 px-3 py-1 text-xs font-medium text-sev-med">
-                        <span className="h-1.5 w-1.5 rounded-none bg-sev-med" />
+                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-sev-medium/55 bg-sev-medium/[0.08] px-3 py-1 text-xs font-medium text-sev-medium-text">
+                        <span className="h-1.5 w-1.5 rounded-none bg-sev-medium" />
                         <span>Medium</span>
                       </span>
                       <span className="text-xs text-muted-foreground font-medium">Several signals</span>
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-err/40 bg-err/10 px-3 py-1 text-xs font-medium text-err">
-                        <span className="h-1.5 w-1.5 rounded-none bg-err" />
+                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-sev-high/55 bg-sev-high/[0.08] px-3 py-1 text-xs font-medium text-sev-high-text">
+                        <span className="h-1.5 w-1.5 rounded-none bg-sev-high" />
                         <span>High</span>
                       </span>
                       <span className="text-xs text-muted-foreground font-medium">Strong signals</span>
@@ -341,7 +341,7 @@ export default function HelpPage() {
         aria-label="Assessment disclaimer"
         className="flex items-center gap-2.5 rounded-none border-t border-line-soft pt-4 text-xs text-sub"
       >
-        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-none border border-line text-lab">
+        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-none border border-line-strong text-lab">
           <Info className="h-3.5 w-3.5" aria-hidden="true" />
         </div>
         <p className="leading-relaxed">

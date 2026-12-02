@@ -104,7 +104,7 @@ export function WebsiteScanForm({
                 ? "website-url-error website-url-helper"
                 : "website-url-helper"
             }
-            className="h-10 w-full font-mono rounded-none border border-border bg-black px-3.5 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+            className="h-10 w-full font-mono rounded-none border border-border bg-background px-3.5 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             {...register("url")}
           />
         </div>

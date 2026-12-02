@@ -39,42 +39,32 @@ const FRIENDLY_EXPLANATIONS: Record<string, string> = {
 
 interface RiskConfig {
   label: string;
-  dot: string;
-  bg: string;
-  color: string;
-  border: string;
+  dotClass: string;
+  chipClass: string;
 }
 
 const DEFAULT_RISK: RiskConfig = {
   label: "Medium",
-  dot: "var(--sev-med)",
-  bg: "rgba(249, 115, 22, 0.1)",
-  color: "var(--sev-med)",
-  border: "rgba(249, 115, 22, 0.4)",
+  dotClass: "bg-sev-medium",
+  chipClass: "border-sev-medium/55 bg-sev-medium/[0.08] text-sev-medium-text",
 };
 
 const RISK_BADGE: Record<string, RiskConfig> = {
   none_detected: {
     label: "None detected",
-    dot: "var(--ok)",
-    bg: "rgba(34, 197, 94, 0.1)",
-    color: "var(--ok)",
-    border: "rgba(34, 197, 94, 0.4)",
+    dotClass: "bg-sev-none",
+    chipClass: "border-sev-none/55 bg-sev-none/[0.08] text-sev-none-text",
   },
   low: {
     label: "Low",
-    dot: "var(--sev-low)",
-    bg: "rgba(234, 179, 8, 0.1)",
-    color: "var(--sev-low)",
-    border: "rgba(234, 179, 8, 0.4)",
+    dotClass: "bg-sev-low",
+    chipClass: "border-sev-low/55 bg-sev-low/[0.08] text-sev-low-text",
   },
   medium: DEFAULT_RISK,
   high: {
     label: "High",
-    dot: "var(--sev-high)",
-    bg: "rgba(255, 90, 91, 0.1)",
-    color: "var(--err)",
-    border: "rgba(255, 90, 91, 0.4)",
+    dotClass: "bg-sev-high",
+    chipClass: "border-sev-high/55 bg-sev-high/[0.08] text-sev-high-text",
   },
 };
 
@@ -146,16 +136,13 @@ export function URLScanResult({ report }: URLScanResultProps) {
           <div className="flex flex-wrap items-center gap-2.5">
             <h2 className="font-sg text-lg font-bold text-foreground">Result</h2>
             <span
-              className="inline-flex items-center gap-1.5 rounded-none border px-2.5 py-0.5 text-xs font-semibold"
-              style={{
-                backgroundColor: riskCfg.bg,
-                color: riskCfg.color,
-                borderColor: riskCfg.border,
-              }}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-none border px-2.5 py-0.5 text-xs font-semibold",
+                riskCfg.chipClass
+              )}
             >
               <span
-                className="h-1.5 w-1.5 rounded-none"
-                style={{ backgroundColor: riskCfg.dot }}
+                className={cn("h-1.5 w-1.5 rounded-none", riskCfg.dotClass)}
                 aria-hidden="true"
               />
               <span>{report.assessment.label || riskCfg.label}</span>
@@ -186,9 +173,9 @@ export function URLScanResult({ report }: URLScanResultProps) {
           {/* Segmented Gradient Risk Gauge */}
           <div className="mt-3 w-56 sm:w-64">
             <div className="relative h-2 w-full rounded-none overflow-hidden flex bg-muted">
-              <div className="h-full w-1/4 bg-ok" />
+              <div className="h-full w-1/4 bg-sev-none" />
               <div className="h-full w-1/4 bg-sev-low" />
-              <div className="h-full w-1/4 bg-sev-med" />
+              <div className="h-full w-1/4 bg-sev-medium" />
               <div className="h-full w-1/4 bg-sev-high" />
             </div>
 
@@ -231,8 +218,8 @@ export function URLScanResult({ report }: URLScanResultProps) {
                   className={cn(
                     "inline-flex items-center rounded-none border px-2 py-0.5 text-xs font-semibold shrink-0",
                     isFail
-                      ? "border-err/40 bg-err/10 text-err"
-                      : "border-sev-med/40 bg-sev-med/10 text-sev-med"
+                      ? "border-sev-high/55 bg-sev-high/[0.08] text-sev-high-text"
+                      : "border-sev-medium/55 bg-sev-medium/[0.08] text-sev-medium-text"
                   )}
                 >
                   {isFail ? "✕ Failed" : "⚠ Warning"}

@@ -5,7 +5,7 @@ export function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivEl
   return (
     <div
       aria-hidden="true"
-      className={cn("rounded-none bg-white/[0.06] thr-skel", className)}
+      className={cn("rounded-none bg-wash-2 thr-skel", className)}
       {...props}
     />
   );

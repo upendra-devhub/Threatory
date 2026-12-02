@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: ["class", '[data-theme="dark"]'],
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
@@ -13,20 +14,29 @@ const config: Config = {
           DEFAULT: "#c81b1c",
           hover: "#b01617",
         },
-        err: "#ff5a5b",
-        ink: "#ffffff",
-        sub: "#e6e6e6",
-        lab: "#949494",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        sub: "rgb(var(--sub) / <alpha-value>)",
+        lab: "rgb(var(--lab) / <alpha-value>)",
+        err: "rgb(var(--err) / <alpha-value>)",
+        ok: "rgb(var(--ok) / <alpha-value>)",
         line: {
-          DEFAULT: "rgba(255,255,255,.21)",
-          soft: "rgba(255,255,255,.085)",
+          DEFAULT: "rgb(var(--line-rgb) / .21)",
+          soft: "rgb(var(--line-rgb) / .085)",
+          strong: "rgb(var(--line-rgb) / var(--line-strong-a))",
         },
-        ok: "#34d399",
+        wash: {
+          1: "rgb(var(--line-rgb) / .04)",
+          2: "rgb(var(--line-rgb) / .06)",
+        },
         sev: {
-          none: "#34d399",
-          low: "#facc15",
-          medium: "#fb923c",
-          high: "#ff5a5b",
+          none: "rgb(var(--sev-none) / <alpha-value>)",
+          "none-text": "rgb(var(--sev-none-text) / <alpha-value>)",
+          low: "rgb(var(--sev-low) / <alpha-value>)",
+          "low-text": "rgb(var(--sev-low-text) / <alpha-value>)",
+          medium: "rgb(var(--sev-medium) / <alpha-value>)",
+          "medium-text": "rgb(var(--sev-medium-text) / <alpha-value>)",
+          high: "rgb(var(--sev-high) / <alpha-value>)",
+          "high-text": "rgb(var(--sev-high-text) / <alpha-value>)",
         },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",

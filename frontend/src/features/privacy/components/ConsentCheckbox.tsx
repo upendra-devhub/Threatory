@@ -35,7 +35,7 @@ export function ConsentCheckbox({
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           aria-label="I consent to this analysis. I confirm that I have the right to submit this information and consent to its analysis by Threatory."
-          className="mt-1 h-4 w-4 shrink-0 rounded-none border-line bg-black text-brand focus:ring-ring cursor-pointer accent-brand"
+          className="mt-1 h-4 w-4 shrink-0 rounded-none border-line-strong bg-background text-brand focus:ring-ring cursor-pointer accent-brand"
           {...register("consent")}
         />
         <label

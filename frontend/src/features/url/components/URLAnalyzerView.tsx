@@ -104,7 +104,7 @@ export function URLAnalyzerView({
 
         {/* Top-Right Badge: Analysed as text · never visited */}
         <div
-          className="inline-flex items-center gap-1.5 rounded-none border border-line bg-black px-3 py-1.5 font-jb text-xs font-medium text-foreground self-start sm:self-auto shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-none border border-line-strong bg-background px-3 py-1.5 font-jb text-xs font-medium text-foreground self-start sm:self-auto shrink-0"
         >
           <Eye className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Analysed as text · never visited</span>

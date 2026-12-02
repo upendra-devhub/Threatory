@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 const EXPO = "cubic-bezier(.16,1,.3,1)";
 const QUINT = "cubic-bezier(.22,1,.36,1)";
@@ -60,7 +60,7 @@ export interface UseIntroOptions {
 }
 
 export function useIntro({ dataReady }: UseIntroOptions): { playIntro: boolean } {
-  const [playIntro] = useState(() => !contentIntroPlayed && !prefersReducedMotion());
+  const [playIntro, setPlayIntro] = useState(() => !contentIntroPlayed && !prefersReducedMotion());
 
   // First stage: shell brand/nav + header rule/title/sub (runs once on initial page load)
   useLayoutEffect(() => {
@@ -214,6 +214,15 @@ export function useIntro({ dataReady }: UseIntroOptions): { playIntro: boolean }
       cancelAll(active);
     };
   }, [dataReady]);
+
+  // Turn off playIntro after initial Recharts animation completes so theme changes never re-animate it
+  useEffect(() => {
+    if (!dataReady || !playIntro) {
+      return;
+    }
+    const timer = window.setTimeout(() => setPlayIntro(false), 1100);
+    return () => window.clearTimeout(timer);
+  }, [dataReady, playIntro]);
 
   return { playIntro };
 }

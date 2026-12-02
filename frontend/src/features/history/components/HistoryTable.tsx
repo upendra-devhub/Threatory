@@ -13,33 +13,33 @@ const MODULE_LABELS: Record<Module, string> = {
 };
 
 const MODULE_CLASSES: Record<Module, string> = {
-  url: "border border-line text-ink bg-white/[0.04]",
-  website: "border border-line text-ink bg-white/[0.04]",
-  privacy: "border border-line text-ink bg-white/[0.04]",
+  url: "border border-line-strong text-ink bg-wash-1",
+  website: "border border-line-strong text-ink bg-wash-1",
+  privacy: "border border-line-strong text-ink bg-wash-1",
 };
 
 const RISK_BADGE_CLASSES: Record<RiskLevel, { badge: string; dot: string }> = {
   none_detected: {
-    badge: "border border-ok/40 bg-ok/10 text-ok",
-    dot: "bg-ok",
+    badge: "border border-sev-none/55 bg-sev-none/[0.08] text-sev-none-text",
+    dot: "bg-sev-none",
   },
   low: {
-    badge: "border border-sev-low/40 bg-sev-low/10 text-sev-low",
+    badge: "border border-sev-low/55 bg-sev-low/[0.08] text-sev-low-text",
     dot: "bg-sev-low",
   },
   medium: {
-    badge: "border border-sev-med/40 bg-sev-med/10 text-sev-med",
-    dot: "bg-sev-med",
+    badge: "border border-sev-medium/55 bg-sev-medium/[0.08] text-sev-medium-text",
+    dot: "bg-sev-medium",
   },
   high: {
-    badge: "border border-err/50 bg-err/10 text-err",
-    dot: "bg-err",
+    badge: "border border-sev-high/55 bg-sev-high/[0.08] text-sev-high-text",
+    dot: "bg-sev-high",
   },
 };
 
 const STATUS_DOT_CLASSES: Record<HistoryItem["status"], string> = {
   completed: "bg-ok",
-  partial: "bg-sev-med",
+  partial: "bg-lab",
   failed: "bg-err",
 };
 

@@ -37,7 +37,7 @@ export function HistoryFilters({
           className={cn(
             "rounded-none px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
             !module
-              ? "bg-black font-semibold text-foreground border border-line"
+              ? "bg-background font-semibold text-foreground border border-line-strong"
               : "text-muted-foreground hover:text-foreground"
           )}
         >
@@ -50,7 +50,7 @@ export function HistoryFilters({
           className={cn(
             "rounded-none px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
             module === "url"
-              ? "bg-black font-semibold text-foreground border border-line"
+              ? "bg-background font-semibold text-foreground border border-line-strong"
               : "text-muted-foreground hover:text-foreground"
           )}
         >
@@ -63,7 +63,7 @@ export function HistoryFilters({
           className={cn(
             "rounded-none px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
             module === "privacy"
-              ? "bg-black font-semibold text-foreground border border-line"
+              ? "bg-background font-semibold text-foreground border border-line-strong"
               : "text-muted-foreground hover:text-foreground"
           )}
         >
@@ -76,7 +76,7 @@ export function HistoryFilters({
           className={cn(
             "rounded-none px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
             module === "website"
-              ? "bg-black font-semibold text-foreground border border-line"
+              ? "bg-background font-semibold text-foreground border border-line-strong"
               : "text-muted-foreground hover:text-foreground"
           )}
         >
@@ -92,7 +92,7 @@ export function HistoryFilters({
           <input
             type="text"
             placeholder="Search targets"
-            className="h-9 w-44 sm:w-56 rounded-none border border-border bg-black pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+            className="h-9 w-44 sm:w-56 rounded-none border border-border bg-background pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
 
@@ -101,7 +101,7 @@ export function HistoryFilters({
           <select
             defaultValue="all"
             aria-label="Risk levels filter"
-            className="h-9 appearance-none rounded-none border border-border bg-black pl-3 pr-8 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
+            className="h-9 appearance-none rounded-none border border-border bg-background pl-3 pr-8 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
             style={{ WebkitAppearance: "none", MozAppearance: "none" }}
           >
             <option value="all">All risk levels</option>

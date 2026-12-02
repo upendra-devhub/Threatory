@@ -18,14 +18,14 @@ export function LandingPageView() {
   }, [isLoading, isAuthenticated, router]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col justify-between">
+    <div data-theme="dark" className="min-h-screen bg-background text-foreground flex flex-col justify-between">
       {/* Top Navigation Bar */}
       <header className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 flex items-center justify-between">
         <Link
           href="/"
           className="flex items-center gap-3 rounded-none p-1"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-none border border-line bg-black text-ink">
+          <div className="flex h-10 w-10 items-center justify-center rounded-none border border-line-strong bg-background text-ink">
             <ShieldCheck className="h-6 w-6" strokeWidth={2.4} aria-hidden="true" />
           </div>
           <span className="font-sg text-xl font-bold tracking-tight text-foreground">
@@ -86,7 +86,7 @@ export function LandingPageView() {
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: URL Analyzer */}
           <div className="rounded-none border border-border bg-card p-8 space-y-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-none border border-sev-low/40 bg-sev-low/10 text-sev-low">
+            <div className="flex h-12 w-12 items-center justify-center rounded-none border border-sev-low/40 bg-sev-low/10 text-sev-low-text">
               <Link2 className="h-6 w-6" aria-hidden="true" />
             </div>
             <h2 className="font-sg text-xl font-bold tracking-tight text-foreground">
@@ -99,7 +99,7 @@ export function LandingPageView() {
 
           {/* Card 2: Privacy Analyzer */}
           <div className="rounded-none border border-border bg-card p-8 space-y-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-none border border-ok/40 bg-ok/10 text-ok">
+            <div className="flex h-12 w-12 items-center justify-center rounded-none border border-sev-none/40 bg-sev-none/10 text-sev-none-text">
               <User className="h-6 w-6" aria-hidden="true" />
             </div>
             <h2 className="font-sg text-xl font-bold tracking-tight text-foreground">
@@ -112,7 +112,7 @@ export function LandingPageView() {
 
           {/* Card 3: Website Auditor */}
           <div className="rounded-none border border-border bg-card p-8 space-y-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-none border border-sev-med/40 bg-sev-med/10 text-sev-med">
+            <div className="flex h-12 w-12 items-center justify-center rounded-none border border-sev-medium/40 bg-sev-medium/10 text-sev-medium-text">
               <Globe className="h-6 w-6" aria-hidden="true" />
             </div>
             <h2 className="font-sg text-xl font-bold tracking-tight text-foreground">

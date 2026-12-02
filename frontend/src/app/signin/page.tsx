@@ -59,7 +59,7 @@ function SignInForm() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-between bg-background px-4 py-12 sm:px-6 lg:px-8">
+    <div data-theme="dark" className="flex min-h-screen flex-col items-center justify-between bg-background px-4 py-12 sm:px-6 lg:px-8">
       <div className="w-full max-w-md space-y-8 my-auto">
         {/* Brand header */}
         <div className="flex flex-col items-center text-center">
@@ -67,7 +67,7 @@ function SignInForm() {
             href="/"
             className="flex flex-col items-center gap-3 rounded-none p-1"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-none border border-line bg-black text-ink">
+            <div className="flex h-12 w-12 items-center justify-center rounded-none border border-line-strong bg-background text-ink">
               <ShieldCheck className="h-7 w-7" strokeWidth={2.4} aria-hidden="true" />
             </div>
             <span className="font-sg text-2xl font-bold tracking-tight text-foreground">
