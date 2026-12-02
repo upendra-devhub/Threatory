@@ -174,7 +174,7 @@ export function PrivacyScanForm({
           </label>
           <input
             id="privacy-display-name"
-            placeholder="Alex Morgan"
+            placeholder="Alex Rivera"
             maxLength={80}
             disabled={isLoading}
             aria-invalid={Boolean(errors.displayName)}
@@ -207,13 +207,13 @@ export function PrivacyScanForm({
               htmlFor="privacy-submitted-text"
               className="block font-sg text-[12.5px] font-medium text-ink"
             >
-              Text to review <span className="font-normal text-lab">(optional)</span>
+              README or snippet to review <span className="font-normal text-lab">(optional)</span>
               <span className="sr-only"> (Text to analyze)</span>
             </label>
           </div>
           <textarea
             id="privacy-submitted-text"
-            placeholder="Reach me at alex.morgan92@example.com or call +1 202 555 0143. Happy to share my CV, I graduated in 2014 and live in Austin..."
+            placeholder="Paste a README.md, setup doc, or snippet before pushing — e.g. Contact: alex.dev@example.com | +1 202 555 0143 | AWS_ACCESS_KEY_ID=AKIA..."
             disabled={isLoading}
             aria-invalid={Boolean(errors.submittedText || isOverCharLimit)}
             aria-describedby={

@@ -244,7 +244,7 @@ export function URLScanResult({ report }: URLScanResultProps) {
               )}
 
               <div className="pt-0.5">
-                <span className="inline-block rounded-none border border-border bg-muted/60 px-2.5 py-1 font-mono text-xs text-foreground">
+                <span className="inline-block rounded-none border border-border bg-[var(--surface-nested-bg)] px-2.5 py-1 font-mono text-xs text-foreground">
                   {displayEvidence}
                 </span>
                 {finding.evidence !== displayEvidence && (

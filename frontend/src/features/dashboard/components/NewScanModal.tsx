@@ -32,7 +32,7 @@ export function NewScanModal({ isOpen, onClose }: NewScanModalProps) {
     },
     {
       title: "Privacy Analyzer",
-      description: "Detect exposed credentials, handles, email addresses, and phone numbers.",
+      description: "Scan GitHub READMEs, docs, and handles for exposed tokens, emails, phones, and cards.",
       href: "/privacy-analyzer",
       icon: User,
     },

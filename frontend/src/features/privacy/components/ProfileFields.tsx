@@ -49,10 +49,10 @@ export function ProfileFields({
       {/* Section Header */}
       <div>
         <h2 className="font-sg text-[17px] sm:text-[18px] font-[700] text-ink">
-          Profiles to review
+          GitHub &amp; linked handles
         </h2>
         <p className="mt-1 font-sg text-[13px] text-lab">
-          Add up to 10 profiles you own or are authorised to review.
+          Add up to 10 GitHub or linked developer handles you own or are authorised to review.
         </p>
       </div>
 
@@ -104,8 +104,6 @@ export function ProfileFields({
                   >
                     <option value="GitHub">GitHub</option>
                     <option value="X / Twitter">X / Twitter</option>
-                    <option value="Instagram">Instagram</option>
-                    <option value="LinkedIn">LinkedIn</option>
                     <option value="Reddit">Reddit</option>
                   </select>
                   <ChevronDown
@@ -134,7 +132,7 @@ export function ProfileFields({
                 </label>
                 <input
                   id={`profiles.${index}.username`}
-                  placeholder="e.g. Jane.Doe"
+                  placeholder="e.g. alex.dev"
                   disabled={disabled}
                   aria-invalid={Boolean(rowError?.username)}
                   aria-describedby={rowError?.username ? usernameErrorId : undefined}
@@ -164,8 +162,8 @@ export function ProfileFields({
                   id={`profiles.${index}.url`}
                   placeholder={
                     index === 0
-                      ? "https://github.com/alex.morgan92"
-                      : "https://x.com/alexm_dev"
+                      ? "https://github.com/alex-dev"
+                      : "https://github.com/alex_dev"
                   }
                   disabled={disabled}
                   aria-invalid={Boolean(rowError?.url)}

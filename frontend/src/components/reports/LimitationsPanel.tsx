@@ -1,6 +1,5 @@
 import { Info } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 
 export interface LimitationsPanelProps {
   limitations: string[];
@@ -9,7 +8,7 @@ export interface LimitationsPanelProps {
 
 export function LimitationsPanel({ limitations, className }: LimitationsPanelProps) {
   return (
-    <Card className={cn("border-border bg-muted/40", className)}>
+    <Card className={className}>
       <CardHeader className="pb-3">
         <div className="flex items-center gap-2">
           <Info className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />

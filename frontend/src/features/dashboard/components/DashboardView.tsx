@@ -32,7 +32,7 @@ export function DashboardView() {
     },
     {
       title: "Privacy Analyzer",
-      description: "See what the details you choose to share could reveal.",
+      description: "Scan GitHub READMEs, snippets, and handles for leaked secrets or PII before you push.",
       href: "/privacy-analyzer",
       icon: UserCheck,
     },
@@ -52,7 +52,7 @@ export function DashboardView() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 space-y-9 sm:space-y-11 lg:space-y-12 xl:space-y-14">
+      <div className="relative z-10 space-y-6 sm:space-y-7 lg:space-y-8">
       {/* Top Header */}
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -102,20 +102,26 @@ export function DashboardView() {
           role="status"
           aria-busy="true"
           aria-label="Loading dashboard"
-          className="space-y-9 sm:space-y-11 lg:space-y-12 xl:space-y-14"
+          className="space-y-6 sm:space-y-7 lg:space-y-8"
         >
-          <div className="hairline-t grid grid-cols-2 gap-6 pt-6 sm:pt-7 lg:grid-cols-4 xl:pt-8">
+          <div className="thr-surface grid grid-cols-2 gap-6 p-5 sm:p-6 lg:grid-cols-4">
             {[...Array(4)].map((_, i) => (
-              <Skeleton key={i} className="h-[116px] w-full" />
+              <Skeleton key={i} className="h-[92px] w-full" />
             ))}
           </div>
-          <div className="hairline-t grid grid-cols-1 gap-8 pt-6 sm:pt-7 lg:grid-cols-2 xl:grid-cols-[1.35fr_1fr_0.9fr] xl:pt-8">
-            <Skeleton className="h-[280px] w-full lg:col-span-2 xl:col-span-1" />
-            <Skeleton className="h-[280px] w-full" />
-            <Skeleton className="h-[280px] w-full" />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-[1.45fr_0.95fr_0.85fr]">
+            <div className="thr-surface p-5 sm:p-6 lg:col-span-2 xl:col-span-1">
+              <Skeleton className="h-[240px] w-full" />
+            </div>
+            <div className="thr-surface p-5 sm:p-6">
+              <Skeleton className="h-[240px] w-full" />
+            </div>
+            <div className="thr-surface p-5 sm:p-6">
+              <Skeleton className="h-[240px] w-full" />
+            </div>
           </div>
-          <div className="hairline-t pt-6 sm:pt-7 xl:pt-8">
-            <Skeleton className="h-[260px] w-full" />
+          <div className="thr-surface p-5 sm:p-6">
+            <Skeleton className="h-[240px] w-full" />
           </div>
         </div>
       ) : error ? (
@@ -129,16 +135,17 @@ export function DashboardView() {
           }}
           isRetrying={isFetching}
           retryLabel="Retry"
+          className="thr-surface border border-line-strong border-l-2 border-l-brand p-6"
         />
       ) : isEmpty && data ? (
-        <div className="space-y-9 sm:space-y-11 lg:space-y-12 xl:space-y-14">
+        <div className="space-y-6 sm:space-y-7 lg:space-y-8">
           {/* Render zeroed stat row while omitting stat-* testids on empty state */}
           <StatCards summary={data} omitTestIds />
 
           <section
             data-intro="panel"
             aria-labelledby="empty-state-heading"
-            className="hairline-t thr-fade-in space-y-8 pt-7 xl:pt-8"
+            className="thr-surface thr-fade-in space-y-6 p-6 sm:p-8"
           >
             <div>
               <div className="mb-4 h-[2px] w-9 bg-brand" aria-hidden="true" />
@@ -202,29 +209,19 @@ export function DashboardView() {
           </section>
         </div>
       ) : data ? (
-        <div className="space-y-9 sm:space-y-11 lg:space-y-12 xl:space-y-14">
+        <div className="space-y-6 sm:space-y-7 lg:space-y-8">
           {/* Stat row (4 columns desktop, 2x2 below 1024) */}
           <StatCards summary={data} />
 
           {/* Middle row: Risk distribution, Scans by module, Start a scan */}
-          <div className="grid grid-cols-1 items-stretch gap-9 lg:grid-cols-2 lg:gap-10 xl:grid-cols-[1.45fr_1px_0.95fr_1px_0.85fr] xl:gap-0">
-            <div className="h-full lg:col-span-2 xl:col-span-1 xl:pr-6">
+          <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2 lg:gap-6 xl:grid-cols-[1.52fr_0.86fr_1.02fr] xl:gap-5">
+            <div className="h-full min-w-0 lg:col-span-2 xl:col-span-1">
               <RiskLevelDonutChart byRiskLevel={data.byRiskLevel} playIntro={playIntro} />
             </div>
-            <div
-              className="vrule my-2 hidden xl:block"
-              data-intro="vrule"
-              aria-hidden="true"
-            />
-            <div className="h-full xl:px-6">
+            <div className="h-full min-w-0">
               <ModuleBarChart byModule={data.byModule} playIntro={playIntro} />
             </div>
-            <div
-              className="vrule my-2 hidden xl:block"
-              data-intro="vrule"
-              aria-hidden="true"
-            />
-            <div className="h-full xl:pl-6">
+            <div className="h-full min-w-0">
               <StartScanCard />
             </div>
           </div>

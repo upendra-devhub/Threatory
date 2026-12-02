@@ -62,7 +62,7 @@ export function PrivacyAnalyzerView({
             Privacy Analyzer
           </h1>
           <p className="mt-2.5 max-w-3xl font-sg text-[15px] leading-[22px] sm:text-[16px] sm:leading-[24px] font-normal text-ink/75">
-            See what your own public details could reveal when taken together. You supply the information, and Threatory only analyses what you submit.
+            Check a GitHub README, repository docs, or contributor handles for leaked secrets, personal contact details, and handle correlation before you push. Threatory only analyses what you submit.
           </p>
         </div>
 

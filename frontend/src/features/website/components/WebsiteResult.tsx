@@ -189,7 +189,7 @@ export function WebsiteResult({ report }: WebsiteResultProps) {
           })}
         </div>
       ) : (
-        <div className="rounded-none border border-border bg-muted/40 p-6 text-center text-xs sm:text-sm text-muted-foreground">
+        <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-6 text-center text-xs sm:text-sm text-muted-foreground">
           The absence of findings does not confirm that all checks passed
         </div>
       )}

@@ -19,10 +19,7 @@ export function ApiStatusBadge({ state, className }: ApiStatusBadgeProps) {
       {state === "connected" ? (
         <>
           <span className="inline-block h-2 w-2 shrink-0 rounded-none bg-ok" aria-hidden="true" />
-          <span className="text-lab">
-            API online
-            <span className="sr-only">API: Connected</span>
-          </span>
+          <span className="text-lab">API: Connected</span>
         </>
       ) : state === "checking" ? (
         <>

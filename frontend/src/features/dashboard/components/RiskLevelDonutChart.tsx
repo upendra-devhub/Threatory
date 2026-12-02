@@ -55,9 +55,10 @@ interface DonutGeometry {
 }
 
 function getGeometryForWidth(width: number): DonutGeometry {
-  if (width >= 1280) return { size: 224, thickness: 24 };
-  if (width >= 1024) return { size: 216, thickness: 24 };
-  if (width >= 640) return { size: 200, thickness: 22 };
+  if (width >= 1400) return { size: 204, thickness: 22 };
+  if (width >= 1280) return { size: 168, thickness: 19 };
+  if (width >= 1024) return { size: 208, thickness: 22 };
+  if (width >= 640) return { size: 196, thickness: 22 };
   return { size: 168, thickness: 20 };
 }
 
@@ -88,7 +89,7 @@ export function RiskLevelDonutChart({
     <section
       data-intro="panel"
       aria-labelledby="risk-dist-heading"
-      className="hairline-t flex h-full flex-col pt-6 sm:pt-7 xl:pt-8"
+      className="thr-surface flex h-full flex-col p-5 sm:p-6"
     >
       <h2
         id="risk-dist-heading"
@@ -97,7 +98,7 @@ export function RiskLevelDonutChart({
         Risk level distribution
       </h2>
 
-      <div className="thr-fade-in mt-6 flex flex-1 flex-col items-center justify-center gap-6 sm:flex-row sm:items-center sm:justify-start sm:gap-6 xl:gap-5">
+      <div className="thr-fade-in mt-6 flex flex-1 flex-col items-center justify-center gap-6 sm:flex-row sm:items-center sm:justify-start sm:gap-5 xl:gap-4">
         {/* Donut chart (Recharts PieChart -> Pie) */}
         <div
           className="relative flex shrink-0 items-center justify-center"
@@ -171,7 +172,7 @@ export function RiskLevelDonutChart({
         </div>
 
         {/* Custom legend */}
-        <div className="w-full flex-1 space-y-3.5">
+        <div className="w-full min-w-0 space-y-3.5 sm:w-auto sm:flex-1">
           {RISK_LEVELS.map((item) => {
             const count = byRiskLevel[item.key] || 0;
             const pct = total > 0 ? Math.round((count / total) * 100) : 0;
@@ -179,17 +180,17 @@ export function RiskLevelDonutChart({
             return (
               <div
                 key={item.key}
-                className="grid grid-cols-[10px_1fr_auto] items-center gap-x-3"
+                className="grid grid-cols-[10px_minmax(0,1fr)_auto] items-center gap-x-3"
               >
                 <span
                   className={cn("h-[10px] w-[10px] shrink-0 rounded-none", item.swatchClass)}
                   aria-hidden="true"
                 />
                 <div className="min-w-0">
-                  <div className="whitespace-nowrap font-sg text-[17px] leading-[22px] font-normal text-ink">
+                  <div className="font-sg text-[15px] xl:text-[15.5px] leading-[21px] font-normal text-ink">
                     {item.name}
                   </div>
-                  <div className="whitespace-nowrap font-jb text-[12.5px] leading-[18px] font-normal text-lab">
+                  <div className="font-jb text-[12px] leading-[17px] font-normal text-lab">
                     {pct}% of scans
                   </div>
                 </div>

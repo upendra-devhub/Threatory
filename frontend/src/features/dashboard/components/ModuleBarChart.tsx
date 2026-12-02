@@ -25,7 +25,7 @@ export function ModuleBarChart({ byModule, playIntro = false }: ModuleBarChartPr
     <section
       data-intro="panel"
       aria-labelledby="module-chart-heading"
-      className="hairline-t flex h-full flex-col pt-6 sm:pt-7 xl:pt-8"
+      className="thr-surface flex h-full flex-col p-5 sm:p-6"
     >
       <h2
         id="module-chart-heading"

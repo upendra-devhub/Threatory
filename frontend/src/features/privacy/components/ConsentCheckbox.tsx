@@ -46,7 +46,7 @@ export function ConsentCheckbox({
             I consent to this analysis.
           </span>
           <span className="mt-0.5 block text-[12px] text-lab">
-            This information is mine, or I am authorised to submit it. It is analysed exactly as entered. No profile page is visited.
+            This README, snippet, or handle data is mine, or I am authorised to submit it. It is analysed locally as entered. No repository or profile page is visited.
           </span>
           <span className="sr-only">
             I confirm that I have the right to submit this information and consent to its analysis by Threatory.

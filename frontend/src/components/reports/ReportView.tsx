@@ -40,7 +40,7 @@ const MODULE_TITLES: Record<Module, string> = {
 const MODULE_ANALYSIS_METHODS: Record<Module, string> = {
   url: "The URL was parsed as text with local rules. It was not opened, resolved or executed, and Threatory cannot confirm whether the site is malicious.",
   privacy:
-    "The provided profiles and text were analyzed locally against privacy disclosure patterns. No external profiles or APIs were visited.",
+    "The provided handles and README or text snippets were analyzed locally against leak and correlation patterns. No external repositories, profiles, or APIs were visited.",
   website:
     "Standard HTTP requests and DNS lookups were performed against the target. No intrusive testing or vulnerability scanning was performed.",
 };
@@ -52,9 +52,9 @@ const MODULE_NEXT_STEPS: Record<Module, string[]> = {
     "Report suspicious links to your provider",
   ],
   privacy: [
-    "Review cross-profile username reuse",
-    "Remove sensitive personal details from public bio",
-    "Keep recovery emails and phone numbers private",
+    "Review handle reuse across public repositories",
+    "Remove sensitive emails, tokens, or personal details from public READMEs and docs",
+    "Rotate any exposed keys and keep personal contact details private",
   ],
   website: [
     "Enforce HTTPS and enable HSTS",
@@ -311,6 +311,7 @@ export function ReportView({ report, className, stickyLayout = false }: ReportVi
   return (
     <div
       className={cn(
+        "relative",
         stickyLayout
           ? "flex flex-col gap-6 lg:h-[calc(100vh-5.75rem)] xl:h-[calc(100vh-6rem)] lg:overflow-hidden print:block print:h-auto print:overflow-visible"
           : "space-y-6",
@@ -330,7 +331,7 @@ export function ReportView({ report, className, stickyLayout = false }: ReportVi
       </div>
 
       {/* Main Title & Action Bar */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="font-sg text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             {MODULE_TITLES[report.module]} report
@@ -353,7 +354,7 @@ export function ReportView({ report, className, stickyLayout = false }: ReportVi
           <span
             data-report-status={report.status}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 font-jb text-xs font-medium border",
+              "relative inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 font-jb text-xs font-medium border",
               currentStatusStyle.pill
             )}
           >
@@ -487,8 +488,8 @@ export function ReportView({ report, className, stickyLayout = false }: ReportVi
         >
           {/* Rule-Based Score Card (when score exists) */}
           {hasScore ? (
-            <div className="shrink-0" data-testid="report-score-section">
-              <Card className="rounded-none border border-border bg-card p-6">
+            <div className="relative shrink-0" data-testid="report-score-section">
+              <Card className="p-6">
                 <CardContent className="p-0">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     Rule-based score
@@ -542,11 +543,11 @@ export function ReportView({ report, className, stickyLayout = false }: ReportVi
 
           <div
             data-testid="report-findings-scroll"
-            className="space-y-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-2 print:overflow-visible print:pr-0"
+            className="relative space-y-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-2 print:overflow-visible print:pr-0"
           >
 
           {/* Findings Card */}
-          <Card className="rounded-none border border-border bg-card p-6">
+          <Card className="p-6">
             <CardContent className="p-0 space-y-5">
               {/* Card Header with count & outcome badges */}
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-4">
@@ -591,7 +592,7 @@ export function ReportView({ report, className, stickyLayout = false }: ReportVi
                         aria-label={finding.title}
                         data-finding-code={finding.code}
                         className={cn(
-                          "py-4 first:pt-0 last:pb-0 transition-all",
+                          "relative py-4 first:pt-0 last:pb-0 transition-all",
                           isExtraPass && !showAllPassed ? "hidden" : "block"
                         )}
                       >
@@ -709,14 +710,14 @@ export function ReportView({ report, className, stickyLayout = false }: ReportVi
 
           {/* Technical Details (if present) */}
           {renderableDetails.length > 0 ? (
-            <Card className="rounded-none border border-border bg-card p-5">
+            <Card className="p-5">
               <CardContent className="p-0 space-y-3">
                 <h2 className="text-base font-semibold text-foreground">Technical details</h2>
                 <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {renderableDetails.map((detail) => (
                     <div
                       key={detail.key}
-                      className="rounded-none border border-border bg-muted/60 p-3"
+                      className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-3"
                     >
                       <dt className="text-xs font-medium text-muted-foreground">{detail.label}</dt>
                       <dd className="mt-1 break-words font-mono text-xs text-foreground font-medium">
@@ -735,14 +736,14 @@ export function ReportView({ report, className, stickyLayout = false }: ReportVi
         <div
           data-testid="report-right-column"
           className={cn(
-            "min-w-0 space-y-6 lg:col-span-4 print:static print:max-h-none print:overflow-visible",
+            "relative min-w-0 space-y-6 lg:col-span-4 print:static print:max-h-none print:overflow-visible",
             stickyLayout
               ? "lg:sticky lg:top-0 lg:max-h-full lg:overflow-y-auto"
               : "lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto"
           )}
         >
           {/* Card 1: Report Details */}
-          <Card className="rounded-none border border-border bg-card p-5">
+          <Card className="p-5">
             <CardContent className="p-0 space-y-3.5">
               <h2 className="text-base font-semibold text-foreground">Report details</h2>
 
@@ -778,7 +779,7 @@ export function ReportView({ report, className, stickyLayout = false }: ReportVi
           </Card>
 
           {/* Card 2: How this was analysed */}
-          <Card className="rounded-none border border-border bg-card p-5">
+          <Card className="p-5">
             <CardContent className="p-0 space-y-2">
               <h2 className="text-base font-semibold text-foreground">How this was analysed</h2>
               <p className="text-xs leading-relaxed text-muted-foreground">
@@ -788,7 +789,7 @@ export function ReportView({ report, className, stickyLayout = false }: ReportVi
           </Card>
 
           {/* Card 3: Next steps */}
-          <Card className="rounded-none border border-border bg-card p-5">
+          <Card className="p-5">
             <CardContent className="p-0 space-y-2.5">
               <h2 className="text-base font-semibold text-foreground">Next steps</h2>
               <ul className="space-y-1.5 text-xs leading-relaxed text-muted-foreground">

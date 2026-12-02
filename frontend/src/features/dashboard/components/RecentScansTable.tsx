@@ -60,7 +60,7 @@ export function RecentScansTable({ recent }: RecentScansTableProps) {
     <section
       data-intro="panel"
       aria-labelledby="recent-scans-heading"
-      className="hairline-t space-y-6 pt-6 sm:pt-7 xl:pt-8"
+      className="thr-surface space-y-5 p-5 sm:p-6"
     >
       <div className="flex items-baseline justify-between gap-4">
         <h2
@@ -81,22 +81,22 @@ export function RecentScansTable({ recent }: RecentScansTableProps) {
         <table className="w-full border-collapse text-left" aria-label="Recent scans">
           <thead className="border-b border-line font-jb text-[12px] font-normal uppercase tracking-[0.18em] text-lab max-md:sr-only">
             <tr>
-              <th scope="col" className="pb-3.5 pr-4 font-normal">
+              <th scope="col" className="pb-3.5 pr-2.5 xl:pr-4 font-normal">
                 WHEN
               </th>
-              <th scope="col" className="px-4 pb-3.5 font-normal">
+              <th scope="col" className="px-2.5 xl:px-4 pb-3.5 font-normal">
                 MODULE
               </th>
-              <th scope="col" className="px-4 pb-3.5 font-normal">
+              <th scope="col" className="px-2.5 xl:px-4 pb-3.5 font-normal">
                 TARGET
               </th>
-              <th scope="col" className="px-4 pb-3.5 font-normal">
+              <th scope="col" className="px-2.5 xl:px-4 pb-3.5 font-normal">
                 ASSESSMENT
               </th>
-              <th scope="col" className="px-4 pb-3.5 font-normal">
+              <th scope="col" className="px-2.5 xl:px-4 pb-3.5 font-normal">
                 STATUS
               </th>
-              <th scope="col" className="pb-3.5 pl-4 text-right font-normal">
+              <th scope="col" className="pb-3.5 pl-2.5 xl:pl-4 text-right font-normal">
                 <span className="sr-only">Actions</span>
               </th>
             </tr>
@@ -117,14 +117,14 @@ export function RecentScansTable({ recent }: RecentScansTableProps) {
                 >
                   <td
                     data-label="When"
-                    className="whitespace-nowrap py-[18px] pr-4 align-middle font-jb text-[13.5px] font-normal text-lab max-md:col-start-1 max-md:row-start-1 max-md:p-0"
+                    className="whitespace-nowrap py-[18px] pr-2.5 xl:pr-4 align-middle font-jb text-[13.5px] font-normal text-lab max-md:col-start-1 max-md:row-start-1 max-md:p-0"
                   >
                     <time dateTime={item.createdAt}>{formatRecentDate(item.createdAt)}</time>
                   </td>
 
                   <td
                     data-label="Module"
-                    className="whitespace-nowrap px-4 py-[18px] align-middle max-md:col-start-1 max-md:row-start-3 max-md:p-0"
+                    className="whitespace-nowrap px-2.5 xl:px-4 py-[18px] align-middle max-md:col-start-1 max-md:row-start-3 max-md:p-0"
                   >
                     <span className="inline-block rounded-none border border-line-strong px-2 py-[2px] font-jb text-[12px] font-normal uppercase tracking-[0.14em] text-ink">
                       {moduleLabel}
@@ -134,7 +134,7 @@ export function RecentScansTable({ recent }: RecentScansTableProps) {
                   {/* CRITICAL: Target summary is rendered as PLAIN TEXT only. Never clickable, never raw privacy input */}
                   <td
                     data-label="Target"
-                    className="max-w-xs py-[18px] px-4 align-middle lg:max-w-sm max-md:col-start-1 max-md:row-start-2 max-md:max-w-none max-md:min-w-0 max-md:p-0"
+                    className="max-w-xs py-[18px] px-2.5 xl:px-4 align-middle lg:max-w-[105px] xl:max-w-sm max-md:col-start-1 max-md:row-start-2 max-md:max-w-none max-md:min-w-0 max-md:p-0"
                   >
                     <span
                       data-testid="recent-target-summary"
@@ -147,7 +147,7 @@ export function RecentScansTable({ recent }: RecentScansTableProps) {
 
                   <td
                     data-label="Assessment"
-                    className="whitespace-nowrap px-4 py-[18px] align-middle max-md:col-start-2 max-md:row-start-3 max-md:justify-self-end max-md:p-0"
+                    className="whitespace-nowrap px-2.5 xl:px-4 py-[18px] align-middle max-md:col-start-2 max-md:row-start-3 max-md:justify-self-end max-md:p-0"
                   >
                     <span
                       className={cn(
@@ -165,7 +165,7 @@ export function RecentScansTable({ recent }: RecentScansTableProps) {
 
                   <td
                     data-label="Status"
-                    className="whitespace-nowrap px-4 py-[18px] align-middle max-md:col-start-2 max-md:row-start-1 max-md:justify-self-end max-md:p-0"
+                    className="whitespace-nowrap px-2.5 xl:px-4 py-[18px] align-middle max-md:col-start-2 max-md:row-start-1 max-md:justify-self-end max-md:p-0"
                   >
                     <span className="inline-flex items-center gap-2 font-jb text-[13.5px] font-normal text-sub">
                       <span
@@ -176,7 +176,7 @@ export function RecentScansTable({ recent }: RecentScansTableProps) {
                     </span>
                   </td>
 
-                  <td className="whitespace-nowrap py-[18px] pl-4 text-right align-middle max-md:col-start-2 max-md:row-start-2 max-md:justify-self-end max-md:p-0">
+                  <td className="whitespace-nowrap py-[18px] pl-2.5 xl:pl-4 text-right align-middle max-md:col-start-2 max-md:row-start-2 max-md:justify-self-end max-md:p-0">
                     <Link
                       href={reportUrl}
                       aria-label="View"

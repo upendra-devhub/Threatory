@@ -106,7 +106,7 @@ export function LandingPageView() {
               Review your privacy
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Find emails, phone numbers and secrets in text you choose to share. Everything is masked.
+              Scan GitHub READMEs, docs, and handles for leaked tokens, emails, phone numbers, or card numbers before you push. Everything is masked.
             </p>
           </div>
 
@@ -141,7 +141,7 @@ export function LandingPageView() {
               <div className="space-y-1">
                 <h3 className="font-sg text-base font-bold text-foreground">Submit</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Paste a link, enter profile details, or give a website you own.
+                  Paste a link, a GitHub README or handle, or a website you own.
                 </p>
               </div>
             </div>

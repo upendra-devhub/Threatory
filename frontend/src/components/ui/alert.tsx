@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 const alertVariants = cva("relative w-full rounded-none border p-4 font-jb text-sm", {
   variants: {
     variant: {
-      default: "border-border bg-background text-foreground",
-      warning: "border-sev-low/55 bg-sev-low/[0.08] text-sev-low-text",
+      default: "thr-surface text-foreground",
+      warning: "thr-surface border-sev-low/55 text-sev-low-text",
       destructive: "border-0 border-l-2 border-brand bg-transparent pl-3.5 text-ink",
     },
   },

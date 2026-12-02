@@ -1,11 +1,21 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+  surface?: "panel" | "nested" | "plain";
+}
+
+const CARD_SURFACE_CLASSES: Record<NonNullable<CardProps["surface"]>, string> = {
+  panel: "thr-surface rounded-none text-card-foreground",
+  nested: "rounded-none border border-border bg-[var(--surface-nested-bg)] text-card-foreground",
+  plain: "rounded-none border border-line-soft bg-transparent text-card-foreground",
+};
+
+export const Card = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ className, surface = "panel", ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("rounded-none border border-line-soft bg-card text-card-foreground", className)}
+      className={cn(CARD_SURFACE_CLASSES[surface], className)}
       {...props}
     />
   )

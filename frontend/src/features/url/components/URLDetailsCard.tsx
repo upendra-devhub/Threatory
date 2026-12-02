@@ -40,7 +40,7 @@ export function URLDetailsCard({ details }: URLDetailsCardProps) {
   const queryParamNames = safeStringArray(details.queryParamNames);
 
   return (
-    <Card className="border-border">
+    <Card surface="nested" className="border-border">
       <CardHeader className="pb-3">
         <CardTitle as="h2" className="text-base font-semibold text-foreground">
           Technical URL details
@@ -49,7 +49,7 @@ export function URLDetailsCard({ details }: URLDetailsCardProps) {
       <CardContent>
         <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {/* Host */}
-          <div className="rounded-none border border-border bg-muted/50 p-3">
+          <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-3">
             <dt className="text-xs font-medium text-muted-foreground">Host</dt>
             <dd className="mt-1 break-all font-mono text-xs font-semibold text-foreground">
               {host ?? "Not available"}
@@ -57,7 +57,7 @@ export function URLDetailsCard({ details }: URLDetailsCardProps) {
           </div>
 
           {/* Registrable Domain */}
-          <div className="rounded-none border border-border bg-muted/50 p-3">
+          <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-3">
             <dt className="text-xs font-medium text-muted-foreground">Registrable domain</dt>
             <dd className="mt-1 break-all font-mono text-xs text-foreground">
               {registrableDomain ?? "None (IP or standalone host)"}
@@ -65,7 +65,7 @@ export function URLDetailsCard({ details }: URLDetailsCardProps) {
           </div>
 
           {/* Port */}
-          <div className="rounded-none border border-border bg-muted/50 p-3">
+          <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-3">
             <dt className="text-xs font-medium text-muted-foreground">Port</dt>
             <dd className="mt-1 font-mono text-xs text-foreground">
               {port !== null ? (
@@ -78,14 +78,14 @@ export function URLDetailsCard({ details }: URLDetailsCardProps) {
 
           {/* Scheme */}
           {scheme && (
-            <div className="rounded-none border border-border bg-muted/50 p-3">
+            <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-3">
               <dt className="text-xs font-medium text-muted-foreground">Scheme</dt>
               <dd className="mt-1 font-mono text-xs text-foreground">{scheme}</dd>
             </div>
           )}
 
           {/* Subdomain labels */}
-          <div className="rounded-none border border-border bg-muted/50 p-3">
+          <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-3">
             <dt className="text-xs font-medium text-muted-foreground">Subdomain labels</dt>
             <dd className="mt-1 text-xs">
               {subdomainLabels.length > 0 ? (
@@ -107,7 +107,7 @@ export function URLDetailsCard({ details }: URLDetailsCardProps) {
           </div>
 
           {/* Query Parameter Names (names only, NEVER values) */}
-          <div className="rounded-none border border-border bg-muted/50 p-3">
+          <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-3">
             <dt className="text-xs font-medium text-muted-foreground">
               Query parameter names
             </dt>

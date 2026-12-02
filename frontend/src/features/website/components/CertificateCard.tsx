@@ -33,7 +33,7 @@ function formatDate(dateStr?: string): string {
 export function CertificateCard({ certificate }: CertificateCardProps) {
   if (!certificate) {
     return (
-      <Card data-testid="certificate-summary-card">
+      <Card surface="nested" data-testid="certificate-summary-card">
         <CardHeader className="pb-3">
           <CardTitle as="h2" className="text-base font-semibold flex items-center gap-2">
             <Award className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -52,8 +52,8 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
   const isAuthorized = certificate.authorized === true;
 
   return (
-    <Card data-testid="certificate-summary-card">
-      <CardHeader className="pb-3 border-b border-border bg-muted/50">
+    <Card surface="nested" data-testid="certificate-summary-card">
+      <CardHeader className="pb-3 border-b border-border bg-[var(--surface-nested-bg)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle as="h2" className="text-base font-semibold flex items-center gap-2">
             <Award className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -85,7 +85,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
 
       <CardContent className="pt-4">
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="rounded-none border border-border bg-muted/50 p-2.5">
+          <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-2.5">
             <dt className="font-semibold text-muted-foreground uppercase text-[11px] tracking-wide">
               Subject
             </dt>
@@ -95,7 +95,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             </dd>
           </div>
 
-          <div className="rounded-none border border-border bg-muted/50 p-2.5">
+          <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-2.5">
             <dt className="font-semibold text-muted-foreground uppercase text-[11px] tracking-wide">
               Issuer
             </dt>
@@ -104,7 +104,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             </dd>
           </div>
 
-          <div className="rounded-none border border-border bg-muted/50 p-2.5">
+          <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-2.5">
             <dt className="font-semibold text-muted-foreground uppercase text-[11px] tracking-wide">
               Valid From
             </dt>
@@ -113,7 +113,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             </dd>
           </div>
 
-          <div className="rounded-none border border-border bg-muted/50 p-2.5">
+          <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-2.5">
             <dt className="font-semibold text-muted-foreground uppercase text-[11px] tracking-wide">
               Valid To (Expires)
             </dt>
@@ -122,7 +122,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             </dd>
           </div>
 
-          <div className="rounded-none border border-border bg-muted/50 p-2.5">
+          <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-2.5">
             <dt className="font-semibold text-muted-foreground uppercase text-[11px] tracking-wide">
               Negotiated Protocol
             </dt>
@@ -131,7 +131,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             </dd>
           </div>
 
-          <div className="rounded-none border border-border bg-muted/50 p-2.5">
+          <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] p-2.5">
             <dt className="font-semibold text-muted-foreground uppercase text-[11px] tracking-wide">
               Days Remaining
             </dt>

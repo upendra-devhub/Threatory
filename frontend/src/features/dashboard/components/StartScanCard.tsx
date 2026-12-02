@@ -14,7 +14,7 @@ export function StartScanCard() {
     },
     {
       title: "Privacy Analyzer",
-      description: "What am I exposing?",
+      description: "Is my README or handle leaking data?",
       href: "/privacy-analyzer",
       icon: User,
     },
@@ -30,7 +30,7 @@ export function StartScanCard() {
     <section
       data-intro="panel"
       aria-labelledby="start-scan-heading"
-      className="hairline-t flex h-full flex-col pt-6 sm:pt-7 xl:pt-8"
+      className="thr-surface flex h-full min-w-0 flex-col overflow-hidden p-5 sm:p-6"
     >
       <h2
         id="start-scan-heading"
@@ -39,14 +39,14 @@ export function StartScanCard() {
         Start a scan
       </h2>
 
-      <div className="mt-6 flex flex-1 flex-col divide-y divide-line-soft border-b border-line-soft hairline-t lg:grid lg:grid-rows-3">
+      <div className="mt-5 flex min-w-0 flex-1 flex-col divide-y divide-line-soft border-t border-b border-line-soft lg:grid lg:grid-cols-1 lg:grid-rows-3">
         {tools.map((tool) => {
           const Icon = tool.icon;
           return (
             <Link
               key={tool.title}
               href={tool.href}
-              className="group relative flex min-h-[44px] items-center justify-between gap-3 py-4 pl-3 transition-colors lg:h-full lg:py-0"
+              className="group relative flex min-h-[44px] w-full min-w-0 items-center justify-between gap-3 py-4 pl-3 transition-colors lg:h-full lg:py-0"
             >
               <span
                 className="pointer-events-none absolute inset-y-2 left-0 w-[2px] bg-brand opacity-0 transition-opacity [@media(hover:hover)]:group-hover:opacity-100"
@@ -67,7 +67,7 @@ export function StartScanCard() {
                   </div>
                 </div>
               </div>
-              <ArrowIcon className="text-ink" />
+              <ArrowIcon className="shrink-0 text-ink" />
             </Link>
           );
         })}

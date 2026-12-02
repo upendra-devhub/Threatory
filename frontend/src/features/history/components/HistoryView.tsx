@@ -15,7 +15,7 @@ import { HistoryFilters } from "./HistoryFilters";
 import { HistoryPagination } from "./HistoryPagination";
 import { HistoryTable } from "./HistoryTable";
 
-const DEFAULT_LIMIT = 9;
+const DEFAULT_LIMIT = 8;
 
 export function HistoryView() {
   const router = useRouter();
@@ -147,31 +147,33 @@ export function HistoryView() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 space-y-6 sm:space-y-8">
+      <div className="relative z-10 space-y-5 sm:space-y-6 md:flex md:min-h-[min(calc(100vh-9rem),760px)] md:flex-col md:gap-5 md:space-y-0 lg:h-[calc(100vh-5.75rem)] lg:min-h-0 lg:overflow-hidden xl:h-[min(calc(100vh-6rem),730px)]">
         {/* Page Header */}
-        <div>
-          <div className="mb-4 h-[3px] w-10 bg-brand" aria-hidden="true" />
+        <div className="shrink-0">
+          <div className="mb-3 h-[3px] w-10 bg-brand" aria-hidden="true" />
           <h1 className="font-sg text-[36px] leading-[40px] tracking-[-1.2px] sm:text-[42px] sm:leading-[46px] sm:tracking-[-1.4px] lg:text-[46px] lg:leading-[50px] lg:tracking-[-1.5px] font-[700] text-ink">
             Scan history
           </h1>
-          <p className="mt-2.5 max-w-3xl font-sg text-[15px] leading-[22px] sm:text-[16px] sm:leading-[24px] font-normal text-ink/75">
+          <p className="mt-2 max-w-3xl font-sg text-[15px] leading-[22px] sm:text-[16px] sm:leading-[24px] font-normal text-ink/75">
             Every report saved to your account. Reports expire automatically and can be deleted at any time.
           </p>
         </div>
 
         {/* Top Filter Controls */}
-        <HistoryFilters
-          module={moduleFilter}
-          status={statusFilter}
-          searchQuery={searchQuery}
-          riskLevel={riskFilter}
-          counts={moduleCounts}
-          onModuleChange={handleModuleChange}
-          onStatusChange={handleStatusChange}
-          onSearchChange={setSearchQuery}
-          onRiskLevelChange={setRiskFilter}
-          onReset={handleResetFilters}
-        />
+        <div className="shrink-0">
+          <HistoryFilters
+            module={moduleFilter}
+            status={statusFilter}
+            searchQuery={searchQuery}
+            riskLevel={riskFilter}
+            counts={moduleCounts}
+            onModuleChange={handleModuleChange}
+            onStatusChange={handleStatusChange}
+            onSearchChange={setSearchQuery}
+            onRiskLevelChange={setRiskFilter}
+            onReset={handleResetFilters}
+          />
+        </div>
 
         {/* Main Content Area */}
         {isPending ? (
@@ -214,18 +216,20 @@ export function HistoryView() {
             </EmptyState>
           )
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-4 md:flex md:min-h-0 md:flex-1 md:flex-col md:gap-4 md:space-y-0">
             {/* Main Scans Table */}
             <HistoryTable items={visibleItems} />
 
             {/* Pagination Controls */}
             {data && data.total > 0 && (
-              <HistoryPagination
-                page={data.page}
-                limit={data.limit}
-                total={data.total}
-                onPageChange={handlePageChange}
-              />
+              <div className="shrink-0">
+                <HistoryPagination
+                  page={data.page}
+                  limit={data.limit}
+                  total={data.total}
+                  onPageChange={handlePageChange}
+                />
+              </div>
             )}
           </div>
         )}

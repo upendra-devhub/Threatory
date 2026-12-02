@@ -45,9 +45,9 @@ export function HistoryFilters({
   ];
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       {/* Left side: Segmented tab buttons */}
-      <div className="analyzer-subcard inline-flex flex-wrap items-center gap-1 rounded-[10px] p-1">
+      <div className="thr-surface inline-flex flex-wrap items-center gap-1 rounded-[10px] p-1 lg:flex-nowrap">
         {tabs.map((tab) => {
           const isActive = tab.value === module;
           return (
@@ -56,7 +56,7 @@ export function HistoryFilters({
               type="button"
               onClick={() => onModuleChange(tab.value)}
               className={cn(
-                "cursor-pointer rounded-[8px] px-3.5 py-1.5 font-sg text-xs font-medium transition-colors",
+                "cursor-pointer whitespace-nowrap rounded-[8px] px-2.5 py-1.5 font-sg text-xs font-medium transition-colors xl:px-3.5",
                 isActive
                   ? "history-tab-active font-semibold"
                   : "text-lab [@media(hover:hover)]:hover:text-ink"
@@ -69,7 +69,7 @@ export function HistoryFilters({
       </div>
 
       {/* Right side: Search targets & Risk level dropdown */}
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-2 xl:gap-3">
         {/* Search targets input */}
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-lab" aria-hidden="true" />
@@ -79,7 +79,7 @@ export function HistoryFilters({
             onChange={(e) => onSearchChange?.(e.target.value)}
             placeholder="Search targets"
             aria-label="Search targets"
-            className="analyzer-field h-10 w-44 rounded-[10px] pl-8 pr-3 font-sg text-xs text-ink placeholder:text-lab sm:w-56"
+            className="analyzer-field h-10 w-40 rounded-[10px] pl-8 pr-3 font-sg text-xs text-ink placeholder:text-lab lg:w-40 xl:w-56"
           />
         </div>
 

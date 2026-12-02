@@ -102,7 +102,7 @@ export function PrivacyResult({ report }: PrivacyResultProps) {
 
       {/* 6. Sanitized Analysis Details if available */}
       {report.details && Object.keys(report.details).length > 0 && (
-        <section aria-label="Sanitized analysis details" className="rounded-none border border-border bg-card p-4 space-y-2">
+        <section aria-label="Sanitized analysis details" className="thr-surface rounded-none p-4 space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             Analysis Metrics

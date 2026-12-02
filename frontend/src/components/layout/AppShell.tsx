@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useAuth } from "@/features/auth";
 import { cn } from "@/lib/utils";
-import { ApiStatusIndicator } from "./ApiStatusIndicator";
 import { isNavItemActive, NAV_GROUPS } from "./navigation";
 
 export interface AppShellProps {
@@ -190,7 +189,9 @@ function SidebarFooter({
           <ThemeToggle size={size} />
         </div>
 
-        <div className="min-w-0 empty:hidden">{resolvedStatusIndicator}</div>
+        {resolvedStatusIndicator ? (
+          <div className="min-w-0">{resolvedStatusIndicator}</div>
+        ) : null}
       </div>
     );
   }
@@ -222,8 +223,15 @@ function SidebarFooter({
         </Button>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-2">
-        <div className="min-w-0">{resolvedStatusIndicator}</div>
+      <div
+        className={cn(
+          "mt-4 flex items-center gap-2",
+          resolvedStatusIndicator ? "justify-between" : "justify-end"
+        )}
+      >
+        {resolvedStatusIndicator ? (
+          <div className="min-w-0">{resolvedStatusIndicator}</div>
+        ) : null}
         <ThemeToggle size={size} />
       </div>
     </>
@@ -231,8 +239,7 @@ function SidebarFooter({
 }
 
 export function AppShell({ children, statusIndicator }: AppShellProps) {
-  const resolvedStatusIndicator =
-    statusIndicator === undefined ? <ApiStatusIndicator /> : statusIndicator;
+  const resolvedStatusIndicator = statusIndicator ?? null;
   const pathname = usePathname() ?? "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -391,7 +398,7 @@ export function AppShell({ children, statusIndicator }: AppShellProps) {
       </Sheet>
 
       {/* Main content area */}
-      <div className="relative min-h-screen bg-background lg:pl-[264px] xl:pl-[280px] print:pl-0">
+      <div className="relative min-h-[calc(100vh-4rem)] bg-background lg:min-h-screen lg:pl-[264px] xl:pl-[280px] print:pl-0">
         <div
           className="atmosphere pointer-events-none fixed inset-0 z-0"
           aria-hidden="true"

@@ -72,6 +72,7 @@ export function SavedReportView({ scanId }: SavedReportViewProps) {
       <ErrorState
         title="Missing report ID"
         description="A valid report ID is required in the URL to view a saved report."
+        className="thr-surface border border-line-strong border-l-2 border-l-brand p-6"
         action={
           <Button variant="outline" size="sm" asChild>
             <Link href="/">
@@ -129,6 +130,7 @@ export function SavedReportView({ scanId }: SavedReportViewProps) {
           }}
           isRetrying={isFetching}
           retryLabel="Retry"
+          className="thr-surface border border-line-strong border-l-2 border-l-brand p-6"
           action={
             <Button variant="ghost" size="sm" asChild>
               <Link href="/">Return to Overview</Link>

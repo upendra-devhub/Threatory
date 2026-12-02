@@ -13,23 +13,23 @@ export function PrivacyScopeNotice() {
         <ul className="list-none space-y-2 font-sg text-[13px] leading-[20px] text-ink/80">
           <li className="flex items-start gap-2.5">
             <span className="select-none font-bold text-lab">•</span>
-            <span>Same username across profiles</span>
+            <span>Same handle reused across accounts</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="select-none font-bold text-lab">•</span>
-            <span>Similar or personal-looking usernames</span>
+            <span>Similar or personal-looking handles</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="select-none font-bold text-lab">•</span>
-            <span>Username vs profile URL mismatch</span>
+            <span>Handle vs GitHub profile URL mismatch</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="select-none font-bold text-lab">•</span>
-            <span>Emails and phone numbers in text</span>
+            <span>Emails and phone numbers in READMEs</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="select-none font-bold text-lab">•</span>
-            <span>Secrets, tokens and card numbers</span>
+            <span>API keys, tokens, and card numbers</span>
           </li>
         </ul>
       </div>
@@ -40,15 +40,15 @@ export function PrivacyScopeNotice() {
         <ul className="list-none space-y-2 font-sg text-[13px] leading-[20px] text-ink/80">
           <li className="flex items-start gap-2.5">
             <span className="select-none font-bold text-lab">•</span>
-            <span>No scraping or visiting profiles</span>
+            <span>No scraping or fetching repositories</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="select-none font-bold text-lab">•</span>
-            <span>No private account access</span>
+            <span>No private repo or account access</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="select-none font-bold text-lab">•</span>
-            <span>No claim that profiles belong to one person</span>
+            <span>No claim that handles belong to one person</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="select-none font-bold text-lab">•</span>

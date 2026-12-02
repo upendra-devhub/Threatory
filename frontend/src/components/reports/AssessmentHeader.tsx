@@ -16,25 +16,25 @@ const RISK_LEVEL_CONFIG: Record<RiskLevel, RiskLevelConfig> = {
     label: "None detected",
     icon: Shield,
     badgeClass: "border-line-strong bg-wash-1 text-ink",
-    panelClass: "border-border bg-card",
+    panelClass: "",
   },
   low: {
     label: "Low risk",
     icon: Info,
     badgeClass: "border-sev-low/55 bg-sev-low/[0.08] text-sev-low-text",
-    panelClass: "border-sev-low/40 bg-card",
+    panelClass: "border-sev-low/40",
   },
   medium: {
     label: "Medium risk",
     icon: AlertTriangle,
     badgeClass: "border-sev-medium/55 bg-sev-medium/[0.08] text-sev-medium-text",
-    panelClass: "border-sev-medium/40 bg-card",
+    panelClass: "border-sev-medium/40",
   },
   high: {
     label: "High risk",
     icon: ShieldAlert,
     badgeClass: "border-2 border-sev-high/60 bg-sev-high/[0.08] text-sev-high-text",
-    panelClass: "border-sev-high/40 bg-card",
+    panelClass: "border-sev-high/40",
   },
 };
 
@@ -75,7 +75,7 @@ export function AssessmentHeader({ assessment, module, className }: AssessmentHe
           </div>
 
           {hasScore ? (
-            <div className="rounded-none border border-border bg-muted px-4 py-3 sm:min-w-56 sm:text-right">
+            <div className="rounded-none border border-border bg-[var(--surface-nested-bg)] px-4 py-3 sm:min-w-56 sm:text-right">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Rule-based score
               </p>

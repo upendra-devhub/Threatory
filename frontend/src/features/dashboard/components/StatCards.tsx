@@ -37,7 +37,7 @@ export function StatCards({ summary, omitTestIds = false }: StatCardsProps) {
   ];
 
   return (
-    <section className="hairline-t pt-6 sm:pt-7 xl:pt-8" aria-label="Summary statistics">
+    <section className="thr-surface p-5 sm:p-6" aria-label="Summary statistics">
       <div className="grid grid-cols-2 gap-y-6 lg:grid-cols-[1fr_1px_1fr_1px_1fr_1px_1fr] lg:gap-y-0">
         {stats.map((stat, idx) => {
           const Icon = stat.icon;
@@ -62,7 +62,7 @@ export function StatCards({ summary, omitTestIds = false }: StatCardsProps) {
                   isRightColMobile
                     ? "max-lg:border-l max-lg:border-line-soft max-lg:pl-4 sm:max-lg:pl-6"
                     : "max-lg:pr-4 sm:max-lg:pr-6",
-                  isSecondRowMobile && "max-lg:hairline-t max-lg:pt-6"
+                  isSecondRowMobile && "max-lg:border-t max-lg:border-line-soft max-lg:pt-6"
                 )}
               >
                 <div className="flex items-center gap-1.5 min-w-0">
